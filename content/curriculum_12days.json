@@ -1,0 +1,355 @@
+[
+  {
+    "day": 1,
+    "title": "Ngày 1: Ch.1 Nền tảng — Biến, Control Flow, String & List",
+    "goal": "Nắm chắc toán tử, slicing âm, list.sort() vs sorted(), và bẫy mảng 2D [[0]*3]*2.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_1_Gioi_thieu.pdf",
+        "pages": "18-83",
+        "focus": "Biến, control flow, list, slicing, 2D list aliasing"
+      }
+    ],
+    "flashcard_topics": [
+      "ch1"
+    ],
+    "tracing_ids": [
+      "tr_04_ch1_2d_list_trap",
+      "tr_05_ch1_sort_vs_sorted"
+    ],
+    "coding_ids": [
+      "co_ch1_candy_dict"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 2,
+    "title": "Ngày 2: Ch.1 Cấu trúc dữ liệu — Tuple, Set, Dict & *args/**kwargs",
+    "goal": "Thành thạo bài phân tích chuỗi vào từ điển (kiểu bài Kẹo) và phép toán tập hợp Set.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_1_Gioi_thieu.pdf",
+        "pages": "93-164",
+        "focus": "Tuple, Set, Dict, Unpacking *, **, *args/**kwargs"
+      },
+      {
+        "file": "Python nang cao_OnTap.pptx.pdf",
+        "pages": "16-19",
+        "focus": "Bài từ điển loại kẹo & 2 cách tìm min key"
+      }
+    ],
+    "flashcard_topics": [
+      "ch1"
+    ],
+    "tracing_ids": [
+      "tr_06_ch1_tuple_mutable_inner",
+      "tr_07_ch1_set_dict_ops"
+    ],
+    "coding_ids": [
+      "co_ch1_candy_dict",
+      "co_ch1_sensor_logs"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 3,
+    "title": "Ngày 3: Ch.4 Quản lý biến — == vs is, Aliasing, Rebinding & Copy",
+    "goal": "Làm chủ 100% 3 bài Code Tracing mẫu trong slide Ôn tập của thầy và bẫy shallow/deep copy.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_4_ Quản lý biến.pdf",
+        "pages": "4-12",
+        "focus": "id(), == vs is, aliasing, rebinding, shallow vs deep copy"
+      },
+      {
+        "file": "Python nang cao_OnTap.pptx.pdf",
+        "pages": "13-15",
+        "focus": "3 bài Code Tracing mẫu đề thi"
+      }
+    ],
+    "flashcard_topics": [
+      "ch4"
+    ],
+    "tracing_ids": [
+      "tr_01_ontap_list_alias_rebind",
+      "tr_02_ontap_list_alias_sort_pop",
+      "tr_03_ontap_set_alias_clear",
+      "tr_08_ch4_shallow_vs_deep",
+      "tr_09_ch4_eq_vs_is_and_iadd"
+    ],
+    "coding_ids": [],
+    "mock_exam_id": null
+  },
+  {
+    "day": 4,
+    "title": "Ngày 4: Ch.4 LEGB, global/nonlocal & Truyền đối số vào hàm",
+    "goal": "Phân biệt chuẩn mutation vs rebinding trong hàm, bắt bẫy UnboundLocalError và mutable default.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_4_ Quản lý biến.pdf",
+        "pages": "14-30",
+        "focus": "LEGB, global, nonlocal, UnboundLocalError, mutable default"
+      }
+    ],
+    "flashcard_topics": [
+      "ch4"
+    ],
+    "tracing_ids": [
+      "tr_10_ch4_legb_global",
+      "tr_11_ch4_nonlocal_legb",
+      "tr_12_ch4_mutable_default",
+      "tr_13_ch4_unbound_local_vs_param"
+    ],
+    "coding_ids": [
+      "co_ch4_safe_append"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 5,
+    "title": "Ngày 5: Ch.2 Higher-Order Function — Lambda, Callback & Closure",
+    "goal": "Viết mượt sorted() nhiều tiêu chí, map/filter, HOF pipeline và Closure dùng nonlocal.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_2_ Higher order function.pdf",
+        "pages": "4-29",
+        "focus": "lambda, sorted/map/filter, callback, closure"
+      },
+      {
+        "file": "Bài tập chương 2_Tổng hợp.pdf",
+        "pages": "3-8",
+        "focus": "Nhóm 2, 3, 4"
+      }
+    ],
+    "flashcard_topics": [
+      "ch2"
+    ],
+    "tracing_ids": [
+      "tr_14_ch2_lambda_sorted",
+      "tr_15_ch2_closure_late_binding",
+      "tr_16_ch2_closure_nonlocal_state"
+    ],
+    "coding_ids": [
+      "co_ch2_sort_stations",
+      "co_ch2_map_filter_clean",
+      "co_ch2_hof_pipeline",
+      "co_ch2_closures"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 6,
+    "title": "Ngày 6: Ch.2 Decorator & Ch.3 Tuần tự — Iterator & Generator",
+    "goal": "Thuộc lòng mẫu @decorator chuẩn (@wraps, *args, **kwargs), Iterator và yield Generator.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_2_ Higher order function.pdf",
+        "pages": "30-41",
+        "focus": "Wrapper, @decorator, @functools.wraps"
+      },
+      {
+        "file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+        "pages": "5-37",
+        "focus": "Iterable, enumerate/zip/any/all, Iterator, Generator"
+      },
+      {
+        "file": "Bài tập chương 3_Tổng hợp.pdf",
+        "pages": "2-9",
+        "focus": "Nhóm B, C, D"
+      }
+    ],
+    "flashcard_topics": [
+      "ch2",
+      "ch3"
+    ],
+    "tracing_ids": [
+      "tr_17_ch2_decorator_order",
+      "tr_18_ch2_pipeline_hof",
+      "tr_19_ch3_map_filter_exhaustion",
+      "tr_20_ch3_zip_enumerate_any_all",
+      "tr_21_ch3_generator_yield_order",
+      "tr_22_ch3_generator_pipeline"
+    ],
+    "coding_ids": [
+      "co_ch2_decorators",
+      "co_ch3_seq_summary",
+      "co_ch3_iter_sliding",
+      "co_ch3_gen_primes",
+      "co_ch3_gen_pipeline"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 7,
+    "title": "Ngày 7: Ch.5 OOP Nền tảng — Class, Kế thừa, super() & MRO",
+    "goal": "Viết đúng cú pháp __init__, self, super().__init__(), phân biệt class vs instance attribute.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_5_ OOP.pdf",
+        "pages": "5-60",
+        "focus": "Class, @property, kế thừa, super(), MRO"
+      },
+      {
+        "file": "TH 5_OOP.pdf",
+        "pages": "1, 3",
+        "focus": "HinhChuNhat, Student, Shape hierarchy"
+      }
+    ],
+    "flashcard_topics": [
+      "ch5"
+    ],
+    "tracing_ids": [
+      "tr_23_ch5_class_vs_instance_attr",
+      "tr_24_ch5_mro_super"
+    ],
+    "coding_ids": [
+      "co_ch5_hcn_square",
+      "co_ch5_student",
+      "co_ch5_shape_hierarchy"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 8,
+    "title": "Ngày 8: Ch.5 OOP Nâng cao — Nạp chồng toán tử & Đa hình",
+    "goal": "Code trôi chảy PHANSO, MyComplexNumber và hệ thống Employee (câu ăn trọn 2 điểm OOP).",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_5_ OOP.pdf",
+        "pages": "64-93",
+        "focus": "Operator overloading, __str__, abc.ABC"
+      },
+      {
+        "file": "TH 5_OOP.pdf",
+        "pages": "2-4",
+        "focus": "MyComplexNumber, PHANSO, Employee"
+      }
+    ],
+    "flashcard_topics": [
+      "ch5"
+    ],
+    "tracing_ids": [
+      "tr_25_ch5_operator_overloading"
+    ],
+    "coding_ids": [
+      "co_ch5_complex",
+      "co_ch5_phanso",
+      "co_ch5_employee"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 9,
+    "title": "Ngày 9: Ch.6 NumPy cốt lõi & Ch.7 Khái niệm Dữ liệu cơ bản",
+    "goal": "Nắm chắc View vs Copy, Broadcasting, axis=0/1, mask NaN và các ý trọng tâm Ch.7.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+        "pages": "9-35",
+        "focus": "ndarray, slicing, broadcasting, axis, nan"
+      },
+      {
+        "file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+        "pages": "1-4",
+        "focus": "Nhóm A & B"
+      },
+      {
+        "file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+        "pages": "8-37",
+        "focus": "Ảnh (H,W,C)/uint8, Unicode/Regex, Time Series"
+      }
+    ],
+    "flashcard_topics": [
+      "ch6",
+      "ch7"
+    ],
+    "tracing_ids": [
+      "tr_26_ch6_numpy_view_vs_copy",
+      "tr_27_ch6_numpy_broadcast_axis"
+    ],
+    "coding_ids": [
+      "co_ch6_numpy_slicing_copy",
+      "co_ch6_numpy_standardize",
+      "co_ch6_numpy_clean_mask"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 10,
+    "title": "Ngày 10: Ch.8 Pandas cốt lõi & Bài tập SF Salaries",
+    "goal": "Thuộc nằm lòng .loc/.iloc, to_numeric, lọc &, groupby().agg(), merge và 12 câu SF Salaries.",
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+        "pages": "5-65",
+        "focus": "Series, DataFrame, .loc/.iloc, groupby, merge"
+      },
+      {
+        "file": "Bài tập chương 8 pandas.docx.pdf",
+        "pages": "2-7",
+        "focus": "Bài 1-9"
+      },
+      {
+        "file": "01-SF Salaries Exercise.ipynb",
+        "pages": "1",
+        "focus": "Truy vấn SF Salaries"
+      }
+    ],
+    "flashcard_topics": [
+      "ch8"
+    ],
+    "tracing_ids": [
+      "tr_28_ch8_pandas_loc_iloc_align"
+    ],
+    "coding_ids": [
+      "co_ch8_sf_salaries_1",
+      "co_ch8_sf_salaries_2",
+      "co_ch8_clean_df",
+      "co_ch8_groupby_agg",
+      "co_ch8_dedup_merge"
+    ],
+    "mock_exam_id": null
+  },
+  {
+    "day": 11,
+    "title": "Ngày 11: Thi thử 90 phút (Đề 1 & Đề 2) + Vá lỗ hổng",
+    "goal": "Rèn tốc độ viết giấy 90 phút và dọn sạch toàn bộ câu trong Hàng đợi câu sai.",
+    "slide_refs": [
+      {
+        "file": "Python nang cao_OnTap.pptx.pdf",
+        "pages": "2-19",
+        "focus": "Cấu trúc đề đóng 90 phút"
+      }
+    ],
+    "flashcard_topics": [
+      "ch1",
+      "ch2",
+      "ch3",
+      "ch4"
+    ],
+    "tracing_ids": [],
+    "coding_ids": [],
+    "mock_exam_id": "exam_1"
+  },
+  {
+    "day": 12,
+    "title": "Ngày 12: Thi thử lần cuối (Đề 3) & Quét sạch Bẫy thi giấy",
+    "goal": "Đạt >= 9.0 ở Đề thi thử 3 và ôn 100% thẻ gắn tag Bẫy thi giấy trước ngày thi.",
+    "slide_refs": [
+      {
+        "file": "Python nang cao_OnTap.pptx.pdf",
+        "pages": "2-12",
+        "focus": "Rà soát toàn bộ trọng tâm"
+      }
+    ],
+    "flashcard_topics": [
+      "ch5",
+      "ch6",
+      "ch7",
+      "ch8"
+    ],
+    "tracing_ids": [],
+    "coding_ids": [],
+    "mock_exam_id": "exam_3"
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "exam_1",
+    "title": "Đề thi thử số 1 — Chuẩn mẫu OnTap (90 phút · Đề đóng)",
+    "duration_minutes": 90,
+    "sections": [
+      {
+        "title": "Phần 1: Code Tracing — Quản lý biến & Aliasing",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "tracing",
+            "question_id": "tr_01_ontap_list_alias_rebind",
+            "points": 1.0
+          },
+          {
+            "question_type": "tracing",
+            "question_id": "tr_03_ontap_set_alias_clear",
+            "points": 1.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 2: Ứng dụng String, List & Dictionary",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch1_candy_dict",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 3: Higher-Order Function & Closure",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch2_closures",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 4: Lập trình hướng đối tượng (OOP)",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch5_phanso",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 5: Ứng dụng NumPy & Pandas cơ bản",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch6_numpy_slicing_copy",
+            "points": 1.0
+          },
+          {
+            "question_type": "coding",
+            "question_id": "co_ch8_sf_salaries_1",
+            "points": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exam_2",
+    "title": "Đề thi thử số 2 — Trọng tâm Decorator, Iterator & OOP Đa hình",
+    "duration_minutes": 90,
+    "sections": [
+      {
+        "title": "Phần 1: Code Tracing — List Alias, LEGB & Closure",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "tracing",
+            "question_id": "tr_02_ontap_list_alias_sort_pop",
+            "points": 1.0
+          },
+          {
+            "question_type": "tracing",
+            "question_id": "tr_11_ch4_nonlocal_legb",
+            "points": 1.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 2: Ứng dụng String, Set & Dictionary Logs",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch1_sensor_logs",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 3: Decorator & Dữ liệu tuần tự",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch2_decorators",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 4: OOP Kế thừa nhiều tầng & super()",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch5_shape_hierarchy",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 5: NumPy Broadcasting & Pandas Groupby",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch6_numpy_standardize",
+            "points": 1.0
+          },
+          {
+            "question_type": "coding",
+            "question_id": "co_ch8_groupby_agg",
+            "points": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "exam_3",
+    "title": "Đề thi thử số 3 — Tổng lực bẫy khó trước giờ G",
+    "duration_minutes": 90,
+    "sections": [
+      {
+        "title": "Phần 1: Code Tracing — Mutable Default, Generator & MRO",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "tracing",
+            "question_id": "tr_12_ch4_mutable_default",
+            "points": 1.0
+          },
+          {
+            "question_type": "tracing",
+            "question_id": "tr_24_ch5_mro_super",
+            "points": 1.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 2: Sửa lỗi Side-Effect & Dữ liệu tuần tự",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch4_safe_append",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 3: Custom Iterator / Generator Pipeline",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch3_iter_sliding",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 4: OOP Nạp chồng toán tử Số phức",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch5_complex",
+            "points": 2.0
+          }
+        ]
+      },
+      {
+        "title": "Phần 5: NumPy Boolean Mask & Pandas Làm sạch/Merge",
+        "points": 2.0,
+        "items": [
+          {
+            "question_type": "coding",
+            "question_id": "co_ch6_numpy_clean_mask",
+            "points": 1.0
+          },
+          {
+            "question_type": "coding",
+            "question_id": "co_ch8_clean_df",
+            "points": 1.0
+          }
+        ]
+      }
+    ]
+  }
+]

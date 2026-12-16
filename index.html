@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Cuối Kỳ — Lập Trình Python Nâng Cao</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">PY10</div>
+        <div>
+          <h1>Ôn Thi Cuối Kỳ Python Nâng Cao</h1>
+          <p class="subtitle">Tự luận · Đề đóng · 90 phút · Lộ trình 12 ngày</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="mode-pill" class="pill pill-muted">Đang tải...</span>
+        <span id="venv-pill" class="pill pill-muted"></span>
+        <span id="countdown-pill" class="pill pill-accent">Còn 12 ngày</span>
+      </div>
+    </div>
+    <nav class="nav-tabs" aria-label="Phân hệ ôn tập">
+      <button class="nav-btn active" data-tab="dashboard">Lộ trình 12 ngày</button>
+      <button class="nav-btn" data-tab="flashcards">Flashcard &amp; Bẫy</button>
+      <button class="nav-btn" data-tab="tracing">Code Tracing</button>
+      <button class="nav-btn" data-tab="coding">Tự luận Code</button>
+      <button class="nav-btn" data-tab="exam">Thi thử 90 phút</button>
+    </nav>
+  </header>
+
+  <main id="app-main" class="container">
+    <div class="card loading-box">Đang tải ngân hàng đề và tiến độ học...</div>
+  </main>
+
+  <div id="slide-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="slide-modal-title">
+    <div class="modal-backdrop" data-close-modal="1"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h3 id="slide-modal-title">Xem lại Slide PDF</h3>
+          <p id="slide-modal-sub" class="muted"></p>
+        </div>
+        <div class="modal-actions">
+          <a id="slide-open-tab" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Mở tab mới</a>
+          <button id="slide-close-btn" class="btn btn-primary btn-sm" type="button">Đóng</button>
+        </div>
+      </div>
+      <iframe id="slide-iframe" title="Slide PDF Viewer"></iframe>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

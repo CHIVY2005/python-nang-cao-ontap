@@ -1,0 +1,962 @@
+[
+  {
+    "id": "fc_ch1_01",
+    "topic": "ch1",
+    "tag": "trap",
+    "front": "Sự khác nhau giữa list.sort() và sorted(iterable) khi viết trên giấy?",
+    "back": "list.sort() sắp xếp tại chỗ (in-place) trên list và TRẢ VỀ None. sorted(iterable) luôn tạo và trả về một list MỚI, không làm đổi đối tượng gốc (và dùng được cho tuple, set, dict, str).",
+    "code_example": "a = [3, 1, 2]\nb = a.sort()   # b là None, a thành [1, 2, 3]\nc = sorted(a)  # c là list mới",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 72
+  },
+  {
+    "id": "fc_ch1_02",
+    "topic": "ch1",
+    "tag": "trap",
+    "front": "Bẫy tạo ma trận 2D bằng phép nhân `M = [[0] * 3] * 2`: chuyện gì xảy ra khi gán `M[0][1] = 9`?",
+    "back": "Cả 2 hàng đều trỏ cùng một đối tượng list con (aliasing), nên `M[0][1] = 9` sẽ đổi cả `M[1][1]` thành 9! Đúng phải dùng list comprehension: `[[0]*3 for _ in range(2)]`.",
+    "code_example": "M = [[0] * 3] * 2\nM[0][1] = 9\nprint(M)  # [[0, 9, 0], [0, 9, 0]]",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 83
+  },
+  {
+    "id": "fc_ch1_03",
+    "topic": "ch1",
+    "tag": "syntax",
+    "front": "Cách viết Tuple có đúng 1 phần tử (Singleton Tuple) để không bị nhầm thành int/str?",
+    "back": "Bắt buộc phải có dấu phẩy `,` ở cuối: `t = (5,)` hoặc `t = 5,`. Viết `(5)` chỉ là số nguyên 5 có cặp ngoặc nhóm biểu thức.",
+    "code_example": "t1 = (5)    # int\nt2 = (5,)   # tuple độ dài 1",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 98
+  },
+  {
+    "id": "fc_ch1_04",
+    "topic": "ch1",
+    "tag": "trap",
+    "front": "Tuple là immutable, vậy `t = (1, [2, 3]); t[1].append(4)` có lỗi không?",
+    "back": "KHÔNG lỗi! Tuple chỉ bất biến về tham chiếu phần tử (không thể gán `t[1] = ...`), nhưng phần tử bên trong là list (mutable) thì vẫn sửa nội dung bên trong bình thường.",
+    "code_example": "t = (1, [2, 3])\nt[1].append(4)\nprint(t)  # (1, [2, 3, 4])",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 101
+  },
+  {
+    "id": "fc_ch1_05",
+    "topic": "ch1",
+    "tag": "trap",
+    "front": "Làm sao tạo một Set rỗng trong Python? Viết `{}` có tạo ra Set rỗng không?",
+    "back": "KHÔNG! `{}` tạo ra Dictionary rỗng (`dict`). Để tạo Set rỗng bắt buộc viết `set()`.",
+    "code_example": "a = {}      # <class 'dict'>\nb = set()   # <class 'set'>",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 111
+  },
+  {
+    "id": "fc_ch1_06",
+    "topic": "ch1",
+    "tag": "core",
+    "front": "Khác biệt giữa `s.remove(x)` và `s.discard(x)` trên Set?",
+    "back": "Nếu `x` không tồn tại trong set, `s.remove(x)` ném `KeyError`, còn `s.discard(x)` im lặng không báo lỗi.",
+    "code_example": "s = {1, 2}\ns.discard(99)  # OK\n# s.remove(99) -> KeyError",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 123
+  },
+  {
+    "id": "fc_ch1_07",
+    "topic": "ch1",
+    "tag": "core",
+    "front": "Các phép toán tập hợp trên Set: union, intersection, difference, symmetric_difference?",
+    "back": "Hợp: `A | B` (`A.union(B)`). Giao: `A & B` (`A.intersection(B)`). Hiệu: `A - B` (`A.difference(B)`). Hiệu đối xứng (chỉ thuộc 1 trong 2): `A ^ B` (`A.symmetric_difference(B)`).",
+    "code_example": "{1,2,3} & {2,3,4} == {2,3}\n{1,2,3} ^ {2,3,4} == {1,4}",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 124
+  },
+  {
+    "id": "fc_ch1_08",
+    "topic": "ch1",
+    "tag": "syntax",
+    "front": "Cách truy cập an toàn giá trị trong Dict mà không bị `KeyError`, và cách duyệt cả key-value?",
+    "back": "Dùng `d.get(key, default)` (trả `None` hoặc `default` nếu thiếu key). Duyệt cả key và value dùng `for k, v in d.items():`.",
+    "code_example": "cnt = {}\ncnt['a'] = cnt.get('a', 0) + 1",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 145
+  },
+  {
+    "id": "fc_ch1_09",
+    "topic": "ch1",
+    "tag": "core",
+    "front": "Extended Unpacking với dấu `*`: `first, *mid, last = [10, 20, 30, 40]` cho kết quả gì?",
+    "back": "`first = 10`, `mid = [20, 30]` (luôn là `list`, kể cả khi rỗng hoặc 1 phần tử), `last = 40`.",
+    "code_example": "a, *b, c = (1, 2)\n# a=1, b=[], c=2",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 155
+  },
+  {
+    "id": "fc_ch1_10",
+    "topic": "ch1",
+    "tag": "core",
+    "front": "Phân biệt `*args` và `**kwargs` trong định nghĩa hàm?",
+    "back": "`*args` gom các đối số vị trí dư thành một `tuple`. `**kwargs` gom các đối số từ khóa (keyword) dư thành một `dict`. Thứ tự tham số chuẩn: `(pos, *args, kw, **kwargs)`.",
+    "code_example": "def f(a, *args, **kwargs):\n    print(type(args), type(kwargs))",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 159
+  },
+  {
+    "id": "fc_ch1_11",
+    "topic": "ch1",
+    "tag": "syntax",
+    "front": "Cách chuyển giữa chuỗi và list: `split()` vs `join()`?",
+    "back": "`s.split(',')` tách chuỗi thành list theo dấu phẩy. `','.join(lst)` nối list các **chuỗi** thành 1 chuỗi (lỗi nếu phần tử trong `lst` không phải `str`).",
+    "code_example": "parts = 'a,b,c'.split(',')  # ['a','b','c']\n'-'.join(parts)            # 'a-b-c'",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 81
+  },
+  {
+    "id": "fc_ch1_12",
+    "topic": "ch1",
+    "tag": "trap",
+    "front": "Làm sao tìm KEY có VALUE nhỏ nhất trong dictionary `D` (như bài Kẹo slide Ôn tập)?",
+    "back": "Dùng `min(D.items(), key=lambda x: x[1])[0]` hoặc `min(D, key=D.get)`. Nếu duyệt tay: duyệt `D.items()` so sánh `v < min_val` và lưu `min_key`.",
+    "code_example": "D = {'doublemint': 10, 'oreo': 5}\nbest = min(D, key=D.get)  # 'oreo'",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "fc_ch2_01",
+    "topic": "ch2",
+    "tag": "core",
+    "front": "First-class function (hàm là đối tượng hạng nhất) nghĩa là gì?",
+    "back": "Hàm trong Python là một object bình thường: có thể gán cho biến, lưu trong list/dict, truyền làm đối số cho hàm khác, và được trả về từ một hàm khác.",
+    "code_example": "f = len\nprint(f([1, 2, 3]))  # 3",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "fc_ch2_02",
+    "topic": "ch2",
+    "tag": "syntax",
+    "front": "Cú pháp và giới hạn của `lambda` expression?",
+    "back": "`lambda tham_so: bieu_thuc`. Chỉ chứa **một biểu thức duy nhất** (tự động return giá trị biểu thức đó), không được chứa câu lệnh như `return`, `for`, `while`, `if` dạng khối (chỉ dùng được biểu thức điều kiện `a if cond else b`).",
+    "code_example": "tag = lambda x: 'hot' if x > 32 else 'normal'",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 10
+  },
+  {
+    "id": "fc_ch2_03",
+    "topic": "ch2",
+    "tag": "syntax",
+    "front": "Dùng `sorted()` + `lambda` để sắp xếp nhiều tiêu chí (vd: `pm25` giảm dần, nếu bằng nhau thì `temp` tăng dần)?",
+    "back": "Trả về tuple khóa sắp xếp trong `key=lambda s: (-s['pm25'], s['temp'])`. Dấu `-` đảo chiều với số; nếu giảm dần theo chuỗi thì sort 2 lần (tiêu chí phụ trước) hoặc `reverse`.",
+    "code_example": "sorted(stations, key=lambda s: (-s['pm25'], s['temp']))",
+    "source_file": "Bài tập chương 2_Tổng hợp.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "fc_ch2_04",
+    "topic": "ch2",
+    "tag": "trap",
+    "front": "`map(func, iterable)` và `filter(pred, iterable)` trả về kiểu gì trong Python 3?",
+    "back": "Trả về **iterator** (lazy evaluation), KHÔNG phải list! In trực tiếp chỉ thấy `<map object at ...>`, và nếu duyệt 1 lần (vd `list(m)`) thì lần sau sẽ RỖNG.",
+    "code_example": "m = map(lambda x: x*2, [1, 2])\nprint(list(m))  # [2, 4]\nprint(list(m))  # [] (đã cạn!)",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 13
+  },
+  {
+    "id": "fc_ch2_05",
+    "topic": "ch2",
+    "tag": "core",
+    "front": "Higher-order function (hàm bậc cao) và Callback function khác nhau thế nào?",
+    "back": "Higher-order function là hàm nhận hàm khác làm tham số HOẶC trả về một hàm. Callback function là hàm được truyền vào làm đối số để hàm nhận gọi lại ở thời điểm thích hợp.",
+    "code_example": "def apply(fn, x): return fn(x)  # apply là HOF, fn là callback",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "fc_ch2_06",
+    "topic": "ch2",
+    "tag": "core",
+    "front": "Function Closure là gì? Cần đủ 3 điều kiện nào?",
+    "back": "Closure là hàm lồng bên trong (nested function) **nhớ và truy cập được biến của hàm bao ngoài** ngay cả sau khi hàm bao ngoài đã kết thúc. 3 điều kiện: (1) có hàm lồng, (2) hàm trong tham chiếu biến enclosing, (3) hàm ngoài trả về hàm trong.",
+    "code_example": "def make_mul(k):\n    return lambda x: x * k\ndouble = make_mul(2)",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 26
+  },
+  {
+    "id": "fc_ch2_07",
+    "topic": "ch2",
+    "tag": "trap",
+    "front": "Trong Closure, muốn CẬP NHẬT giá trị của biến thuộc hàm bao ngoài (enclosing) phải dùng từ khóa gì?",
+    "back": "Bắt buộc khai báo `nonlocal ten_bien`. Nếu chỉ gán `count += 1` mà không có `nonlocal`, Python coi `count` là biến local chưa gán giá trị và ném `UnboundLocalError`!",
+    "code_example": "def counter():\n    n = 0\n    def inc():\n        nonlocal n\n        n += 1\n        return n\n    return inc",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 29
+  },
+  {
+    "id": "fc_ch2_08",
+    "topic": "ch2",
+    "tag": "trap",
+    "front": "Bẫy Late Binding trong closure tạo trong vòng lặp: `funcs = [lambda: i for i in range(3)]`?",
+    "back": "Cả 3 hàm đều trỏ tới cùng biến `i` sau khi vòng lặp kết thúc (`i == 2`), nên gọi cái nào cũng trả về `2`! Sửa bằng default argument `lambda i=i: i`.",
+    "code_example": "funcs = [lambda i=i: i for i in range(3)]\n[f() for f in funcs]  # [0, 1, 2]",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 27
+  },
+  {
+    "id": "fc_ch2_09",
+    "topic": "ch2",
+    "tag": "syntax",
+    "front": "Cú pháp `@decorator` tương đương với dòng lệnh Python nào?",
+    "back": "`@my_dec` đặt ngay trên `def f(...):` tương đương hoàn toàn với `f = my_dec(f)`. Nếu xếp chồng `@d1` trên `@d2` trên `def f`: tương đương `f = d1(d2(f))`.",
+    "code_example": "@log_call\ndef add(a, b): return a + b\n# tương đương: add = log_call(add)",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 34
+  },
+  {
+    "id": "fc_ch2_10",
+    "topic": "ch2",
+    "tag": "syntax",
+    "front": "Tại sao trong hàm `wrapper` của decorator nên viết `def wrapper(*args, **kwargs):` và `return func(*args, **kwargs)`?",
+    "back": "Để wrapper nhận được mọi hàm với số lượng tham số vị trí và từ khóa bất kỳ, đồng thời không làm mất giá trị `return` của hàm gốc.",
+    "code_example": "def deco(func):\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 37
+  },
+  {
+    "id": "fc_ch2_11",
+    "topic": "ch2",
+    "tag": "core",
+    "front": "Tác dụng của `@functools.wraps(func)` đặt trên `wrapper` trong decorator?",
+    "back": "Sao chép metadata (`__name__`, `__doc__`, chữ ký) từ `func` gốc sang `wrapper`, tránh việc `help(f)` hoặc `f.__name__` bị biến thành `'wrapper'`.",
+    "code_example": "from functools import wraps\ndef deco(func):\n    @wraps(func)\n    def wrapper(*a, **kw): return func(*a, **kw)\n    return wrapper",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 41
+  },
+  {
+    "id": "fc_ch2_12",
+    "topic": "ch2",
+    "tag": "core",
+    "front": "Trong bài pipeline hàm bậc cao (`run_pipeline(values, functions)`), lưu ý gì để không gây side effect?",
+    "back": "Không mutate trực tiếp `values` ban đầu (dùng `current = list(values)` hoặc comprehension tạo list mới ở mỗi bước biến đổi).",
+    "code_example": "cur = list(values)\nfor fn in functions:\n    cur = [fn(x) for x in cur]",
+    "source_file": "Bài tập chương 2_Tổng hợp.pdf",
+    "source_page": 5
+  },
+  {
+    "id": "fc_ch3_01",
+    "topic": "ch3",
+    "tag": "core",
+    "front": "Phân biệt `Sequence` và `Iterable` tổng quát trong Python?",
+    "back": "`Iterable` là mọi đối tượng duyệt được qua `for` (có `__iter__` hoặc `__getitem__`), ví dụ `set`, `dict`, `generator`. `Sequence` là tập con của Iterable có **thứ tự, đánh chỉ số `[i]`, slicing `[a:b]`, và `len()`** (`list`, `tuple`, `str`, `range`).",
+    "code_example": "set([1,2]) -> Iterable nhưng KHÔNG phải Sequence (không index s[0])",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 5
+  },
+  {
+    "id": "fc_ch3_02",
+    "topic": "ch3",
+    "tag": "core",
+    "front": "Bên dưới vòng lặp `for x in obj:`, Python thực sự gọi những gì?",
+    "back": "1) Gọi `it = iter(obj)` (gọi `obj.__iter__()`). 2) Lặp gọi `next(it)` (`it.__next__()`). 3) Khi `it` ném ngoại lệ `StopIteration` thì thoát vòng lặp gọn gàng.",
+    "code_example": "it = iter([10, 20])\nnext(it)  # 10\nnext(it)  # 20\n# next(it) -> StopIteration",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 7
+  },
+  {
+    "id": "fc_ch3_03",
+    "topic": "ch3",
+    "tag": "syntax",
+    "front": "Slicing `[start:stop:step]` với step âm như `s[::-1]` và `a[1:4:2]` hoạt động thế nào?",
+    "back": "`start` lấy từ đó (mặc định 0 nếu step > 0), `stop` DỪNG TRƯỚC chỉ số đó (exclusive), `step` là bước nhảy. `s[::-1]` đảo ngược toàn bộ sequence.",
+    "code_example": "[10, 20, 30, 40, 50][1:4:2]  # [20, 40]",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 13
+  },
+  {
+    "id": "fc_ch3_04",
+    "topic": "ch3",
+    "tag": "syntax",
+    "front": "Cú pháp `enumerate(iterable, start=0)` trả về gì?",
+    "back": "Trả về iterator sinh ra từng cặp `(chi_so, phan_tu)`. Tham số `start` mặc định là `0` (có thể đặt `start=1` khi đánh số thứ tự tự nhiên).",
+    "code_example": "list(enumerate(['a', 'b'], start=1))  # [(1, 'a'), (2, 'b')]",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 15
+  },
+  {
+    "id": "fc_ch3_05",
+    "topic": "ch3",
+    "tag": "trap",
+    "front": "`zip(a, b)` xử lý thế nào khi `a` dài 3 phần tử và `b` dài 5 phần tử? Cần gì nếu muốn lấy hết?",
+    "back": "`zip()` tự động DỪNG lại theo iterable **ngắn nhất** (trả 3 cặp). Muốn lấy hết độ dài lớn nhất thì dùng `itertools.zip_longest(a, b, fillvalue=None)`.",
+    "code_example": "list(zip([1, 2], [10, 20, 30]))  # [(1, 10), (2, 20)]",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "fc_ch3_06",
+    "topic": "ch3",
+    "tag": "trap",
+    "front": "Kết quả của `any([])` và `all([])` trên danh sách rỗng là gì?",
+    "back": "`any([])` là `False` (không có phần tử nào đúng). `all([])` là `True` (vacuous truth — không có phần tử nào sai)!",
+    "code_example": "print(any([]), all([]))  # False True",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 17
+  },
+  {
+    "id": "fc_ch3_07",
+    "topic": "ch3",
+    "tag": "core",
+    "front": "Để tự xây dựng một lớp `Iterator` chuẩn (như `SlidingWindow`), cần cài 2 phương thức nào?",
+    "back": "`__iter__(self)` trả về `self`, và `__next__(self)` trả về phần tử tiếp theo hoặc `raise StopIteration` khi hết dữ liệu.",
+    "code_example": "class Count:\n    def __iter__(self): return self\n    def __next__(self): raise StopIteration",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 21
+  },
+  {
+    "id": "fc_ch3_08",
+    "topic": "ch3",
+    "tag": "core",
+    "front": "Sự khác biệt cốt lõi giữa `Iterator` và `Iterable` tái sử dụng nhiều lần?",
+    "back": "Một `Iterator` (như `map`, `filter`, `generator`, hoặc đối tượng tự cài `__next__`) chỉ duyệt được **1 lần** rồi cạn. Nếu muốn `for` nhiều lần trên cùng một đối tượng dữ liệu, `__iter__` của `Iterable` nên trả về một iterator mới mỗi lần gọi.",
+    "code_example": "it = iter([1, 2]); list(it) == [1, 2]; list(it) == []",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 22
+  },
+  {
+    "id": "fc_ch3_09",
+    "topic": "ch3",
+    "tag": "core",
+    "front": "Sự khác biệt giữa `yield` và `return` trong hàm Python?",
+    "back": "`return` kết thúc hàm hẳn và trả giá trị một lần. `yield` biến hàm thành **Generator function**: tạm dừng hàm, trả về một giá trị, giữ nguyên toàn bộ biến cục bộ/trạng thái để lần `next()` sau chạy tiếp ngay sau dòng `yield`.",
+    "code_example": "def gen():\n    yield 1\n    yield 2",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 31
+  },
+  {
+    "id": "fc_ch3_10",
+    "topic": "ch3",
+    "tag": "trap",
+    "front": "Khi gọi `g = my_generator()` (hàm chứa `yield`), thân hàm có chạy ngay dòng `print` đầu tiên không?",
+    "back": "KHÔNG! Gọi hàm generator chỉ trả về đối tượng `generator` mà chưa thực thi dòng code nào bên trong. Thân hàm chỉ bắt đầu chạy tới `yield` đầu tiên khi gọi `next(g)` hoặc lặp `for`.",
+    "code_example": "def g(): print('start'); yield 1\nx = g()      # chưa in gì!\nnext(x)      # lúc này mới in 'start'",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 30
+  },
+  {
+    "id": "fc_ch3_11",
+    "topic": "ch3",
+    "tag": "core",
+    "front": "So sánh Generator Expression `(x*x for x in range(N))` và List Comprehension `[x*x for x in range(N)]`?",
+    "back": "List comprehension tính và cấp phát toàn bộ N phần tử ngay vào RAM. Generator expression dùng ngoặc tròn `(...)` chỉ tính từng phần tử khi cần (O(1) bộ nhớ), rất tối ưu khi đọc file lớn hoặc pipeline.",
+    "code_example": "sum(x*x for x in range(1000000))  # tiết kiệm RAM",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 34
+  },
+  {
+    "id": "fc_ch3_12",
+    "topic": "ch3",
+    "tag": "syntax",
+    "front": "`reversed(seq)` khác gì với `seq.reverse()`?",
+    "back": "`seq.reverse()` chỉ có trên `list`, đảo tại chỗ và trả về `None`. `reversed(seq)` trả về một iterator duyệt ngược và dùng được cho `list`, `tuple`, `str`, `range` mà không sửa dữ liệu gốc.",
+    "code_example": "''.join(reversed('abc'))  # 'cba'",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 14
+  },
+  {
+    "id": "fc_ch4_01",
+    "topic": "ch4",
+    "tag": "core",
+    "front": "Phân biệt toán tử `==` và `is` trong Python?",
+    "back": "`a == b` so sánh **giá trị** (gọi `__eq__`). `a is b` so sánh **danh tính đối tượng** (`id(a) == id(b)` — có trỏ cùng một vùng nhớ/object không). Luôn dùng `is None` / `is not None` khi kiểm tra `None`.",
+    "code_example": "a = [1, 2]; b = [1, 2]\na == b  # True\na is b  # False",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 6
+  },
+  {
+    "id": "fc_ch4_02",
+    "topic": "ch4",
+    "tag": "core",
+    "front": "Phân biệt Rebinding (gán lại tên) và Mutation (thay đổi nội dung object)?",
+    "back": "Rebinding (`x = ...`) chỉ gắn tên biến `x` sang một object khác, KHÔNG ảnh hưởng biến alias khác cùng trỏ object cũ. Mutation (`x.append(...)`, `x[0] = ...`) sửa trực tiếp nội dung object, nên mọi alias cùng trỏ tới nó đều thấy thay đổi!",
+    "code_example": "a = [1]; b = a\nb.append(2)  # a thành [1, 2]\nb = [9]      # rebinding b, a vẫn [1, 2]",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 7
+  },
+  {
+    "id": "fc_ch4_03",
+    "topic": "ch4",
+    "tag": "core",
+    "front": "Kể tên các kiểu dữ liệu Immutable và Mutable cơ bản nhất trong Python?",
+    "back": "**Immutable** (không thể sửa nội dung tại chỗ): `int`, `float`, `bool`, `str`, `tuple`, `frozenset`. **Mutable** (có thể sửa tại chỗ): `list`, `dict`, `set`, và đa số instance class tự định nghĩa.",
+    "code_example": "s = 'abc' -> s += 'd' là tạo chuỗi MỚI (rebinding), không mutate 'abc'",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 9
+  },
+  {
+    "id": "fc_ch4_04",
+    "topic": "ch4",
+    "tag": "trap",
+    "front": "Shallow copy (`a.copy()`, `a[:]`, `copy.copy(a)`) khác gì Deep copy (`copy.deepcopy(a)`)?",
+    "back": "Shallow copy chỉ tạo vỏ container mới ở tầng ngoài, còn các phần tử con bên trong (vd list lồng nhau) vẫn dùng chung tham chiếu! Deep copy sao chép đệ quy toàn bộ các tầng lồng nhau nên hoàn toàn độc lập.",
+    "code_example": "a = [[1, 2]]\nb = a.copy()\nb[0].append(3)  # a cũng thành [[1, 2, 3]]!",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 10
+  },
+  {
+    "id": "fc_ch4_05",
+    "topic": "ch4",
+    "tag": "core",
+    "front": "Quy tắc tra cứu tên biến **LEGB** hoạt động theo thứ tự nào?",
+    "back": "1) **L**ocal (trong hàm hiện tại) -> 2) **E**nclosing (trong các hàm bao ngoài) -> 3) **G**lobal (cấp module) -> 4) **B**uilt-in (`len`, `print`, `sum`...). Nếu không thấy ở cả 4 tầng thì ném `NameError`.",
+    "code_example": "x = 'G'\ndef f():\n    x = 'L'\n    print(x)  # 'L'",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "fc_ch4_06",
+    "topic": "ch4",
+    "tag": "trap",
+    "front": "Khi nào xảy ra lỗi `UnboundLocalError` trong hàm?",
+    "back": "Khi bên trong thân hàm có phép gán `x = ...` (hoặc `x += 1`) mà không khai báo `global x`/`nonlocal x`: Python biên dịch coi `x` là biến Local trong toàn hàm, nên dòng đọc `x` phía trước phép gán sẽ báo `UnboundLocalError`!",
+    "code_example": "x = 10\ndef f():\n    print(x)  # UnboundLocalError!\n    x = 20",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "fc_ch4_07",
+    "topic": "ch4",
+    "tag": "core",
+    "front": "Phân biệt từ khóa `global` và `nonlocal`?",
+    "back": "`global x` cho phép gán lại biến ở phạm vi module (G). `nonlocal x` cho phép gán lại biến ở phạm vi hàm bao ngoài gần nhất (E), không phải global và không tạo biến local mới.",
+    "code_example": "def outer():\n    c = 0\n    def inner(): nonlocal c; c += 1",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 20
+  },
+  {
+    "id": "fc_ch4_08",
+    "topic": "ch4",
+    "tag": "trap",
+    "front": "Vì sao không nên đặt tên biến trùng với tên hàm dựng sẵn (Shadowing) như `list = [1, 2]` hoặc `sum = 0`?",
+    "back": "Vì biến Local/Global che khuất (shadow) tầng Built-in theo quy tắc LEGB. Sau đó gọi `list(...)` hoặc `sum(...)` trong cùng phạm vi sẽ bị lỗi `TypeError: 'list' object is not callable`!",
+    "code_example": "list = [1, 2]\n# list('abc') -> TypeError!",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 21
+  },
+  {
+    "id": "fc_ch4_09",
+    "topic": "ch4",
+    "tag": "core",
+    "front": "Cơ chế truyền đối số vào hàm trong Python (Call by Object Reference / Call by Sharing) hoạt động ra sao?",
+    "back": "Tham số hình thức nhận **cùng tham chiếu object** với đối số truyền vào (như gán `param = arg`). Nếu bên trong hàm **mutate** object khả biến (`param.append(...)`), biến ngoài đổi theo. Nếu **rebind** (`param = [...]`), biến ngoài KHÔNG đổi.",
+    "code_example": "def f(lst): lst.append(9); lst = []\na = [1]; f(a); print(a)  # [1, 9]",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 25
+  },
+  {
+    "id": "fc_ch4_10",
+    "topic": "ch4",
+    "tag": "trap",
+    "front": "Bẫy Mutable Default Argument: `def add_item(x, items=[]):` gây lỗi gì và sửa thế nào?",
+    "back": "Giá trị mặc định `items=[]` chỉ được tạo **ĐÚNG 1 LẦN** lúc định nghĩa `def`, nên các lần gọi sau dùng chung mãi một list! Cách sửa chuẩn: `def add_item(x, items=None):` rồi `if items is None: items = []`.",
+    "code_example": "def add(x, items=None):\n    if items is None: items = []\n    items.append(x)\n    return items",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 30
+  },
+  {
+    "id": "fc_ch4_11",
+    "topic": "ch4",
+    "tag": "trap",
+    "front": "Trên list, `a += [3]` và `a = a + [3]` khác nhau chỗ nào khi có biến alias `b = a`?",
+    "back": "`a += [3]` gọi `__iadd__` nên **mutate tại chỗ** (cả `a` và `b` đều đổi!). Còn `a = a + [3]` tạo list mới rồi **rebind** `a`, nên `b` vẫn giữ list cũ.",
+    "code_example": "a = [1]; b = a\na += [2]   # b thành [1, 2]\na = a + [3] # a thành [1, 2, 3], b vẫn [1, 2]",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 28
+  },
+  {
+    "id": "fc_ch4_12",
+    "topic": "ch4",
+    "tag": "core",
+    "front": "Muốn viết hàm nhận một `list` đầu vào để xử lý mà tuyệt đối không làm biến đổi `list` gốc của người gọi?",
+    "back": "Tạo bản sao ở đầu hàm (`data = lst.copy()` hoặc `copy.deepcopy(lst)` nếu chứa object lồng nhau) rồi thao tác trên `data` và `return data`.",
+    "code_example": "def clean(nums):\n    res = [x for x in nums if x >= 0]\n    return res",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 29
+  },
+  {
+    "id": "fc_ch5_01",
+    "topic": "ch5",
+    "tag": "syntax",
+    "front": "Vai trò của `__init__(self, ...)` và tham số `self` trong class Python?",
+    "back": "`__init__` là phương thức khởi tạo tự chạy khi tạo đối tượng mới (`obj = MyClass(...)`). `self` đại diện cho chính instance đang gọi phương thức; luôn phải viết `self` làm tham số đầu tiên của mọi instance method.",
+    "code_example": "class Point:\n    def __init__(self, x, y):\n        self.x = x; self.y = y",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 23
+  },
+  {
+    "id": "fc_ch5_02",
+    "topic": "ch5",
+    "tag": "trap",
+    "front": "Class attribute vs Instance attribute: chuyện gì xảy ra khi gán `obj.count = 5` nếu `count` là class attribute?",
+    "back": "Gán `obj.count = 5` tạo một **instance attribute riêng** trên `obj` che khuất class attribute, KHÔNG làm thay đổi `MyClass.count` hay giá trị của các instance khác! Muốn tăng class attribute (như `Employee_count`) phải viết `Employee.Employee_count += 1`.",
+    "code_example": "class Emp:\n    count = 0\n    def __init__(self):\n        Emp.count += 1",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 38
+  },
+  {
+    "id": "fc_ch5_03",
+    "topic": "ch5",
+    "tag": "core",
+    "front": "Quy ước đóng gói `_attr` và Name Mangling `__attr` trong Python khác nhau thế nào?",
+    "back": "`_attr` (1 gạch dưới) chỉ là quy ước \"private nội bộ\" (vẫn truy cập được). `__attr` (2 gạch dưới, không kết thúc bằng `__`) kích hoạt Name Mangling đổi tên thành `_TenLop__attr` để tránh xung đột khi kế thừa.",
+    "code_example": "class A:\n    def __init__(self): self.__x = 10\n# truy cập qua a._A__x",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 40
+  },
+  {
+    "id": "fc_ch5_04",
+    "topic": "ch5",
+    "tag": "syntax",
+    "front": "Cách dùng `@property` và `@prop.setter` để kiểm tra dữ liệu hợp lệ khi gán thuộc tính?",
+    "back": "`@property` định nghĩa getter cho thuộc tính (gọi như `obj.x` không cần `()`). `@x.setter` chặn phép gán `obj.x = val` để kiểm tra điều kiện trước khi lưu vào `self._x`.",
+    "code_example": "@property\ndef radius(self): return self._r\n@radius.setter\ndef radius(self, v):\n    if v < 0: raise ValueError\n    self._r = v",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 42
+  },
+  {
+    "id": "fc_ch5_05",
+    "topic": "ch5",
+    "tag": "syntax",
+    "front": "Gọi hàm khởi tạo của lớp cha trong lớp con bằng `super()` viết thế nào cho đúng?",
+    "back": "`super().__init__(arg1, arg2)` — **KHÔNG** truyền `self` vào trong `super().__init__(...)`! (Khác với viết `Parent.__init__(self, ...)` phải có `self`).",
+    "code_example": "class Square(Rectangle):\n    def __init__(self, color, name, side):\n        super().__init__(color, name, side, side)",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 50
+  },
+  {
+    "id": "fc_ch5_06",
+    "topic": "ch5",
+    "tag": "core",
+    "front": "`isinstance(obj, Cls)` và `issubclass(Sub, Cls)` trả về gì?",
+    "back": "`isinstance(obj, Cls)` trả `True` nếu `obj` là instance của `Cls` hoặc lớp con của `Cls`. `issubclass(Sub, Cls)` kiểm tra quan hệ kế thừa giữa 2 lớp (mọi lớp đều là subclass của chính nó).",
+    "code_example": "isinstance(Square('r','s',2), Rectangle)  # True",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 54
+  },
+  {
+    "id": "fc_ch5_07",
+    "topic": "ch5",
+    "tag": "core",
+    "front": "MRO (Method Resolution Order) trong đa kế thừa hoạt động theo thuật toán nào?",
+    "back": "Theo tuyến tính hóa C3 (từ trái sang phải, sâu trước nhưng giữ thứ tự cha sau con): tra cứu trong `Cls.__mro__`. Với `class D(B, C):`, Python tìm ở `D` -> `B` -> `C` -> lớp cha chung `A` -> `object`.",
+    "code_example": "print(D.__mro__)",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 59
+  },
+  {
+    "id": "fc_ch5_08",
+    "topic": "ch5",
+    "tag": "trap",
+    "front": "Khi nạp chồng `__add__(self, other)` (như `PHANSO`, `MyComplexNumber`, `Point`), cần trả về cái gì?",
+    "back": "Phải `return` một **object mới** cùng kiểu (vd `return PHANSO(tu, mau)`), tuyệt đối không chỉ `print` bên trong `__add__` hoặc sửa `self` tại chỗ.",
+    "code_example": "def __add__(self, other):\n    return Point(self.x + other.x, self.y + other.y)",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 69
+  },
+  {
+    "id": "fc_ch5_09",
+    "topic": "ch5",
+    "tag": "syntax",
+    "front": "Tên các special methods nạp chồng các toán tử `+`, `-`, `*`, `/`, `==`, `<`, `>`?",
+    "back": "`+`: `__add__`, `-`: `__sub__`, `*`: `__mul__`, `/`: `__truediv__`, `==`: `__eq__`, `<`: `__lt__`, `>`: `__gt__`.",
+    "code_example": "def __lt__(self, other):\n    return self.magnitude() < other.magnitude()",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 64
+  },
+  {
+    "id": "fc_ch5_10",
+    "topic": "ch5",
+    "tag": "core",
+    "front": "Khác biệt giữa `__str__` và `__repr__`?",
+    "back": "`__str__` tạo chuỗi dễ đọc cho người dùng cuối (dùng bởi `print(obj)` và `str(obj)`). `__repr__` tạo chuỗi đại diện chính xác cho lập trình viên/debug (`repr(obj)` hoặc in phần tử bên trong list). Nếu thiếu `__str__`, Python dùng `__repr__` thay thế.",
+    "code_example": "def __str__(self): return f'{self.tu}/{self.mau}'",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 86
+  },
+  {
+    "id": "fc_ch5_11",
+    "topic": "ch5",
+    "tag": "syntax",
+    "front": "Cách tạo Abstract Base Class (lớp trừu tượng) không cho khởi tạo trực tiếp?",
+    "back": "Kế thừa từ `abc.ABC` và gắn decorator `@abstractmethod` lên phương thức trừu tượng. Mọi lớp con cụ thể bắt buộc phải override hết các `@abstractmethod` mới khởi tạo được.",
+    "code_example": "from abc import ABC, abstractmethod\nclass Sensor(ABC):\n    @abstractmethod\n    def read(self): pass",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 81
+  },
+  {
+    "id": "fc_ch5_12",
+    "topic": "ch5",
+    "tag": "core",
+    "front": "Phân biệt `@classmethod` và `@staticmethod`?",
+    "back": "`@classmethod` nhận tham số đầu là `cls` (lớp), thường dùng làm factory method (`from_string`). `@staticmethod` không nhận `self` lẫn `cls`, chỉ là hàm tiện ích đặt chung namespace của class.",
+    "code_example": "@classmethod\ndef from_str(cls, s): ...",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 88
+  },
+  {
+    "id": "fc_ch6_01",
+    "topic": "ch6",
+    "tag": "core",
+    "front": "4 thuộc tính mô tả cấu trúc của một NumPy `ndarray`?",
+    "back": "`arr.shape` (tuple kích thước từng chiều), `arr.ndim` (số chiều), `arr.size` (tổng số phần tử), `arr.dtype` (kiểu dữ liệu phần tử).",
+    "code_example": "a = np.zeros((3, 4))\n# shape=(3,4), ndim=2, size=12, dtype=float64",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 10
+  },
+  {
+    "id": "fc_ch6_02",
+    "topic": "ch6",
+    "tag": "syntax",
+    "front": "Phân biệt `np.arange(start, stop, step)` và `np.linspace(start, stop, num)`?",
+    "back": "`np.arange(0, 10, 2)` dùng BƯỚC NHẢY `step`, và `stop` bị BỎ RA (exclusive). `np.linspace(0, 1, 11)` dùng SỐ ĐIỂM `num` cách đều, và `stop` ĐƯỢC LẤY CẢ (inclusive) mặc định.",
+    "code_example": "np.linspace(0, 1, 5)  # [0., 0.25, 0.5, 0.75, 1.]",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 1
+  },
+  {
+    "id": "fc_ch6_03",
+    "topic": "ch6",
+    "tag": "trap",
+    "front": "Bẫy cực hay sai của NumPy Slicing: `b = a[2:6]; b[0] = 100` có làm đổi `a` không?",
+    "back": "CÓ! Slicing cơ bản trên NumPy trả về **VIEW** (dùng chung vùng nhớ dữ liệu với `a`), khác hẳn slicing trên Python list (tạo copy nông). Muốn tách độc lập phải viết `c = a[2:6].copy()`!",
+    "code_example": "a = np.array([10, 20, 30, 40])\nb = a[1:3]; b[0] = 99\nprint(a)  # [10 99 30 40]",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "fc_ch6_04",
+    "topic": "ch6",
+    "tag": "trap",
+    "front": "Fancy indexing (`a[[0, 2]]`) và Boolean masking (`a[a > 0]`) trả về View hay Copy?",
+    "back": "Cả hai đều trả về **COPY** (bản sao mới), sửa trên kết quả trả về KHÔNG làm đổi mảng gốc `a`. Tuy nhiên gán trực tiếp `a[a < 0] = 0` thì sửa trực tiếp vào `a`.",
+    "code_example": "sub = a[[0, 2]]  # copy mới",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "fc_ch6_05",
+    "topic": "ch6",
+    "tag": "syntax",
+    "front": "Khác biệt giữa `A * B` và `A @ B` (`np.dot(A, B)`) trên ma trận NumPy?",
+    "back": "`A * B` là nhân **từng phần tử tương ứng** (element-wise, đòi hỏi cùng shape hoặc broadcast được). `A @ B` hoặc `np.dot(A, B)` là **tích ma trận** chuẩn đại số tuyến tính (`(m, k) @ (k, n) -> (m, n)`).",
+    "code_example": "C = A @ B  # tích ma trận\nAT = A.T   # chuyển vị",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 19
+  },
+  {
+    "id": "fc_ch6_06",
+    "topic": "ch6",
+    "tag": "core",
+    "front": "2 quy tắc Broadcasting của NumPy khi cộng/nhân hai mảng khác `shape`?",
+    "back": "So khớp từng chiều từ **PHẢI sang TRÁI**: hai chiều tương thích nếu (1) bằng nhau, hoặc (2) một trong hai bằng `1` (mảng thiếu chiều coi như có `1` ở bên trái). Nếu không thỏa cả 2 -> `ValueError`.",
+    "code_example": "(4, 3) + (3,)   -> OK (thành (4, 3))\n(4, 3) + (4, 1) -> OK (thành (4, 3))\n(4, 3) + (4,)   -> LỖI!",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 21
+  },
+  {
+    "id": "fc_ch6_07",
+    "topic": "ch6",
+    "tag": "trap",
+    "front": "Trên mảng 2D `X` (hàng = mẫu, cột = đặc trưng), `axis=0` và `axis=1` tính theo chiều nào?",
+    "back": "`axis=0` gộp theo chiều dọc (tức tính cho **TỪNG CỘT**, kết quả dài bằng số cột). `axis=1` gộp theo chiều ngang (tính cho **TỪNG HÀNG**, kết quả dài bằng số hàng).",
+    "code_example": "X = np.ones((5, 3))\nX.mean(axis=0).shape  # (3,)\nX.mean(axis=1).shape  # (5,)",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 31
+  },
+  {
+    "id": "fc_ch6_08",
+    "topic": "ch6",
+    "tag": "syntax",
+    "front": "Phân biệt `np.concatenate`, `np.vstack`, `np.hstack` và `np.stack`?",
+    "back": "`vstack([A, B])` nối dọc theo hàng (`axis=0`); `hstack([A, B])` nối ngang theo cột (`axis=1`) giữ nguyên số chiều. `np.stack([A, B], axis=0)` tạo thêm **1 chiều mới**.",
+    "code_example": "A = np.zeros((2,3)); B = np.ones((2,3))\nnp.vstack([A,B]).shape  # (4, 3)\nnp.stack([A,B]).shape   # (2, 2, 3)",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 29
+  },
+  {
+    "id": "fc_ch6_09",
+    "topic": "ch6",
+    "tag": "trap",
+    "front": "Tại sao trong `X` có chứa `np.nan`, gọi `np.mean(X)` trả về `nan`, và sửa bằng hàm gì?",
+    "back": "Mọi phép toán thường với `np.nan` đều lan truyền thành `nan` (và `x == np.nan` luôn là `False`!). Phải kiểm tra bằng `np.isnan(x)` hoặc `np.isfinite(x)`, và tính thống kê bỏ qua NaN bằng `np.nanmean(X)`, `np.nanstd(X)`.",
+    "code_example": "np.nanmean(np.array([1.0, np.nan, 3.0]))  # 2.0",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 33
+  },
+  {
+    "id": "fc_ch6_10",
+    "topic": "ch6",
+    "tag": "trap",
+    "front": "Khi viết Boolean Mask nhiều điều kiện trong NumPy/Pandas, lỗi hay gặp nhất là gì?",
+    "back": "Dùng `and`/`or`/`not` thay cho `&`/`|`/`~`, hoặc **quên bọc ngoặc đơn `(...)`** quanh từng điều kiện so sánh (vì `&` có độ ưu tiên cao hơn `>`/`<`!).",
+    "code_example": "mask = (x >= 0) & (x <= 100)",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "fc_ch6_11",
+    "topic": "ch6",
+    "tag": "core",
+    "front": "Khi chuẩn hóa cột `z = (X - mu) / std`, làm sao tránh chia cho 0 nếu có cột hằng số (`std == 0`)?",
+    "back": "Thay các phần tử `std == 0` bằng `1.0` trước khi chia: `safe_std = np.where(std == 0, 1.0, std)`, khi đó `(X - mu) / safe_std` cho ra `0.0` ở cột đó thay vì `NaN` hay `inf`.",
+    "code_example": "safe_std = np.where(std == 0, 1.0, std)\nZ = (X - mu) / safe_std",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "fc_ch6_12",
+    "topic": "ch6",
+    "tag": "syntax",
+    "front": "Dùng `reshape(-1, k)` trong NumPy có ý nghĩa gì?",
+    "back": "`-1` bảo NumPy tự suy luận kích thước chiều đó sao cho tổng `size` không đổi. Ví dụ mảng 12 phần tử `.reshape(-1, 3)` ra shape `(4, 3)`.",
+    "code_example": "np.arange(12).reshape(-1, 3).shape  # (4, 3)",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 15
+  },
+  {
+    "id": "fc_ch7_01",
+    "topic": "ch7",
+    "tag": "trap",
+    "front": "Khác biệt thứ tự kích thước ảnh giữa Pillow (`Image`), NumPy/Matplotlib, và OpenCV?",
+    "back": "Pillow `img.size` theo `(width, height)`, hệ màu RGB. Mảng NumPy của ảnh màu có shape `(height, width, channels)` với RGB; riêng OpenCV (`cv2.imread`) đọc mặc định theo thứ tự kênh **BGR**!",
+    "code_example": "img.size        # (W, H) trong Pillow\narr.shape       # (H, W, 3) trong NumPy",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 8
+  },
+  {
+    "id": "fc_ch7_02",
+    "topic": "ch7",
+    "tag": "trap",
+    "front": "Bẫy tràn số `uint8` khi tăng độ sáng ảnh `img + 50`?",
+    "back": "Kiểu `uint8` chỉ chứa `0..255`. Cộng trực tiếp `np.uint8(220) + 50` bị tràn vòng (wrap-around) về `14` làm điểm sáng biến thành đen! Phải ép sang `int16`/`float32` rồi `np.clip(..., 0, 255).astype(np.uint8)`.",
+    "code_example": "bright = np.clip(img.astype(np.int16) + 50, 0, 255).astype(np.uint8)",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 15
+  },
+  {
+    "id": "fc_ch7_03",
+    "topic": "ch7",
+    "tag": "core",
+    "front": "Trong xử lý ảnh, ngưỡng nhị phân (Binary Thresholding) hoạt động thế nào?",
+    "back": "Chuyển ảnh xám `(H, W)` thành 2 mức đen/trắng bằng cách so sánh từng pixel với ngưỡng `T`: `binary = (gray >= T).astype(np.uint8) * 255` (hoặc `np.where(gray >= T, 255, 0)`).",
+    "code_example": "mask = gray >= 128",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 13
+  },
+  {
+    "id": "fc_ch7_04",
+    "topic": "ch7",
+    "tag": "core",
+    "front": "Trong Python 3, phân biệt `str` và `bytes` cùng hai thao tác `encode()` / `decode()`?",
+    "back": "`str` lưu chuỗi ký tự Unicode. `bytes` lưu dãy byte nhị phân thô (`b'...'`). `s.encode('utf-8')` chuyển `str -> bytes`; `b.decode('utf-8')` chuyển `bytes -> str`.",
+    "code_example": "b = 'Việt'.encode('utf-8')\ns = b.decode('utf-8')",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 23
+  },
+  {
+    "id": "fc_ch7_05",
+    "topic": "ch7",
+    "tag": "core",
+    "front": "Vì sao khi so sánh chuỗi tiếng Việt cần `unicodedata.normalize('NFC', s)` và `.casefold()`?",
+    "back": "Một chữ có dấu (như `ế`) có thể lưu dạng dựng sẵn (NFC, 1 code point) hoặc tổ hợp (NFD, nhiều code point) nên `==` sẽ sai dù hiển thị giống hệt! Chuẩn hóa về `NFC` và dùng `.casefold()` để so khớp không phân biệt hoa thường chuẩn Unicode.",
+    "code_example": "unicodedata.normalize('NFC', s).casefold()",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 23
+  },
+  {
+    "id": "fc_ch7_06",
+    "topic": "ch7",
+    "tag": "trap",
+    "front": "Vì sao không thể tách từ tiếng Việt chính xác chỉ bằng `text.split()`?",
+    "back": "Tiếng Việt dùng khoảng trắng để ngăn cách **tiếng (âm tiết)**, không phải từ ghép (vd `'sinh viên'`, `'trí tuệ nhân tạo'` bị tách rời thành từng tiếng đơn lẻ làm mất nghĩa).",
+    "code_example": "'sinh viên'.split()  # ['sinh', 'viên'] thay vì ['sinh viên']",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 26
+  },
+  {
+    "id": "fc_ch7_07",
+    "topic": "ch7",
+    "tag": "syntax",
+    "front": "Các hàm cơ bản của module `re` (Regex) và `collections.Counter` khi trích xuất & đếm dữ liệu text?",
+    "back": "`re.findall(pattern, text)` trả về list các chuỗi khớp; `re.sub(pattern, repl, text)` thay thế. `Counter(tokens).most_common(k)` trả về k phần tử xuất hiện nhiều nhất.",
+    "code_example": "nums = re.findall(r'\\d+(?:\\.\\d+)?', text)\ntop = Counter(words).most_common(5)",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 28
+  },
+  {
+    "id": "fc_ch7_08",
+    "topic": "ch7",
+    "tag": "core",
+    "front": "4 bước chuẩn hóa chuỗi thời gian (Time Series) trong Pandas?",
+    "back": "1) `pd.to_datetime(col, errors='coerce')` chuyển lỗi thành `NaT`. 2) Sắp xếp theo thời gian `sort_values`. 3) Xử lý bản ghi trùng timestamp. 4) Đặt làm `DatetimeIndex` và chuẩn tần suất bằng `.asfreq(...)` hoặc `.resample(...)`.",
+    "code_example": "df['ts'] = pd.to_datetime(df['ts'], errors='coerce')",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 36
+  },
+  {
+    "id": "fc_ch7_09",
+    "topic": "ch7",
+    "tag": "syntax",
+    "front": "Phân biệt `resample('1D').mean()` và `rolling(window=3).mean()` trên chuỗi thời gian?",
+    "back": "`resample('1D').mean()` thay đổi tần suất (gom nhóm theo ngày/giờ mới rồi tính trung bình). `rolling(3).mean()` giữ nguyên tần suất và tính trung bình trượt trên cửa sổ 3 bước gần nhất.",
+    "code_example": "s.resample('D').mean()\ns.rolling(3).mean()",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 37
+  },
+  {
+    "id": "fc_ch7_10",
+    "topic": "ch7",
+    "tag": "trap",
+    "front": "Bẫy rò rỉ dữ liệu (Data Leakage) khi nội suy/điền thiếu chuỗi thời gian trước khi chia Train/Test?",
+    "back": "Nếu nội suy tuyến tính (`interpolate`) hoặc tính mean/std trên toàn bộ chuỗi rồi mới chia Train/Test, thông tin tương lai từ tập Test đã rò rỉ vào tập Train! Phải chia theo thời gian (split trước) hoặc chỉ dùng giá trị quá khứ (`ffill`).",
+    "code_example": "# Chia train/test theo mốc thời gian TRƯỚC khi fit scaler hay nội suy",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 44
+  },
+  {
+    "id": "fc_ch7_11",
+    "topic": "ch7",
+    "tag": "core",
+    "front": "Nguyên tắc Non-Destructive Pipeline khi xử lý 4 loại dữ liệu (Ảnh, Văn bản, Thời gian, Âm thanh)?",
+    "back": "Luôn giữ nguyên dữ liệu thô ban đầu (không ghi đè file/biến gốc), tạo bản sao để làm sạch, ghi nhận số bản ghi lỗi/bị loại, và giữ quy trình tái lập được.",
+    "code_example": "clean = raw.copy()",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "fc_ch7_12",
+    "topic": "ch7",
+    "tag": "core",
+    "front": "Khác biệt giữa `resample('h').asfreq()` và `resample('h').mean()` khi có mốc giờ bị thiếu?",
+    "back": "`.asfreq()` chỉ chèn các mốc thời gian đều nhau và để `NaN` tại mốc thiếu mà không tổng hợp; `.mean()` gom các điểm rơi vào cùng khung giờ và tính trung bình.",
+    "code_example": "ts.resample('1h').mean()",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 36
+  },
+  {
+    "id": "fc_ch8_01",
+    "topic": "ch8",
+    "tag": "core",
+    "front": "Phân biệt `pd.Series` và `pd.DataFrame`?",
+    "back": "`Series` là mảng 1 chiều gắn nhãn chỉ số (`index`). `DataFrame` là bảng 2 chiều gồm nhiều cột (mỗi cột là một `Series` dùng chung `index` hàng).",
+    "code_example": "type(df['BasePay'])     # Series\ntype(df[['BasePay']])   # DataFrame",
+    "source_file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+    "source_page": 10
+  },
+  {
+    "id": "fc_ch8_02",
+    "topic": "ch8",
+    "tag": "trap",
+    "front": "Cực kỳ quan trọng: Khác biệt giữa `.loc[a:b]` và `.iloc[a:b]` khi slice DataFrame?",
+    "back": "`.loc` truy cập theo **NHÃN (label)** và lát cắt `a:b` **LẤY CẢ điểm cuối `b` (inclusive)**! `.iloc` truy cập theo **VỊ TRÍ SỐ NGUYÊN (0-based)** và lát cắt `a:b` **BỎ điểm cuối `b` (exclusive)** giống Python list.",
+    "code_example": "df.loc['r2':'r4']  # gồm r2, r3, r4\ndf.iloc[1:3]      # chỉ vị trí 1, 2",
+    "source_file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+    "source_page": 46
+  },
+  {
+    "id": "fc_ch8_03",
+    "topic": "ch8",
+    "tag": "trap",
+    "front": "Chuyện gì xảy ra khi cộng 2 `Series` có `index` lệch nhau (`s1 + s2`), và tại sao `fill_value=0` đôi khi nguy hiểm?",
+    "back": "Pandas căn chỉnh theo **nhãn index**; index chỉ có ở 1 Series sẽ thành `NaN`. Dùng `s1.add(s2, fill_value=0)` thay `NaN` bằng `0` — nhưng nếu giá trị thiếu là \"chưa đo được\" thì biến thành `0` sẽ làm sai lệch trung bình thực tế!",
+    "code_example": "s1.add(s2, fill_value=0)",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "fc_ch8_04",
+    "topic": "ch8",
+    "tag": "syntax",
+    "front": "Khi cột số bị lẫn chuỗi `'NA'` hoặc `'error'`, làm sao chuyển sang kiểu số an toàn trong Pandas?",
+    "back": "Dùng `pd.to_numeric(df['col'], errors='coerce')` để biến mọi giá trị không ép kiểu được thành `NaN` thay vì văng `ValueError`.",
+    "code_example": "clean['pm25'] = pd.to_numeric(clean['pm25'], errors='coerce')",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "fc_ch8_05",
+    "topic": "ch8",
+    "tag": "trap",
+    "front": "Cách gán giá trị có điều kiện cho cột DataFrame tránh lỗi `SettingWithCopyWarning`?",
+    "back": "Không gán kiểu chuỗi `df[cond]['col'] = val`! Luôn tạo bản sao tường minh `clean = raw.copy()` và gán qua một phép `.loc[cond, 'col'] = val`.",
+    "code_example": "clean.loc[clean['pm25'] < 0, 'pm25'] = np.nan",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "fc_ch8_06",
+    "topic": "ch8",
+    "tag": "syntax",
+    "front": "Khác biệt giữa `nunique()`, `unique()`, và `value_counts()` trên một cột Pandas Series?",
+    "back": "`unique()` trả về mảng các giá trị phân biệt. `nunique()` trả về **số lượng** giá trị phân biệt (mặc định bỏ `NaN`). `value_counts()` đếm tần suất từng giá trị và tự xếp giảm dần.",
+    "code_example": "sal['JobTitle'].nunique()\nsal['JobTitle'].value_counts().head(5)",
+    "source_file": "01-SF Salaries Exercise.ipynb",
+    "source_page": 1
+  },
+  {
+    "id": "fc_ch8_07",
+    "topic": "ch8",
+    "tag": "syntax",
+    "front": "Cú pháp `groupby` với Named Aggregation (đặt tên cột kết quả trực tiếp) trong Pandas?",
+    "back": "`df.groupby('col', as_index=False).agg(ten_moi=('cot_goc', 'ham'))`. Lưu ý `'size'` đếm TẤT CẢ hàng (kể cả NaN), còn `'count'` chỉ đếm giá trị KHÔNG thiếu!",
+    "code_example": "clean.groupby('station_id', as_index=False).agg(\n    n_rows=('pm25', 'size'),\n    n_valid=('pm25', 'count'),\n    mean_pm25=('pm25', 'mean')\n)",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 5
+  },
+  {
+    "id": "fc_ch8_08",
+    "topic": "ch8",
+    "tag": "syntax",
+    "front": "Cách dùng `df.assign(...)` để thêm cột mới mà không làm đổi DataFrame gốc?",
+    "back": "`df.assign(new_col=...)` luôn trả về một **DataFrame mới** chứa cột mới, không sửa `df` tại chỗ.",
+    "code_example": "df2 = df.assign(total=lambda d: d['a'] + d['b'])",
+    "source_file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+    "source_page": 41
+  },
+  {
+    "id": "fc_ch8_09",
+    "topic": "ch8",
+    "tag": "core",
+    "front": "Trong `pd.merge(left, right, on='station_id', how='left', validate='many_to_one', indicator=True)`, `validate` và `indicator` dùng làm gì?",
+    "back": "`validate='many_to_one'` kiểm tra bảng bên phải không bị trùng khóa (tránh nhân bản hàng ngoài ý muốn). `indicator=True` thêm cột `_merge` (`both`, `left_only`, `right_only`) để phát hiện bản ghi không khớp.",
+    "code_example": "pd.merge(df, meta, on='station_id', how='left', validate='many_to_one')",
+    "source_file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+    "source_page": 60
+  },
+  {
+    "id": "fc_ch8_10",
+    "topic": "ch8",
+    "tag": "trap",
+    "front": "Khi phân loại `pm25_status` (<=25 -> `'Low'`, >25 -> `'High'`, thiếu -> `'Missing'`), lỗi logic nào hay xảy ra nếu dùng `np.where(pm25 > 25, 'High', 'Low')`?",
+    "back": "Với giá trị `NaN`, phép so sánh `NaN > 25` trả về `False`, nên nhánh else gán nhầm `NaN` thành `'Low'`! Phải kiểm tra `isna()` trước bằng `np.select` hoặc `.loc`.",
+    "code_example": "np.select([s.isna(), s <= 25, s > 25], ['Missing', 'Low', 'High'], default='Missing')",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "fc_ch8_11",
+    "topic": "ch8",
+    "tag": "syntax",
+    "front": "Làm sao lọc các hàng chứa từ `'chief'` (không phân biệt hoa thường) trong cột `JobTitle`?",
+    "back": "Dùng `df['JobTitle'].str.contains('chief', case=False, na=False)` hoặc `.apply(lambda s: 'chief' in s.lower().split())` tùy yêu cầu là chuỗi con hay từ độc lập.",
+    "code_example": "sal['JobTitle'].str.contains('chief', case=False, na=False).sum()",
+    "source_file": "01-SF Salaries Exercise.ipynb",
+    "source_page": 1
+  },
+  {
+    "id": "fc_ch8_12",
+    "topic": "ch8",
+    "tag": "syntax",
+    "front": "Phân biệt `df.sort_values(by='col', ascending=False)` và `df.sort_index()`?",
+    "back": "`sort_values` sắp xếp hàng theo giá trị của một hay nhiều cột. `sort_index` sắp xếp lại theo thứ tự nhãn của `index` (thường dùng sau khi `value_counts()` hoặc cắt bảng).",
+    "code_example": "df.sort_values(by=['Year', 'BasePay'], ascending=[True, False])",
+    "source_file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+    "source_page": 35
+  }
+]
