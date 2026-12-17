@@ -1,24 +1,54 @@
 import { gradeCoding, recordStaticCodingRubric } from "../api.js";
-import { attachPaperEditor, escapeHtml, renderNumberedCode, renderSlideRefBadge } from "../app.js";
+import {
+  attachPaperEditor,
+  escapeHtml,
+  formatDuration,
+  formatInlineCode,
+  getTopicMeta,
+  renderNumberedCode,
+  renderSlideRefBadge,
+  renderTopicOptions,
+} from "../app.js";
 
 const localUi = {
   topic: "all",
   selectedId: null,
-  drafts: {},
+  paperMode: "starter", // "starter" | "blank"
+  draftsStarter: {},
+  draftsBlank: {},
+  fontSizePx: 14,
+  consoleTab: "tests", // "tests" | "rubric" | "solution"
   lastResult: null,
-  showSolution: false,
+  elapsedById: {},
+  timerPaused: false,
+  timerHandle: null,
 };
+
+function clearStopwatch() {
+  if (localUi.timerHandle) {
+    clearInterval(localUi.timerHandle);
+    localUi.timerHandle = null;
+  }
+}
 
 export function renderCoding(container, ctx) {
   const { state, refreshProgress, showToast } = ctx;
   const items = state.content.coding;
+  clearStopwatch();
 
   if (state.focusId && items.some((x) => x.id === state.focusId)) {
     localUi.topic = "all";
     localUi.selectedId = state.focusId;
     localUi.lastResult = null;
-    localUi.showSolution = false;
+    localUi.consoleTab = "tests";
     state.focusId = null;
+    state.focusTopic = null;
+  } else if (state.focusTopic) {
+    localUi.topic = state.focusTopic;
+    localUi.selectedId = null;
+    localUi.lastResult = null;
+    localUi.consoleTab = "tests";
+    state.focusTopic = null;
   }
 
   const wrongIds = new Set(
@@ -34,184 +64,242 @@ export function renderCoding(container, ctx) {
   if (!localUi.selectedId || !filtered.some((q) => q.id === localUi.selectedId)) {
     localUi.selectedId = filtered[0]?.id || null;
     localUi.lastResult = null;
-    localUi.showSolution = false;
+    localUi.consoleTab = "tests";
   }
 
-  const current = filtered.find((q) => q.id === localUi.selectedId) || null;
-  const draft = current ? (localUi.drafts[current.id] ?? current.starter_code ?? "") : "";
+  const currentIdx = filtered.findIndex((q) => q.id === localUi.selectedId);
+  const current = currentIdx >= 0 ? filtered[currentIdx] : null;
+  const topicMeta = current ? getTopicMeta(current.topic) : null;
 
-  const listHtml = filtered
-    .map((q) => {
-      const isWrong = wrongIds.has(q.id);
-      return `
-        <button type="button" class="q-item ${q.id === localUi.selectedId ? "active" : ""}" data-qid="${escapeHtml(q.id)}">
-          <div class="q-item-meta">
-            <span>${escapeHtml(q.topic.toUpperCase())} · ${escapeHtml(q.difficulty)}</span>
-            ${isWrong ? `<span class="pill pill-danger">Cần làm lại</span>` : ""}
+  const getDraft = (q) => {
+    if (!q) return "";
+    if (localUi.paperMode === "blank") {
+      return localUi.draftsBlank[q.id] ?? "";
+    }
+    return localUi.draftsStarter[q.id] ?? q.starter_code ?? "";
+  };
+
+  const setDraft = (q, val) => {
+    if (!q) return;
+    if (localUi.paperMode === "blank") localUi.draftsBlank[q.id] = val;
+    else localUi.draftsStarter[q.id] = val;
+  };
+
+  const buildConsoleBody = () => {
+    if (!current) return "";
+    if (localUi.consoleTab === "tests") {
+      const r = localUi.lastResult;
+      if (!r) {
+        return `<p class="muted" style="margin:0;">Nhấn <strong>Chấm Test Case Python (Ctrl+Enter)</strong> để chạy kiểm thử bài làm viết tay của bạn.</p>`;
+      }
+      if (r.status === "static_rubric" || r.status === "missing_dependency") {
+        return `
+          <div style="border-left: 4px solid var(--warn); padding-left: 10px;">
+            <strong>${r.status === "missing_dependency" ? "Thiếu thư viện trong Python hiện tại" : "Chế độ Web Tĩnh — Tự chấm theo Rubric"}</strong>
+            <p class="muted" style="margin:4px 0 0;">${escapeHtml(r.error_message)}</p>
           </div>
-          <div><strong>${escapeHtml(q.title)}</strong></div>
-        </button>
-      `;
-    })
-    .join("");
-
-  let resultHtml = "";
-  if (localUi.lastResult) {
-    const r = localUi.lastResult;
-    if (r.status === "static_rubric" || r.status === "missing_dependency") {
-      resultHtml = `
-        <div class="card" style="margin-top:12px; border-color: var(--warn);">
-          <strong>${r.status === "missing_dependency" ? "Thiếu thư viện trong Python hiện tại" : "Chế độ Web Tĩnh — Tự chấm theo Rubric"}</strong>
-          <p class="muted">${escapeHtml(r.error_message)}</p>
-        </div>
-      `;
-    } else {
+        `;
+      }
       const testsHtml = (r.results || [])
         .map(
           (t) => `
           <div class="rubric-item" style="justify-content:space-between;">
-            <span>${escapeHtml(t.name)} ${t.detail ? `<span class="muted">(${escapeHtml(t.detail)})</span>` : ""}</span>
+            <span><code>${escapeHtml(t.name)}</code> ${t.detail ? `<span class="muted">(${escapeHtml(t.detail)})</span>` : ""}</span>
             <span class="pill ${t.passed ? "pill-success" : "pill-danger"}">${t.passed ? "PASS" : "FAIL"}</span>
           </div>
         `
         )
         .join("");
-      resultHtml = `
-        <div class="card" style="margin-top:12px; border-color: ${r.passed ? "var(--success)" : "var(--danger)"};">
-          <div class="toolbar" style="justify-content: space-between;">
-            <strong>${r.passed ? `ĐẠT ${r.passed_tests}/${r.total_tests} TEST CASE!` : `Trạng thái: ${escapeHtml(r.status)}`}</strong>
-            <span class="pill ${r.passed ? "pill-success" : "pill-danger"}">${r.passed ? "PASS" : "FAIL"}</span>
-          </div>
-          ${r.error_message ? `<p style="color:var(--danger); margin:4px 0;">${escapeHtml(r.error_message)}</p>` : ""}
-          ${testsHtml}
+      return `
+        <div class="toolbar" style="justify-content:space-between; margin-bottom:8px;">
+          <strong>${r.passed ? `ĐẠT ${r.passed_tests}/${r.total_tests} TEST CASE!` : `Kết quả: ${r.passed_tests}/${r.total_tests} passed (${escapeHtml(r.status)})`}</strong>
+          <span class="pill ${r.passed ? "pill-success" : "pill-danger"}">${r.passed ? "PASS" : "FAIL"}</span>
         </div>
+        ${r.error_message ? `<pre style="color:var(--danger); background:var(--danger-soft); padding:8px; border-radius:6px; margin:4px 0 8px;">${escapeHtml(r.error_message)}</pre>` : ""}
+        ${testsHtml}
       `;
     }
-  }
 
-  let rubricSolHtml = "";
-  if (current && localUi.showSolution) {
-    const maxPts = (current.rubric || []).reduce((acc, x) => acc + Number(x.points || 0), 0);
-    const rubricItems = (current.rubric || [])
-      .map(
-        (rb, idx) => `
-        <label class="rubric-item">
-          <input type="checkbox" class="coding-rubric-chk" data-pts="${rb.points}" data-idx="${idx}" />
-          <span><strong>[${rb.points}đ]</strong> ${escapeHtml(rb.criterion)}</span>
-        </label>
-      `
-      )
-      .join("");
-    rubricSolHtml = `
-      <div class="card" style="margin-top:12px;">
-        <h4 style="margin-top:0;">Rubric tự chấm (${maxPts.toFixed(2)}đ) &amp; Lời giải chuẩn</h4>
+    if (localUi.consoleTab === "rubric") {
+      const maxPts = (current.rubric || []).reduce((acc, x) => acc + Number(x.points || 0), 0);
+      const rubricItems = (current.rubric || [])
+        .map(
+          (rb, idx) => `
+          <label class="rubric-item">
+            <input type="checkbox" class="coding-rubric-chk" data-pts="${rb.points}" data-idx="${idx}" />
+            <span><strong>[${rb.points}đ]</strong> ${escapeHtml(rb.criterion)}</span>
+          </label>
+        `
+        )
+        .join("");
+      return `
+        <div class="toolbar" style="justify-content:space-between; margin-bottom:6px;">
+          <strong>Rubric tự chấm thi giấy (Tổng ${maxPts.toFixed(2)}đ)</strong>
+          <span id="co-rubric-score" class="pill pill-accent">0.00 / ${maxPts.toFixed(2)}đ</span>
+        </div>
         <div>${rubricItems}</div>
         ${
           state.meta.mode === "static"
-            ? `<div class="toolbar" style="margin-top:10px;"><button type="button" id="co-save-rubric" class="btn btn-success btn-sm">Lưu kết quả tự chấm vào tiến độ</button> <span id="co-rubric-score" class="muted">Điểm tích chọn: 0 / ${maxPts.toFixed(2)}</span></div>`
+            ? `<div style="margin-top:10px;"><button type="button" id="co-save-rubric" class="btn btn-success btn-sm">Lưu điểm tự chấm vào tiến độ</button></div>`
             : ""
         }
-        <h4 style="margin:12px 0 4px;">Lời giải tham khảo</h4>
-        ${renderNumberedCode(current.reference_solution)}
-        <p class="muted">${escapeHtml(current.explanation)}</p>
-      </div>
+      `;
+    }
+
+    return `
+      <h4 style="margin:0 0 6px;">Lời giải tham khảo chuẩn</h4>
+      ${renderNumberedCode(current.reference_solution)}
+      <p class="muted" style="margin:8px 0 0;">${escapeHtml(current.explanation)}</p>
     `;
-  }
+  };
+
+  const sampleIoHtml = (current?.sample_io || [])
+    .map(
+      (s, i) => `
+      <div class="hr-io-box">
+        <div><strong>Ví dụ ${i + 1} — Input / Gọi hàm:</strong></div>
+        <pre>${escapeHtml(s.input)}</pre>
+        <div style="margin-top:6px;"><strong>Expected Output / Kết quả:</strong></div>
+        <pre>${escapeHtml(s.output)}</pre>
+      </div>
+    `
+    )
+    .join("");
+
+  const problemOptions = filtered
+    .map((q, i) => {
+      const mark = wrongIds.has(q.id) ? " [Sai]" : "";
+      return `<option value="${escapeHtml(q.id)}" ${q.id === localUi.selectedId ? "selected" : ""}>${i + 1}. ${escapeHtml(q.title)}${mark}</option>`;
+    })
+    .join("");
+
+  const elapsed = current ? localUi.elapsedById[current.id] || 0 : 0;
 
   container.innerHTML = `
-    <div class="split-layout">
-      <div class="list-panel">
-        <div class="toolbar">
-          <select id="co-filter" style="width:100%;">
-            <option value="all" ${localUi.topic === "all" ? "selected" : ""}>Tất cả bài Tự luận (${items.length})</option>
-            <option value="wrong" ${localUi.topic === "wrong" ? "selected" : ""}>Câu đang sai (${wrongIds.size})</option>
-            ${[1, 2, 3, 4, 5, 6, 8].map((n) => `<option value="ch${n}" ${localUi.topic === `ch${n}` ? "selected" : ""}>Chương ${n}</option>`).join("")}
-          </select>
-        </div>
-        ${listHtml || '<p class="muted">Không có bài nào khớp bộ lọc.</p>'}
+    <div class="hr-topbar">
+      <div class="toolbar" style="margin:0; flex:1;">
+        <select id="co-filter" aria-label="Lọc theo chủ đề">
+          ${renderTopicOptions(localUi.topic, items, wrongIds.size, "Tất cả chủ đề")}
+        </select>
+        <select id="co-picker" aria-label="Chọn bài tập" style="flex:1; min-width:240px;">
+          ${problemOptions || "<option value=''>Không có bài nào khớp bộ lọc</option>"}
+        </select>
       </div>
-
-      <div>
-        ${
-          current
-            ? `
-          <div class="card">
-            <div class="toolbar" style="justify-content: space-between;">
-              <div>
-                <span class="pill pill-accent">${escapeHtml(current.topic.toUpperCase())}</span>
-                <span class="pill pill-muted">${escapeHtml(current.difficulty)}</span>
-                ${(current.requires_packages || []).map((p) => `<span class="pill pill-warn">Cần ${escapeHtml(p)}</span>`).join(" ")}
-              </div>
-              <div>${renderSlideRefBadge(current.source_file, current.source_page)}</div>
-            </div>
-            <h3 style="margin: 6px 0;">${escapeHtml(current.title)}</h3>
-            <pre style="background: var(--surface-alt); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px; font-family: var(--sans);">${escapeHtml(current.prompt)}</pre>
-            <div class="toolbar" style="justify-content: space-between; margin-bottom: 4px;">
-              <strong>Bài làm (Paper-Exam Editor — tắt hoàn toàn gợi ý code)</strong>
-              <button type="button" id="co-reset-starter" class="btn btn-secondary btn-sm">Khôi phục khung starter</button>
-            </div>
-            <div class="paper-editor-wrap">
-              <div class="paper-gutter" id="co-gutter">1</div>
-              <textarea id="co-editor" class="paper-textarea">${escapeHtml(draft)}</textarea>
-            </div>
-            <div class="toolbar" style="margin-bottom: 0;">
-              <button type="button" id="co-run-tests" class="btn btn-primary">${state.meta.mode === "local" || state.meta.pyodide_enabled ? "Chấm Test Case Python" : "Kiểm tra (Mở Rubric)"}</button>
-              <button type="button" id="co-toggle-sol" class="btn btn-secondary">${localUi.showSolution ? "Ẩn Rubric & Lời giải" : "Xem Rubric & Lời giải"}</button>
-            </div>
-            ${resultHtml}
-            ${rubricSolHtml}
-          </div>
-        `
-            : `<div class="card"><p class="muted">Chọn một bài bên trái để bắt đầu.</p></div>`
-        }
+      <div class="toolbar" style="margin:0;">
+        <button type="button" id="co-prev" class="btn btn-secondary btn-sm" ${filtered.length <= 1 ? "disabled" : ""}>← Bài trước</button>
+        <button type="button" id="co-next" class="btn btn-secondary btn-sm" ${filtered.length <= 1 ? "disabled" : ""}>Bài sau →</button>
+        ${current ? renderSlideRefBadge(current.source_file, current.source_page) : ""}
       </div>
     </div>
+
+    ${
+      current
+        ? `
+      <div class="hr-split">
+        <section class="hr-pane-left" aria-label="Đề bài">
+          <div class="toolbar" style="justify-content:space-between; margin-bottom:6px;">
+            <div>
+              <span class="pill pill-accent">${escapeHtml(topicMeta.short)}</span>
+              <span class="pill pill-muted">${escapeHtml(current.difficulty)}</span>
+              ${wrongIds.has(current.id) ? `<span class="pill pill-danger">Cần làm lại</span>` : ""}
+            </div>
+            <div>
+              ${(current.requires_packages || []).map((p) => `<span class="pill pill-warn">${escapeHtml(p)}</span>`).join(" ")}
+            </div>
+          </div>
+          <h2 style="margin:6px 0 10px; font-size:1.15rem;">${escapeHtml(current.title)}</h2>
+          <div class="hr-statement">${formatInlineCode(current.prompt)}</div>
+          ${sampleIoHtml}
+        </section>
+
+        <section class="hr-pane-right" aria-label="Trình viết code thi giấy">
+          <div class="hr-editor-bar">
+            <div class="toolbar" style="margin:0;">
+              <div class="pill-toggle" role="group" aria-label="Chế độ giấy viết">
+                <button type="button" class="pill-toggle-btn ${localUi.paperMode === "starter" ? "active" : ""}" data-pmode="starter">Khung tên hàm</button>
+                <button type="button" class="pill-toggle-btn ${localUi.paperMode === "blank" ? "active" : ""}" data-pmode="blank">Giấy trắng (Từ đầu)</button>
+              </div>
+              <button type="button" id="co-reset-editor" class="btn btn-secondary btn-sm">${localUi.paperMode === "blank" ? "Xóa trắng" : "Khôi phục starter"}</button>
+            </div>
+            <div class="toolbar" style="margin:0;">
+              <button type="button" id="co-font-dec" class="btn btn-secondary btn-sm" title="Thu nhỏ chữ">A-</button>
+              <button type="button" id="co-font-inc" class="btn btn-secondary btn-sm" title="Phóng to chữ">A+</button>
+              <span id="co-stopwatch" class="stopwatch-pill">${formatDuration(elapsed)}</span>
+              <button type="button" id="co-timer-toggle" class="btn btn-secondary btn-sm">${localUi.timerPaused ? "Tiếp" : "Tạm dừng"}</button>
+            </div>
+          </div>
+
+          <div class="paper-editor-wrap hr-editor-wrap">
+            <div class="paper-gutter" id="co-gutter" style="font-size:${localUi.fontSizePx}px;">1</div>
+            <textarea id="co-editor" class="paper-textarea" style="font-size:${localUi.fontSizePx}px;" placeholder="Viết code Python bằng tay (đã tắt hoàn toàn gợi ý/autocomplete)...">${escapeHtml(getDraft(current))}</textarea>
+          </div>
+
+          <div class="hr-actions-bar">
+            <span class="muted" style="font-size:0.8rem;">Phím tắt: <code>Ctrl+Enter</code> chấm bài · <code>Tab</code> = 4 khoảng trắng</span>
+            <button type="button" id="co-run-tests" class="btn btn-primary">${state.meta.mode === "local" || state.meta.pyodide_enabled ? "Chấm Test Case Python" : "Kiểm tra (Mở Rubric)"}</button>
+          </div>
+
+          <div class="hr-console">
+            <div class="hr-console-tabs">
+              <button type="button" class="hr-console-tab ${localUi.consoleTab === "tests" ? "active" : ""}" data-ctab="tests">Kết quả Test Cases</button>
+              <button type="button" class="hr-console-tab ${localUi.consoleTab === "rubric" ? "active" : ""}" data-ctab="rubric">Rubric chấm tay</button>
+              <button type="button" class="hr-console-tab ${localUi.consoleTab === "solution" ? "active" : ""}" data-ctab="solution">Lời giải chuẩn</button>
+            </div>
+            <div class="hr-console-body">${buildConsoleBody()}</div>
+          </div>
+        </section>
+      </div>
+    `
+        : `<div class="card"><p class="muted">Không có bài tự luận nào trong bộ lọc hiện tại.</p></div>`
+    }
   `;
 
   document.getElementById("co-filter").addEventListener("change", (e) => {
     localUi.topic = e.target.value;
     localUi.selectedId = null;
     localUi.lastResult = null;
-    localUi.showSolution = false;
+    localUi.consoleTab = "tests";
     renderCoding(container, ctx);
   });
 
-  container.querySelectorAll(".q-item").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      localUi.selectedId = btn.dataset.qid;
-      localUi.lastResult = null;
-      localUi.showSolution = false;
-      renderCoding(container, ctx);
-    });
+  document.getElementById("co-picker").addEventListener("change", (e) => {
+    localUi.selectedId = e.target.value;
+    localUi.lastResult = null;
+    localUi.consoleTab = "tests";
+    renderCoding(container, ctx);
+  });
+
+  document.getElementById("co-prev").addEventListener("click", () => {
+    if (filtered.length <= 1) return;
+    localUi.selectedId = filtered[(currentIdx - 1 + filtered.length) % filtered.length].id;
+    localUi.lastResult = null;
+    localUi.consoleTab = "tests";
+    renderCoding(container, ctx);
+  });
+
+  document.getElementById("co-next").addEventListener("click", () => {
+    if (filtered.length <= 1) return;
+    localUi.selectedId = filtered[(currentIdx + 1) % filtered.length].id;
+    localUi.lastResult = null;
+    localUi.consoleTab = "tests";
+    renderCoding(container, ctx);
   });
 
   if (!current) return;
 
-  const editor = document.getElementById("co-editor");
-  const gutter = document.getElementById("co-gutter");
-  attachPaperEditor(editor, gutter);
-  editor.addEventListener("input", () => {
-    localUi.drafts[current.id] = editor.value;
-  });
-
-  document.getElementById("co-reset-starter").addEventListener("click", () => {
-    localUi.drafts[current.id] = current.starter_code || "";
-    renderCoding(container, ctx);
-  });
-
-  document.getElementById("co-run-tests").addEventListener("click", async () => {
-    localUi.drafts[current.id] = editor.value;
+  const runGrade = async () => {
+    const editorEl = document.getElementById("co-editor");
+    if (!editorEl) return;
+    setDraft(current, editorEl.value);
     const btn = document.getElementById("co-run-tests");
     const origLabel = btn.textContent;
     btn.disabled = true;
     try {
-      const res = await gradeCoding(current, editor.value, true, (msg) => {
+      const res = await gradeCoding(current, editorEl.value, true, (msg) => {
         btn.textContent = msg;
       });
       localUi.lastResult = res;
-      if (res.status === "static_rubric" || res.status === "missing_dependency") {
-        localUi.showSolution = true;
-      }
+      localUi.consoleTab = res.status === "static_rubric" || res.status === "missing_dependency" ? "rubric" : "tests";
       await refreshProgress();
       showToast(res.passed ? "Xuất sắc! Pass toàn bộ test case!" : res.error_message || "Xem chi tiết kết quả bên dưới.");
       renderCoding(container, ctx);
@@ -219,11 +307,60 @@ export function renderCoding(container, ctx) {
       btn.textContent = origLabel;
       btn.disabled = false;
     }
+  };
+
+  const editor = document.getElementById("co-editor");
+  const gutter = document.getElementById("co-gutter");
+  attachPaperEditor(editor, gutter, { onRun: runGrade });
+  editor.addEventListener("input", () => {
+    setDraft(current, editor.value);
   });
 
-  document.getElementById("co-toggle-sol").addEventListener("click", () => {
-    localUi.showSolution = !localUi.showSolution;
+  container.querySelectorAll("[data-pmode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      localUi.paperMode = btn.dataset.pmode;
+      renderCoding(container, ctx);
+    });
+  });
+
+  document.getElementById("co-reset-editor").addEventListener("click", () => {
+    setDraft(current, localUi.paperMode === "blank" ? "" : current.starter_code || "");
     renderCoding(container, ctx);
+  });
+
+  document.getElementById("co-font-dec").addEventListener("click", () => {
+    localUi.fontSizePx = Math.max(12, localUi.fontSizePx - 1);
+    renderCoding(container, ctx);
+  });
+  document.getElementById("co-font-inc").addEventListener("click", () => {
+    localUi.fontSizePx = Math.min(20, localUi.fontSizePx + 1);
+    renderCoding(container, ctx);
+  });
+
+  document.getElementById("co-timer-toggle").addEventListener("click", () => {
+    localUi.timerPaused = !localUi.timerPaused;
+    renderCoding(container, ctx);
+  });
+
+  localUi.timerHandle = setInterval(() => {
+    const sw = document.getElementById("co-stopwatch");
+    if (!sw) {
+      clearStopwatch();
+      return;
+    }
+    if (!localUi.timerPaused) {
+      localUi.elapsedById[current.id] = (localUi.elapsedById[current.id] || 0) + 1;
+      sw.textContent = formatDuration(localUi.elapsedById[current.id]);
+    }
+  }, 1000);
+
+  document.getElementById("co-run-tests").addEventListener("click", runGrade);
+
+  container.querySelectorAll("[data-ctab]").forEach((tabBtn) => {
+    tabBtn.addEventListener("click", () => {
+      localUi.consoleTab = tabBtn.dataset.ctab;
+      renderCoding(container, ctx);
+    });
   });
 
   const saveRubricBtn = document.getElementById("co-save-rubric");
@@ -232,7 +369,8 @@ export function renderCoding(container, ctx) {
     const maxPts = (current.rubric || []).reduce((acc, x) => acc + Number(x.points || 0), 0);
     const updateScoreText = () => {
       const earned = chks.reduce((acc, c) => acc + (c.checked ? Number(c.dataset.pts) : 0), 0);
-      document.getElementById("co-rubric-score").textContent = `Điểm tích chọn: ${earned.toFixed(2)} / ${maxPts.toFixed(2)}`;
+      const lbl = document.getElementById("co-rubric-score");
+      if (lbl) lbl.textContent = `${earned.toFixed(2)} / ${maxPts.toFixed(2)}đ`;
     };
     chks.forEach((c) => c.addEventListener("change", updateScoreText));
 

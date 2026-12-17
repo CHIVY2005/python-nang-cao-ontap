@@ -1,0 +1,183 @@
+[
+  {
+    "day": 1,
+    "title": "Ngày 1: CĐ1 Giới thiệu (Kiểu dữ liệu) & CĐ4 Quản lý biến",
+    "goal": "Làm chủ Code Tracing (3 đề mẫu OnTap), bẫy aliasing 2D/deepcopy, mutable default, LEGB/nonlocal và bài phân tích chuỗi vào Dictionary.",
+    "topics": ["ch1", "ch4"],
+    "slide_refs": [
+      {
+        "file": "Python nang cao_OnTap.pptx.pdf",
+        "pages": "13-19",
+        "focus": "3 bài Code Tracing mẫu & bài Từ điển loại kẹo"
+      },
+      {
+        "file": "Advanced_Python_1_Gioi_thieu.pdf",
+        "pages": "60-164",
+        "focus": "String, List, Tuple, Set, Dict, Unpacking, *args/**kwargs"
+      },
+      {
+        "file": "Advanced_Python_4_ Quản lý biến.pdf",
+        "pages": "4-30",
+        "focus": "== vs is, Aliasing/Rebinding, Copy, LEGB, Mutable Default"
+      }
+    ],
+    "flashcard_topics": ["ch1", "ch4"],
+    "quiz_topics": ["ch1", "ch4"],
+    "tracing_ids": [
+      "tr_01_ontap_list_alias_rebind",
+      "tr_02_ontap_list_alias_sort_pop",
+      "tr_03_ontap_set_alias_clear",
+      "tr_04_ch1_2d_list_trap",
+      "tr_08_ch4_shallow_vs_deep",
+      "tr_10_ch4_legb_global",
+      "tr_11_ch4_nonlocal_legb",
+      "tr_12_ch4_mutable_default"
+    ],
+    "debug_ids": [
+      "dbg_ch1_01_2d_list_alias",
+      "dbg_ch1_02_candy_sort_str_and_none",
+      "dbg_ch4_01_mutable_default_list",
+      "dbg_ch4_02_missing_nonlocal",
+      "dbg_ch4_03_shallow_copy_nested"
+    ],
+    "coding_ids": [
+      "co_ch1_candy_dict",
+      "co_ch1_sensor_logs",
+      "co_ch4_safe_append"
+    ],
+    "mock_exam_ids": []
+  },
+  {
+    "day": 2,
+    "title": "Ngày 2: CĐ2 Higher-Order Function & CĐ3 Đối tượng dữ liệu tuần tự",
+    "goal": "Viết tay mượt lambda/sorted, closure nonlocal, @decorator (@wraps), custom Iterator (__iter__/__next__) và Generator yield.",
+    "topics": ["ch2", "ch3"],
+    "slide_refs": [
+      {
+        "file": "Advanced_Python_2_ Higher order function.pdf",
+        "pages": "4-41",
+        "focus": "Lambda, sorted/map/filter, Callback, Closure, Wrapper/@decorator"
+      },
+      {
+        "file": "Bài tập chương 2_Tổng hợp.pdf",
+        "pages": "3-9",
+        "focus": "Bài tập Lambda, HOF, Closure, Decorator"
+      },
+      {
+        "file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+        "pages": "5-37",
+        "focus": "Iterable, enumerate/zip/any/all, Iterator, Generator"
+      }
+    ],
+    "flashcard_topics": ["ch2", "ch3"],
+    "quiz_topics": ["ch2", "ch3"],
+    "tracing_ids": [
+      "tr_14_ch2_lambda_sorted",
+      "tr_15_ch2_closure_late_binding",
+      "tr_16_ch2_closure_nonlocal_state",
+      "tr_17_ch2_decorator_order",
+      "tr_19_ch3_map_filter_exhaustion",
+      "tr_21_ch3_generator_yield_order"
+    ],
+    "debug_ids": [
+      "dbg_ch2_01_closure_late_binding",
+      "dbg_ch2_02_decorator_missing_return_wraps",
+      "dbg_ch3_01_exhausted_map_iterator",
+      "dbg_ch3_02_iterator_missing_stop"
+    ],
+    "coding_ids": [
+      "co_ch2_sort_stations",
+      "co_ch2_closures",
+      "co_ch2_decorators",
+      "co_ch3_iter_sliding",
+      "co_ch3_gen_primes"
+    ],
+    "mock_exam_ids": []
+  },
+  {
+    "day": 3,
+    "title": "Ngày 3: CĐ5 OOP, CĐ6 NumPy, CĐ7 Pandas & CĐ8 Xử lý dữ liệu cơ bản",
+    "goal": "Ăn trọn 2 điểm OOP (super(), nạp chồng toán tử PHANSO/Employee) + NumPy View/Broadcasting + Pandas SF Salaries/groupby + ảnh uint8/Regex.",
+    "topics": ["ch5", "ch6", "ch8", "ch7"],
+    "slide_refs": [
+      {
+        "file": "TH 5_OOP.pdf",
+        "pages": "1-4",
+        "focus": "Student, MyComplexNumber, PHANSO, Shape, Employee"
+      },
+      {
+        "file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+        "pages": "1-4",
+        "focus": "Slicing View vs Copy, Broadcasting, Boolean Masking"
+      },
+      {
+        "file": "01-SF Salaries Exercise.ipynb",
+        "pages": "1",
+        "focus": "Truy vấn SF Salaries & groupby"
+      },
+      {
+        "file": "Bài tập chương 8 pandas.docx.pdf",
+        "pages": "2-7",
+        "focus": "to_numeric/to_datetime, groupby().agg(), merge"
+      },
+      {
+        "file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+        "pages": "8-37",
+        "focus": "Ảnh uint8 (H,W,C), UTF-8, Regex, Time Series"
+      }
+    ],
+    "flashcard_topics": ["ch5", "ch6", "ch8", "ch7"],
+    "quiz_topics": ["ch5", "ch6", "ch8", "ch7"],
+    "tracing_ids": [
+      "tr_23_ch5_class_vs_instance_attr",
+      "tr_24_ch5_mro_super",
+      "tr_25_ch5_operator_overloading",
+      "tr_26_ch6_numpy_view_vs_copy",
+      "tr_27_ch6_numpy_broadcast_axis",
+      "tr_28_ch8_pandas_loc_iloc_align",
+      "tr_29_ch7_image_uint8_shape",
+      "tr_30_ch7_unicode_regex"
+    ],
+    "debug_ids": [
+      "dbg_ch5_01_class_attr_and_mutable",
+      "dbg_ch5_02_missing_super_init",
+      "dbg_ch6_01_slice_view_mutation",
+      "dbg_ch6_02_wrong_axis_and_nan",
+      "dbg_ch8_01_bool_and_operator",
+      "dbg_ch8_02_nan_equality_check",
+      "dbg_ch7_01_uint8_overflow",
+      "dbg_ch7_02_regex_greedy_tags"
+    ],
+    "coding_ids": [
+      "co_ch5_phanso",
+      "co_ch5_shape_hierarchy",
+      "co_ch5_employee",
+      "co_ch6_numpy_slicing_copy",
+      "co_ch6_numpy_standardize",
+      "co_ch8_sf_salaries_1",
+      "co_ch8_clean_df",
+      "co_ch8_groupby_agg",
+      "co_ch7_image_uint8_crop"
+    ],
+    "mock_exam_ids": []
+  },
+  {
+    "day": 4,
+    "title": "Ngày 4: Tổng lực Thi thử 90 phút (Đề 1–3) & Vá Hàng đợi câu sai",
+    "goal": "Thi thử đề đóng bấm giờ 90:00, vá 100% câu sai (Tracing/Debug/Coding/Trắc nghiệm) và quét sạch thẻ Bẫy thực chiến trước giờ G.",
+    "topics": ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch8", "ch7"],
+    "slide_refs": [
+      {
+        "file": "Python nang cao_OnTap.pptx.pdf",
+        "pages": "2-19",
+        "focus": "Toàn bộ cấu trúc đề thi tự luận 90 phút"
+      }
+    ],
+    "flashcard_topics": ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch8", "ch7"],
+    "quiz_topics": ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6", "ch8", "ch7"],
+    "tracing_ids": [],
+    "debug_ids": [],
+    "coding_ids": [],
+    "mock_exam_ids": ["exam_1", "exam_2", "exam_3"]
+  }
+]

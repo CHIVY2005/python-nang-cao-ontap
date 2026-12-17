@@ -1,9 +1,22 @@
 import { loadContent, loadMeta, loadProgress } from "./api.js";
 import { renderCoding } from "./views/coding.js";
 import { renderDashboard } from "./views/dashboard.js";
+import { renderDebug } from "./views/debug.js";
 import { renderExam } from "./views/exam.js";
 import { renderFlashcards } from "./views/flashcards.js";
+import { renderQuiz } from "./views/quiz.js";
 import { renderTracing } from "./views/tracing.js";
+
+export const EXAM_TOPICS = [
+  { id: "ch1", num: 1, title: "Giới thiệu & Kiểu dữ liệu cơ bản", short: "1. Giới thiệu", slide: "Advanced_Python_1_Gioi_thieu.pdf", page: 1 },
+  { id: "ch2", num: 2, title: "Higher-order function", short: "2. Higher-order function", slide: "Advanced_Python_2_ Higher order function.pdf", page: 1 },
+  { id: "ch3", num: 3, title: "Đối tượng dữ liệu tuần tự", short: "3. Dữ liệu tuần tự", slide: "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf", page: 1 },
+  { id: "ch4", num: 4, title: "Quản lý biến trong Python", short: "4. Quản lý biến", slide: "Advanced_Python_4_ Quản lý biến.pdf", page: 1 },
+  { id: "ch5", num: 5, title: "Lập trình hướng đối tượng (OOP)", short: "5. OOP", slide: "Advanced_Python_5_ OOP.pdf", page: 1 },
+  { id: "ch6", num: 6, title: "NumPy cốt lõi", short: "6. NumPy", slide: "Advanced_Python_6_ Numpy and matplotlib.pdf", page: 9 },
+  { id: "ch8", num: 7, title: "Pandas cốt lõi & SF Salaries", short: "7. Pandas", slide: "Advanced_Python_8_ Pandas_scikit-learn.pdf", page: 5 },
+  { id: "ch7", num: 8, title: "Xử lý dữ liệu cơ bản", short: "8. Xử lý DL cơ bản", slide: "Advanced_Python_7_ Các dữ liệu cơ bản.pdf", page: 8 },
+];
 
 export const state = {
   meta: null,
@@ -15,6 +28,30 @@ export const state = {
   examActiveLock: false,
 };
 
+export function getTopicMeta(topicId) {
+  return EXAM_TOPICS.find((t) => t.id === topicId) || { id: topicId, num: 0, title: topicId, short: topicId, slide: "Python nang cao_OnTap.pptx.pdf", page: 3 };
+}
+
+export function renderTopicOptions(selected, items, wrongCount = null, allLabel = "Tất cả chủ đề") {
+  const counts = {};
+  for (const it of items) {
+    counts[it.topic] = (counts[it.topic] || 0) + 1;
+  }
+  const wrongOpt =
+    wrongCount !== null
+      ? `<option value="wrong" ${selected === "wrong" ? "selected" : ""}>Câu đang sai (${wrongCount})</option>`
+      : "";
+  const topicOpts = EXAM_TOPICS.map((tp) => {
+    const cnt = counts[tp.id] || 0;
+    return `<option value="${tp.id}" ${selected === tp.id ? "selected" : ""}>${escapeHtml(tp.short)} (${cnt})</option>`;
+  }).join("");
+  return `
+    <option value="all" ${selected === "all" ? "selected" : ""}>${escapeHtml(allLabel)} (${items.length})</option>
+    ${wrongOpt}
+    ${topicOpts}
+  `;
+}
+
 export function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -23,13 +60,28 @@ export function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-export function renderNumberedCode(code) {
+export function formatInlineCode(text) {
+  const escaped = escapeHtml(text);
+  const withCode = escaped.replace(/`([^`]+)`/g, (_, inner) => `<code class="inline-code">${inner}</code>`);
+  return withCode.replace(/\n/g, "<br>");
+}
+
+export function formatDuration(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+export function renderNumberedCode(code, highlightLines = []) {
+  const hlSet = new Set(Array.isArray(highlightLines) ? highlightLines.map(Number) : []);
   const lines = String(code || "").split("\n");
   const rows = lines
-    .map(
-      (ln, i) =>
-        `<div class="code-line"><span class="code-ln">${i + 1}</span><span class="code-src">${escapeHtml(ln)}</span></div>`
-    )
+    .map((ln, i) => {
+      const lnNo = i + 1;
+      const cls = hlSet.has(lnNo) ? "code-line bug-highlight" : "code-line";
+      return `<div class="${cls}"><span class="code-ln">${lnNo}</span><span class="code-src">${escapeHtml(ln)}</span></div>`;
+    })
     .join("");
   return `<div class="code-view">${rows}</div>`;
 }
@@ -42,7 +94,7 @@ export function showToast(msg) {
   showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
 }
 
-export function attachPaperEditor(textarea, gutterEl) {
+export function attachPaperEditor(textarea, gutterEl, opts = {}) {
   textarea.setAttribute("autocomplete", "off");
   textarea.setAttribute("autocorrect", "off");
   textarea.setAttribute("autocapitalize", "off");
@@ -60,6 +112,13 @@ export function attachPaperEditor(textarea, gutterEl) {
   });
 
   textarea.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      if (typeof opts.onRun === "function") {
+        e.preventDefault();
+        opts.onRun();
+      }
+      return;
+    }
     if (e.key === "Tab") {
       e.preventDefault();
       const start = textarea.selectionStart;
@@ -155,12 +214,17 @@ export function renderCurrentView() {
   });
 
   const main = document.getElementById("app-main");
+  const isWide = state.activeTab === "coding" || state.activeTab === "debug" || state.activeTab === "tracing";
+  main.classList.toggle("container-wide", isWide);
+
   const ctx = { state, navigate, refreshProgress, renderCurrentView, setExamLock, showToast };
 
   if (state.activeTab === "dashboard") renderDashboard(main, ctx);
-  else if (state.activeTab === "flashcards") renderFlashcards(main, ctx);
   else if (state.activeTab === "tracing") renderTracing(main, ctx);
+  else if (state.activeTab === "debug") renderDebug(main, ctx);
   else if (state.activeTab === "coding") renderCoding(main, ctx);
+  else if (state.activeTab === "quiz") renderQuiz(main, ctx);
+  else if (state.activeTab === "flashcards") renderFlashcards(main, ctx);
   else if (state.activeTab === "exam") renderExam(main, ctx);
 }
 
@@ -188,9 +252,12 @@ function updateTopbarStatus() {
     venvEl.className = state.meta.pyodide_enabled ? "pill pill-success" : "pill pill-muted";
   }
 
-  const doneDays = state.progress?.stats?.completed_days || 0;
-  const remain = Math.max(0, 12 - doneDays);
-  cdEl.textContent = `Còn ${remain}/12 chặng`;
+  const totalDays = (state.content?.curriculum || []).length || 4;
+  const doneDays = (state.content?.curriculum || []).filter(
+    (d) => state.progress?.days?.[String(d.day)]?.completed
+  ).length;
+  const remain = Math.max(0, totalDays - doneDays);
+  cdEl.textContent = `Còn ${remain}/${totalDays} ngày`;
 }
 
 async function init() {

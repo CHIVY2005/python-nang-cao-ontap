@@ -1,5 +1,5 @@
 import { gradeCoding, gradeTracing, submitExam } from "../api.js";
-import { attachPaperEditor, escapeHtml, renderNumberedCode } from "../app.js";
+import { attachPaperEditor, escapeHtml, formatInlineCode, renderNumberedCode } from "../app.js";
 
 const examUi = {
   selectedExamId: "exam_1",
@@ -226,10 +226,17 @@ export function renderExam(container, ctx) {
               }
               const q = codingMap.get(it.question_id);
               const val = examUi.answers[q.id] ?? q.starter_code ?? "";
+              const exSample = (q.sample_io || [])
+                .map((s) => `Input: ${s.input}\nOutput: ${s.output}`)
+                .join("\n---\n");
               return `
                 <div style="margin-bottom: 16px; border-top: 1px solid var(--border); padding-top: 10px;">
-                  <strong>Câu ${sIdx + 1}.${iIdx + 1} (${it.points.toFixed(1)}đ): ${escapeHtml(q.title)}</strong>
-                  <pre style="background: var(--surface-alt); border: 1px solid var(--border); padding: 10px; border-radius: 8px; font-family: var(--sans);">${escapeHtml(q.prompt)}</pre>
+                  <div class="toolbar" style="justify-content:space-between; margin-bottom:6px;">
+                    <strong>Câu ${sIdx + 1}.${iIdx + 1} (${it.points.toFixed(1)}đ): ${escapeHtml(q.title)}</strong>
+                    <button type="button" class="btn btn-secondary btn-sm ex-blank-btn" data-qid="${escapeHtml(q.id)}">Giấy trắng</button>
+                  </div>
+                  <div style="background: var(--surface-alt); border: 1px solid var(--border); padding: 10px 12px; border-radius: 8px;">${formatInlineCode(q.prompt)}</div>
+                  ${exSample ? `<pre style="background:#fff; border:1px solid var(--border); padding:8px; border-radius:6px; font-size:0.82rem; margin:6px 0;">${escapeHtml(exSample)}</pre>` : ""}
                   <div class="paper-editor-wrap">
                     <div class="paper-gutter" id="ex-gutter-${escapeHtml(q.id)}">1</div>
                     <textarea class="paper-textarea ex-co-input" data-qid="${escapeHtml(q.id)}" data-gutter="ex-gutter-${escapeHtml(q.id)}">${escapeHtml(val)}</textarea>
@@ -269,6 +276,18 @@ export function renderExam(container, ctx) {
       attachPaperEditor(el, gutter);
       el.addEventListener("input", () => {
         examUi.answers[el.dataset.qid] = el.value;
+      });
+    });
+
+    container.querySelectorAll(".ex-blank-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.qid;
+        examUi.answers[qid] = "";
+        const ta = container.querySelector(`.ex-co-input[data-qid="${qid}"]`);
+        if (ta) {
+          ta.value = "";
+          ta.dispatchEvent(new Event("input", { bubbles: true }));
+        }
       });
     });
 

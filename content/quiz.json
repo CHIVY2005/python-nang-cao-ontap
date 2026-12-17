@@ -1,0 +1,818 @@
+[
+  {
+    "id": "qz_ch1_01",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "question": "Đoạn code sau đây tạo ra biến `x` thuộc kiểu dữ liệu nào?",
+    "code": "x = {}\ny = (5)",
+    "options": [
+      "x là set rỗng, y là tuple 1 phần tử",
+      "x là dict rỗng, y là int",
+      "x là dict rỗng, y là tuple 1 phần tử",
+      "Cả hai đều lỗi SyntaxError"
+    ],
+    "correct_index": 1,
+    "explanation": "`{}` tạo `dict` rỗng (muốn set rỗng phải viết `set()`). `(5)` chỉ là cặp ngoặc nhóm số nguyên `5` (`int`); muốn tuple 1 phần tử phải viết `(5,)`.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 111
+  },
+  {
+    "id": "qz_ch1_02",
+    "topic": "ch1",
+    "difficulty": "medium",
+    "question": "Kết quả in ra của đoạn code sau là gì?",
+    "code": "a = [3, 1, 2]\nb = a.sort()\nprint(b, a)",
+    "options": [
+      "[1, 2, 3] [1, 2, 3]",
+      "None [3, 1, 2]",
+      "None [1, 2, 3]",
+      "[1, 2, 3] [3, 1, 2]"
+    ],
+    "correct_index": 2,
+    "explanation": "`list.sort()` sắp xếp trực tiếp trên `a` (in-place) và luôn trả về `None`.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 72
+  },
+  {
+    "id": "qz_ch1_03",
+    "topic": "ch1",
+    "difficulty": "medium",
+    "question": "Cho `t = (1, [2, 3])`. Điều gì xảy ra khi chạy 2 lệnh: `(1) t[1].append(4)` và `(2) t[1] = [9]`?",
+    "code": "",
+    "options": [
+      "Cả (1) và (2) đều chạy thành công",
+      "Cả (1) và (2) đều phát sinh TypeError vì tuple là immutable",
+      "(1) thành công (t thành (1, [2, 3, 4])), còn (2) phát sinh TypeError",
+      "(1) phát sinh AttributeError, còn (2) thành công"
+    ],
+    "correct_index": 2,
+    "explanation": "Tuple bất biến về tham chiếu phần tử nên không thể gán lại `t[1] = ...`, nhưng phần tử `t[1]` là một list (mutable) nên `.append(4)` thay đổi nội dung list đó bình thường.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 101
+  },
+  {
+    "id": "qz_ch1_04",
+    "topic": "ch1",
+    "difficulty": "medium",
+    "question": "Cho ma trận `M = [[0] * 3] * 2; M[0][1] = 7`. Giá trị của `M` là:",
+    "code": "",
+    "options": [
+      "[[0, 7, 0], [0, 0, 0]]",
+      "[[0, 7, 0], [0, 7, 0]]",
+      "[[7, 0, 0], [0, 0, 0]]",
+      "TypeError"
+    ],
+    "correct_index": 1,
+    "explanation": "`[[0] * 3] * 2` sao chép cùng một tham chiếu list con cho cả 2 hàng, nên đổi `M[0][1]` sẽ đổi luôn `M[1][1]`.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 83
+  },
+  {
+    "id": "qz_ch1_05",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "question": "Cho dictionary `D = {'oreo': 5, 'mentos': 20}`. Cách nào lấy ra KEY có value nhỏ nhất đúng theo chuẩn OnTap tr.18?",
+    "code": "",
+    "options": [
+      "min(D)",
+      "min(D.values())",
+      "min(D.items(), key=lambda x: x[1])[0]",
+      "D.min()"
+    ],
+    "correct_index": 2,
+    "explanation": "`min(D)` so sánh theo tên key (chữ cái `'mentos' < 'oreo'`); `min(D.values())` trả về số `5` chứ không phải key `'oreo'`. Phải truyền `key=...` theo value (`x[1]`) hoặc `min(D, key=D.get)`.",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "qz_ch1_06",
+    "topic": "ch1",
+    "difficulty": "medium",
+    "question": "Kết quả in ra của phép unpacking `*args` và `**kwargs` sau là gì?",
+    "code": "def f(a, *args, **kwargs):\n    print(a, args, kwargs)\nf(10, 20, 30, k=40)",
+    "options": [
+      "10 [20, 30] {'k': 40}",
+      "10 (20, 30) {'k': 40}",
+      "10 (20, 30) [('k', 40)]",
+      "TypeError vì thừa đối số"
+    ],
+    "correct_index": 1,
+    "explanation": "`*args` gom các đối số vị trí dư thành một `tuple`, còn `**kwargs` gom các đối số từ khóa thành một `dict`.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 158
+  },
+  {
+    "id": "qz_ch2_01",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "question": "Để sắp xếp list dict `students` theo điểm `score` giảm dần, nếu bằng điểm thì `name` tăng dần (A→Z), biểu thức `key` đúng là:",
+    "code": "",
+    "options": [
+      "sorted(students, key=lambda s: (s['score'], s['name']), reverse=True)",
+      "sorted(students, key=lambda s: (-s['score'], s['name']))",
+      "sorted(students, key=lambda s: (s['score'], -s['name']))",
+      "students.sort(lambda s: (-s['score'], s['name']))"
+    ],
+    "correct_index": 1,
+    "explanation": "Tuple `(-s['score'], s['name'])` giúp đảo dấu điểm để xếp giảm dần trong khi giữ nguyên chuỗi `s['name']` để xếp tăng dần theo bảng chữ cái.",
+    "source_file": "Bài tập chương 2_Tổng hợp.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "qz_ch2_02",
+    "topic": "ch2",
+    "difficulty": "hard",
+    "question": "Kết quả của đoạn closure tạo trong vòng lặp dưới đây là gì?",
+    "code": "funcs = [lambda x: x + i for i in range(3)]\nprint([fn(10) for fn in funcs])",
+    "options": [
+      "[10, 11, 12]",
+      "[12, 12, 12]",
+      "[13, 13, 13]",
+      "NameError: name 'i' is not defined"
+    ],
+    "correct_index": 1,
+    "explanation": "Do cơ chế Late Binding trong Python, cả 3 hàm lambda đều tham chiếu tới cùng biến `i` sau khi vòng lặp kết thúc (`i = 2`), nên trả về `[12, 12, 12]`.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 27
+  },
+  {
+    "id": "qz_ch2_03",
+    "topic": "ch2",
+    "difficulty": "medium",
+    "question": "Mục đích chính của `@functools.wraps(func)` đặt trên hàm `wrapper` trong Decorator là gì?",
+    "code": "",
+    "options": [
+      "Tăng tốc độ thực thi hàm lên gấp đôi",
+      "Tự động bắt ngoại lệ ValueError bên trong wrapper",
+      "Sao chép metadata như `__name__`, `__doc__` từ `func` gốc sang `wrapper`",
+      "Biến hàm thường thành hàm generator"
+    ],
+    "correct_index": 2,
+    "explanation": "Không có `@wraps(func)`, `decorated.__name__` sẽ bị biến thành `'wrapper'` thay vì giữ tên hàm gốc.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 38
+  },
+  {
+    "id": "qz_ch2_04",
+    "topic": "ch2",
+    "difficulty": "hard",
+    "question": "Với khai báo decorator lồng nhau dưới đây, lời gọi `f()` tương đương biểu thức nào và in theo thứ tự nào?",
+    "code": "@d1\n@d2\ndef f():\n    pass",
+    "options": [
+      "d2(d1(f))",
+      "d1(d2(f))",
+      "f(d1(d2))",
+      "Chỉ d1 được áp dụng, d2 bị ghi đè"
+    ],
+    "correct_index": 1,
+    "explanation": "Decorator gần `def f` nhất (`@d2`) bọc trước, rồi `@d1` bọc bên ngoài kết quả đó: `f = d1(d2(f))`.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 41
+  },
+  {
+    "id": "qz_ch2_05",
+    "topic": "ch2",
+    "difficulty": "medium",
+    "question": "Kết quả in ra của đoạn code dùng `filter()` với giá trị `bool` và `0` là gì?",
+    "code": "vals = [0, 1, True, False, -2, 3]\nres = list(filter(lambda x: isinstance(x, int) and x > 0, vals))\nprint(res)",
+    "options": [
+      "[1, 3]",
+      "[1, True, 3]",
+      "[0, 1, True, 3]",
+      "[True, 3]"
+    ],
+    "correct_index": 1,
+    "explanation": "Trong Python, `bool` là lớp con của `int` và `True == 1 > 0`, nên `isinstance(True, int)` là `True`! Muốn loại bool phải thêm `not isinstance(x, bool)`.",
+    "source_file": "Bài tập chương 2_Tổng hợp.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "qz_ch2_06",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "question": "Phát biểu nào ĐÚNG về Callback Function trong Python?",
+    "code": "",
+    "options": [
+      "Callback là hàm chỉ được phép viết bằng lambda",
+      "Callback là một hàm được truyền như đối số vào một Higher-Order Function khác để được gọi lại vào thời điểm thích hợp",
+      "Callback luôn chạy song song trên luồng khác",
+      "Hàm truyền làm callback bắt buộc không được có tham số"
+    ],
+    "correct_index": 1,
+    "explanation": "Hàm là first-class object nên truyền một hàm `cb` vào hàm khác (`process(data, cb)`) để gọi lại gọi là callback.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 23
+  },
+  {
+    "id": "qz_ch3_01",
+    "topic": "ch3",
+    "difficulty": "medium",
+    "question": "Kết quả in ra của hai dòng `print` sau là gì?",
+    "code": "m = map(lambda x: x * 10, [1, 2, 3])\nprint(list(m))\nprint(list(m))",
+    "options": [
+      "[10, 20, 30] và [10, 20, 30]",
+      "[10, 20, 30] và []",
+      "<map object> và <map object>",
+      "StopIteration ở dòng print thứ hai"
+    ],
+    "correct_index": 1,
+    "explanation": "Trong Python 3, `map()` và `filter()` trả về Iterator một lần; sau khi `list(m)` duyệt hết thì `m` cạn và lần thứ 2 cho `[]`.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "qz_ch3_02",
+    "topic": "ch3",
+    "difficulty": "easy",
+    "question": "Giá trị trả về của `any([])` và `all([])` lần lượt là:",
+    "code": "",
+    "options": [
+      "False, False",
+      "True, False",
+      "False, True",
+      "True, True"
+    ],
+    "correct_index": 2,
+    "explanation": "`any([])` là `False` (không có phần tử nào đúng); `all([])` là `True` (vacuous truth — không có phần tử nào sai).",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "qz_ch3_03",
+    "topic": "ch3",
+    "difficulty": "medium",
+    "question": "Khác biệt cốt lõi giữa Iterable và Iterator là gì?",
+    "code": "",
+    "options": [
+      "Iterable cài `__next__()`, Iterator cài `__len__()`",
+      "Iterable cài `__iter__()` trả về Iterator mới; Iterator cài cả `__iter__()` (trả về `self`) và `__next__()`",
+      "Iterator không thể dùng trong vòng lặp `for`",
+      "List là Iterator còn Tuple là Iterable"
+    ],
+    "correct_index": 1,
+    "explanation": "List/Tuple/Str/Dict là Iterable (chỉ có `__iter__`, không có `__next__`); gọi `iter(obj)` tạo ra một Iterator có `__next__`.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 21
+  },
+  {
+    "id": "qz_ch3_04",
+    "topic": "ch3",
+    "difficulty": "medium",
+    "question": "Khi chạy đến `g = gen()` với `gen` là hàm có từ khóa `yield`, điều gì xảy ra ngay lập tức?",
+    "code": "def gen():\n    print('Start')\n    yield 1\ng = gen()",
+    "options": [
+      "In ra 'Start' và g nhận giá trị 1",
+      "Không in gì cả, g là một generator object chờ lệnh next(g)",
+      "In ra 'Start' rồi tạm dừng trước yield 1",
+      "Phát sinh StopIteration"
+    ],
+    "correct_index": 1,
+    "explanation": "Generator thực thi lazy: gọi `gen()` chỉ trả về generator object; thân hàm chưa chạy cho tới lần `next(g)` đầu tiên.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 31
+  },
+  {
+    "id": "qz_ch3_05",
+    "topic": "ch3",
+    "difficulty": "easy",
+    "question": "`list(zip([1, 2, 3], ['a', 'b']))` cho kết quả nào?",
+    "code": "",
+    "options": [
+      "[(1, 'a'), (2, 'b'), (3, None)]",
+      "[(1, 'a'), (2, 'b')]",
+      "ValueError: unequal lengths",
+      "([1, 2, 3], ['a', 'b'])"
+    ],
+    "correct_index": 1,
+    "explanation": "`zip()` tự động dừng ngay khi dãy ngắn nhất hết phần tử.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 15
+  },
+  {
+    "id": "qz_ch3_06",
+    "topic": "ch3",
+    "difficulty": "medium",
+    "question": "Trong vòng lặp `for idx, val in enumerate(['X', 'Y'], start=1):`, giá trị `(idx, val)` ở lượt đầu là:",
+    "code": "",
+    "options": [
+      "(0, 'X')",
+      "(1, 'X')",
+      "('X', 1)",
+      "(1, 'Y')"
+    ],
+    "correct_index": 1,
+    "explanation": "`enumerate(seq, start=1)` đánh số chỉ mục từ `1` theo cặp `(index, item)`.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 14
+  },
+  {
+    "id": "qz_ch4_01",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "question": "Sự khác biệt giữa toán tử `==` và `is` trong Python là gì?",
+    "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)",
+    "options": [
+      "`==` so sánh địa chỉ vùng nhớ (id), `is` so sánh giá trị",
+      "`==` so sánh giá trị đối tượng, `is` kiểm tra hai biến có trỏ tới CÙNG một đối tượng trong bộ nhớ (`id(a) == id(b)`)",
+      "Với list thì `a is b` luôn là True nếu giá trị giống nhau",
+      "In ra `True True`"
+    ],
+    "correct_index": 1,
+    "explanation": "`a` và `b` là 2 list riêng biệt trong bộ nhớ nhưng cùng giá trị, nên `a == b` là `True` còn `a is b` là `False`.",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 6
+  },
+  {
+    "id": "qz_ch4_02",
+    "topic": "ch4",
+    "difficulty": "hard",
+    "question": "Kết quả in ra của đoạn code (trích từ dạng câu OnTap) là gì?",
+    "code": "def f(lst):\n    lst.append(9)\n    lst = [0]\n    print(lst)\n\na = [1, 2]\nf(a)\nprint(a)",
+    "options": [
+      "[0] và [0]",
+      "[0] và [1, 2]",
+      "[0] và [1, 2, 9]",
+      "[1, 2, 9] và [1, 2, 9]"
+    ],
+    "correct_index": 2,
+    "explanation": "`lst.append(9)` mutate đối tượng chung mà `a` trỏ tới (`[1, 2, 9]`). Sau đó `lst = [0]` chỉ rebinding tên biến cục bộ `lst` sang đối tượng mới, không ảnh hưởng `a`.",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 13
+  },
+  {
+    "id": "qz_ch4_03",
+    "topic": "ch4",
+    "difficulty": "hard",
+    "question": "Khi chạy đoạn code sau, điều gì xảy ra ở dòng `print(x)` bên trong `foo()`?",
+    "code": "x = 10\ndef foo():\n    print(x)\n    x = 20\nfoo()",
+    "options": [
+      "In ra 10",
+      "In ra 20",
+      "UnboundLocalError: cannot access local variable 'x' where it is not associated with a value",
+      "In ra None"
+    ],
+    "correct_index": 2,
+    "explanation": "Vì thân hàm `foo()` có câu lệnh gán `x = 20`, Python coi `x` là biến Local trên toàn bộ thân `foo`; dòng `print(x)` đọc `x` trước khi gán nên ném `UnboundLocalError`.",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "qz_ch4_04",
+    "topic": "ch4",
+    "difficulty": "medium",
+    "question": "Thứ tự tìm kiếm tên biến theo quy tắc LEGB trong Python là:",
+    "code": "",
+    "options": [
+      "Local -> Enclosing -> Global -> Built-in",
+      "Local -> Global -> Enclosing -> Built-in",
+      "Built-in -> Global -> Enclosing -> Local",
+      "Lexical -> External -> Global -> Base"
+    ],
+    "correct_index": 0,
+    "explanation": "Python tìm từ phạm vi hẹp nhất đến rộng nhất: Local (hàm hiện tại) -> Enclosing (hàm bọc ngoài) -> Global (module) -> Built-in (`len`, `print`, ...).",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 15
+  },
+  {
+    "id": "qz_ch4_05",
+    "topic": "ch4",
+    "difficulty": "medium",
+    "question": "Cho `a = [[1, 2], [3, 4]]; b = a.copy(); b[0].append(99)`. Giá trị của `a` sau đó là:",
+    "code": "",
+    "options": [
+      "[[1, 2], [3, 4]]",
+      "[[1, 2, 99], [3, 4]]",
+      "[[1, 2, 99], [3, 4, 99]]",
+      "AttributeError"
+    ],
+    "correct_index": 1,
+    "explanation": "`a.copy()` là Shallow Copy: tạo list ngoài mới nhưng các list con `[1, 2]` và `[3, 4]` vẫn dùng chung tham chiếu với `a`. Muốn tách hẳn phải dùng `copy.deepcopy(a)`.",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 11
+  },
+  {
+    "id": "qz_ch4_06",
+    "topic": "ch4",
+    "difficulty": "medium",
+    "question": "Nhóm kiểu dữ liệu nào hoàn toàn là IMMUTABLE trong Python?",
+    "code": "",
+    "options": [
+      "int, float, str, tuple, frozenset",
+      "int, str, tuple, list",
+      "str, tuple, set, dict",
+      "float, bool, bytearray, tuple"
+    ],
+    "correct_index": 0,
+    "explanation": "`list`, `set`, `dict`, `bytearray` là mutable; `int`, `float`, `bool`, `str`, `tuple`, `frozenset` là immutable.",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 8
+  },
+  {
+    "id": "qz_ch5_01",
+    "topic": "ch5",
+    "difficulty": "medium",
+    "question": "Kết quả in ra của đoạn OOP minh họa Class Attribute vs Instance Attribute sau là:",
+    "code": "class C:\n    count = 0\n    def __init__(self):\n        self.count += 1\na = C()\nb = C()\nprint(a.count, b.count, C.count)",
+    "options": [
+      "1 2 2",
+      "2 2 2",
+      "1 1 0",
+      "1 1 2"
+    ],
+    "correct_index": 2,
+    "explanation": "`self.count += 1` đọc `C.count` (`0`), cộng `1`, rồi gán vào **instance attribute** `self.count` của từng đối tượng `a`, `b`; còn `C.count` vẫn giữ nguyên là `0`.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 38
+  },
+  {
+    "id": "qz_ch5_02",
+    "topic": "ch5",
+    "difficulty": "hard",
+    "question": "Theo thuật toán MRO C3 với đa kế thừa `class D(B, C):` (cả `B` và `C` cùng kế thừa `A`), thứ tự `D.__mro__[:4]` là:",
+    "code": "",
+    "options": [
+      "D -> B -> A -> C",
+      "D -> B -> C -> A",
+      "D -> C -> B -> A",
+      "A -> B -> C -> D"
+    ],
+    "correct_index": 1,
+    "explanation": "C3 linearization duyệt trái-sang-phải và không thăm lớp cha chung `A` trước các lớp con `B`, `C`: `D -> B -> C -> A -> object`.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 59
+  },
+  {
+    "id": "qz_ch5_03",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "question": "Trong Python OOP, cặp phương thức đặc biệt (dunder) nào tương ứng với toán tử `+` và hàm `str(obj)`?",
+    "code": "",
+    "options": [
+      "`__plus__` và `__to_string__`",
+      "`__add__` và `__str__`",
+      "`__sum__` và `__print__`",
+      "`__iadd__` và `__format__`"
+    ],
+    "correct_index": 1,
+    "explanation": "`a + b` gọi `a.__add__(b)`; `str(obj)` / `print(obj)` gọi `obj.__str__()`.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 69
+  },
+  {
+    "id": "qz_ch5_04",
+    "topic": "ch5",
+    "difficulty": "medium",
+    "question": "Khi lớp con `Student(Person)` định nghĩa lại `__init__(self, name, sid)`, lời gọi đúng để tái sử dụng constructor của `Person(name)` là:",
+    "code": "",
+    "options": [
+      "`super().__init__(self, name)`",
+      "`super().__init__(name)`",
+      "`Person.__init__(name)`",
+      "`this.super(name)`"
+    ],
+    "correct_index": 1,
+    "explanation": "`super()` tự động gắn `self`, nên chỉ truyền `name`: `super().__init__(name)` (truyền thêm `self` sẽ lỗi thừa đối số!).",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 52
+  },
+  {
+    "id": "qz_ch5_05",
+    "topic": "ch5",
+    "difficulty": "medium",
+    "question": "Lớp `Shape` kế thừa `abc.ABC` và có một phương thức gắn `@abstractmethod`. Điều gì xảy ra khi gọi `s = Shape()`?",
+    "code": "",
+    "options": [
+      "Tạo đối tượng `s` bình thường",
+      "Phát sinh `TypeError: Can't instantiate abstract class Shape...`",
+      "Tự động gọi phương thức con đầu tiên",
+      "Trả về `None`"
+    ],
+    "correct_index": 1,
+    "explanation": "Không thể khởi tạo trực tiếp một Abstract Base Class còn chứa `@abstractmethod` chưa được cài đặt ở lớp con.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 78
+  },
+  {
+    "id": "qz_ch5_06",
+    "topic": "ch5",
+    "difficulty": "medium",
+    "question": "Trong lớp `PHANSO`, tại sao nên kiểm tra `isinstance(other, PHANSO)` trong `__eq__(self, other)`?",
+    "code": "",
+    "options": [
+      "Để tự động ép chuỗi sang phân số",
+      "Để tránh `AttributeError` khi so sánh phân số với đối tượng khác kiểu (ví dụ `p == None` hoặc `p == 'abc'`)",
+      "Vì Python bắt buộc mọi hàm đều phải kiểm tra `isinstance`",
+      "Để tăng tốc độ phép chia `gcd`"
+    ],
+    "correct_index": 1,
+    "explanation": "Nếu không kiểm tra `isinstance(other, PHANSO)`, lệnh `p == None` truy cập `other.tu` sẽ ném `AttributeError`.",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "qz_ch6_01",
+    "topic": "ch6",
+    "difficulty": "medium",
+    "question": "Cho `a = np.array([10, 20, 30, 40]); b = a[1:3]; b[0] = 999`. Giá trị của `a` là:",
+    "code": "",
+    "options": [
+      "[10, 20, 30, 40]",
+      "[10, 999, 30, 40]",
+      "[999, 20, 30, 40]",
+      "Lỗi không cho sửa view"
+    ],
+    "correct_index": 1,
+    "explanation": "Slicing cơ bản trong NumPy (`a[1:3]`) tạo ra **View** dùng chung vùng nhớ với `a`, nên thay đổi `b[0]` sẽ sửa trực tiếp `a[1]`.",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "qz_ch6_02",
+    "topic": "ch6",
+    "difficulty": "easy",
+    "question": "Cho ma trận 2D `X` shape `(3, 4)` (3 hàng, 4 cột). Kết quả `X.sum(axis=0)` và `X.sum(axis=1)` có shape lần lượt là:",
+    "code": "",
+    "options": [
+      "(3,) và (4,)",
+      "(4,) và (3,)",
+      "(3, 1) và (1, 4)",
+      "Số vô hướng float"
+    ],
+    "correct_index": 1,
+    "explanation": "`axis=0` gộp theo chiều hàng để tính tổng từng cột → shape `(4,)`; `axis=1` gộp theo chiều cột để tính tổng từng hàng → shape `(3,)`.",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 25
+  },
+  {
+    "id": "qz_ch6_03",
+    "topic": "ch6",
+    "difficulty": "medium",
+    "question": "Trong NumPy, cặp shape nào có thể **Broadcast** cộng với nhau?",
+    "code": "",
+    "options": [
+      "(4, 3) và (4,)",
+      "(4, 3) và (4, 1)",
+      "(4, 3) và (2, 3)",
+      "(3, 2) và (2, 3)"
+    ],
+    "correct_index": 1,
+    "explanation": "So từ chiều cuối sang trái: `(4, 3)` và `(4, 1)` khớp chiều 0 (`4==4`) và chiều 1 (`3` vs `1` → giãn 1 thành 3). `(4, 3)` với `(4,)` lỗi ở chiều cuối (`3` vs `4`).",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 21
+  },
+  {
+    "id": "qz_ch6_04",
+    "topic": "ch6",
+    "difficulty": "medium",
+    "question": "Cho mảng 2D `A` có shape `(2, 3)` và `B` có shape `(2, 3)`. Sự khác biệt giữa `A * B` và `A @ B.T` là:",
+    "code": "",
+    "options": [
+      "`A * B` là nhân từng phần tử (element-wise); `A @ B.T` là nhân ma trận chuẩn ra shape `(2, 2)`",
+      "`A * B` là nhân ma trận, `A @ B.T` báo lỗi",
+      "Cả hai đều ra shape `(2, 3)`",
+      "`@` dùng để chia từng phần tử"
+    ],
+    "correct_index": 0,
+    "explanation": "Toán tử `*` trong NumPy là nhân element-wise; toán tử `@` (hoặc `np.dot`/`np.matmul`) thực hiện tích ma trận.",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 19
+  },
+  {
+    "id": "qz_ch6_05",
+    "topic": "ch6",
+    "difficulty": "easy",
+    "question": "Để lấy các phần tử trong mảng 1D `x` vừa lớn hơn 10 vừa khác 999 bằng Boolean Masking, cú pháp đúng là:",
+    "code": "",
+    "options": [
+      "`x[x > 10 and x != 999]`",
+      "`x[(x > 10) & (x != 999)]`",
+      "`x[x > 10 & x != 999]`",
+      "`x.filter(x > 10, x != 999)`"
+    ],
+    "correct_index": 1,
+    "explanation": "Mảng NumPy phải dùng `&`, `|`, `~` và bọc ngoặc quanh từng điều kiện so sánh.",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "qz_ch6_06",
+    "topic": "ch6",
+    "difficulty": "medium",
+    "question": "Lệnh nào tính trung bình mảng `arr` có chứa `np.nan` mà KHÔNG trả về `nan`?",
+    "code": "",
+    "options": [
+      "`np.mean(arr)`",
+      "`np.nanmean(arr)`",
+      "`arr.mean(skipna=True)`",
+      "`np.avg(arr)`"
+    ],
+    "correct_index": 1,
+    "explanation": "NumPy `np.mean` / `arr.mean()` không có tham số `skipna` (khác Pandas); phải dùng `np.nanmean(arr)` hoặc lọc `arr[~np.isnan(arr)].mean()`.",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 26
+  },
+  {
+    "id": "qz_ch8_01",
+    "topic": "ch8",
+    "difficulty": "medium",
+    "question": "Cho `df = pd.DataFrame({'x': [10, 20, 30]}, index=['a', 'b', 'c'])`. Kết quả `len(df.loc['a':'b'])` và `len(df.iloc[0:1])` lần lượt là:",
+    "code": "",
+    "options": [
+      "1 và 1",
+      "2 và 1",
+      "2 và 2",
+      "1 và 2"
+    ],
+    "correct_index": 1,
+    "explanation": "`.loc['a':'b']` lấy **inclusive** cả nhãn `'b'` (2 dòng), còn `.iloc[0:1]` lấy **exclusive** vị trí cuối (1 dòng tại vị trí 0).",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "qz_ch8_02",
+    "topic": "ch8",
+    "difficulty": "medium",
+    "question": "Trong `df.groupby('dept')['salary'].agg(['size', 'count'])`, sự khác biệt giữa `'size'` và `'count'` là:",
+    "code": "",
+    "options": [
+      "`size` bỏ qua NaN, `count` đếm cả NaN",
+      "`size` đếm TẤT CẢ các dòng của nhóm (kể cả NaN), còn `count` chỉ đếm các giá trị KHÔNG bị NaN",
+      "Hai hàm trả kết quả giống hệt nhau",
+      "`size` tính tổng byte bộ nhớ"
+    ],
+    "correct_index": 1,
+    "explanation": "Phân biệt `size` vs `count` là câu rất hay gặp để tính `missing_rate = 1 - count / size`.",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 5
+  },
+  {
+    "id": "qz_ch8_03",
+    "topic": "ch8",
+    "difficulty": "easy",
+    "question": "Khi đọc cột số bị lẫn chuỗi lỗi (như `'NA'`, `'error'`), lệnh nào chuyển sang float và tự đổi giá trị lỗi thành `NaN` thay vì văng lỗi?",
+    "code": "",
+    "options": [
+      "`df['col'].astype(float)`",
+      "`pd.to_numeric(df['col'], errors='coerce')`",
+      "`pd.to_numeric(df['col'], errors='ignore')`",
+      "`df['col'].apply(float)`"
+    ],
+    "correct_index": 1,
+    "explanation": "`errors='coerce'` biến các chuỗi không hợp lệ thành `NaN` thay vì ném `ValueError`.",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "qz_ch8_04",
+    "topic": "ch8",
+    "difficulty": "medium",
+    "question": "Để lấy tên `JobTitle` có số lượng xuất hiện nhiều nhất trong DataFrame `sal` (như bài SF Salaries), cách viết đúng là:",
+    "code": "",
+    "options": [
+      "`sal['JobTitle'].value_counts().index[0]`",
+      "`sal['JobTitle'].unique()[0]`",
+      "`sal['JobTitle'].nunique()`",
+      "`sal['JobTitle'].max()`"
+    ],
+    "correct_index": 0,
+    "explanation": "`value_counts()` tự sắp xếp tần suất giảm dần với tên `JobTitle` ở index, nên `.index[0]` là chức danh phổ biến nhất.",
+    "source_file": "01-SF Salaries Exercise.ipynb",
+    "source_page": 1
+  },
+  {
+    "id": "qz_ch8_05",
+    "topic": "ch8",
+    "difficulty": "medium",
+    "question": "Khi gộp 2 bảng `pd.merge(df_left, df_right, on='id', how='left', validate='many_to_one')`, tham số `validate='many_to_one'` có tác dụng gì?",
+    "code": "",
+    "options": [
+      "Tự động xóa các dòng trùng ở `df_left`",
+      "Kiểm tra chắc chắn cột `id` ở `df_right` là duy nhất (không trùng khóa gây nhân bản dòng sai)",
+      "Chỉ giữ các dòng có mặt ở cả hai bảng",
+      "Sắp xếp lại bảng kết quả theo `id`"
+    ],
+    "correct_index": 1,
+    "explanation": "`validate='many_to_one'` giúp phát hiện lỗi trùng khóa ở bảng tham chiếu bên phải (nếu trùng sẽ ném `MergeError`).",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 7
+  },
+  {
+    "id": "qz_ch8_06",
+    "topic": "ch8",
+    "difficulty": "easy",
+    "question": "Biểu thức `s1 + s2` với `s1 = pd.Series([1, 2], index=['A', 'B'])` và `s2 = pd.Series([10, 20], index=['B', 'C'])` cho kết quả gì?",
+    "code": "",
+    "options": [
+      "[11, 22]",
+      "Series index ['A', 'B', 'C'] với A=NaN, B=12.0, C=NaN",
+      "ValueError: index mismatch",
+      "Series index ['B'] với giá trị 12"
+    ],
+    "correct_index": 1,
+    "explanation": "Pandas cộng Series bằng cơ chế **index alignment**: chỉ khớp ở `'B'`, còn `'A'` và `'C'` thiếu bên kia nên thành `NaN`.",
+    "source_file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+    "source_page": 11
+  },
+  {
+    "id": "qz_ch7_01",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "question": "Một ảnh màu RGB mở bằng OpenCV/NumPy có `shape == (480, 640, 3)`. Chiều cao (Height) và chiều rộng (Width) của ảnh là:",
+    "code": "",
+    "options": [
+      "Width = 480, Height = 640",
+      "Height = 480, Width = 640, 3 kênh màu",
+      "480 kênh màu, ảnh 640x3",
+      "Width = 640, Depth = 480"
+    ],
+    "correct_index": 1,
+    "explanation": "Trong NumPy biểu diễn ảnh dưới dạng `(H, W, C)` (Height/hàng trước, Width/cột sau, rồi số kênh C), ngược thứ tự `(W, H)` của Pillow `img.size`.",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 9
+  },
+  {
+    "id": "qz_ch7_02",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "question": "Cho `p = np.array([250], dtype=np.uint8)`. Kết quả của `int((p + np.uint8(20))[0])` là bao nhiêu?",
+    "code": "",
+    "options": [
+      "270",
+      "255",
+      "14",
+      "OverflowError"
+    ],
+    "correct_index": 2,
+    "explanation": "Kiểu `uint8` chỉ biểu diễn được `0..255`, nên `250 + 20 = 270 mod 256 = 14`. Phải ép sang `int16`/`int32` rồi `np.clip(..., 0, 255)`.",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 11
+  },
+  {
+    "id": "qz_ch7_03",
+    "topic": "ch7",
+    "difficulty": "easy",
+    "question": "Khi chuyển chuỗi tiếng Việt `'Lập'`, sự khác biệt giữa `len('Lập')` và `len('Lập'.encode('utf-8'))` là:",
+    "code": "",
+    "options": [
+      "Bằng nhau (cùng bằng 3)",
+      "`len('Lập')` đếm số ký tự Unicode (3), còn `.encode('utf-8')` trả về `bytes` đếm số byte (lớn hơn 3)",
+      "`len('Lập')` đếm byte, `.encode('utf-8')` đếm bit",
+      "Gây UnicodeEncodeError"
+    ],
+    "correct_index": 1,
+    "explanation": "`str` là chuỗi ký tự Unicode (`len == 3`); UTF-8 mã hóa ký tự tiếng Việt có dấu thành nhiều byte (2–3 byte/ký tự).",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 21
+  },
+  {
+    "id": "qz_ch7_04",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "question": "Kết quả của `re.findall(r'<.*?>', '<a>x</a>')` so với `re.findall(r'<.*>', '<a>x</a>')` là:",
+    "code": "",
+    "options": [
+      "Cả hai đều ra `['<a>', '</a>']`",
+      "`<.*?>` ra `['<a>', '</a>']` (non-greedy); `<.*>` ra `['<a>x</a>']` (greedy)",
+      "`<.*?>` ra `['<a>x</a>']`; `<.*>` ra `['<a>', '</a>']`",
+      "`<.*?>` báo lỗi regex"
+    ],
+    "correct_index": 1,
+    "explanation": "`.*` là greedy (khớp dài nhất tới `>` cuối), còn `.*?` là lazy/non-greedy (dừng ngay tại `>` đầu tiên).",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 25
+  },
+  {
+    "id": "qz_ch7_05",
+    "topic": "ch7",
+    "difficulty": "easy",
+    "question": "Trong xử lý chuỗi thời gian (Time Series) bằng Pandas, để gộp trung bình theo ngày (`'D'`) cho Series có DatetimeIndex, ta dùng:",
+    "code": "",
+    "options": [
+      "`ts.resample('D').mean()`",
+      "`ts.rolling('D').split()`",
+      "`ts.groupby_date('D')`",
+      "`ts.clip('D').mean()`"
+    ],
+    "correct_index": 0,
+    "explanation": "`resample('D').mean()` gộp dữ liệu theo từng ngày lịch; còn `rolling(window=k).mean()` tính trung bình trượt theo cửa sổ k mẫu.",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 35
+  },
+  {
+    "id": "qz_ch7_06",
+    "topic": "ch7",
+    "difficulty": "easy",
+    "question": "Khác biệt giữa `from collections import Counter` với `Counter('aba')` và `set('aba')` là:",
+    "code": "",
+    "options": [
+      "`Counter('aba')` đếm tần suất từng ký tự `{'a': 2, 'b': 1}`; `set('aba')` chỉ lưu tập phần tử duy nhất `{'a', 'b'}`",
+      "`Counter` chỉ đếm số nguyên",
+      "`Counter('aba')` trả về list `['a', 'b']`",
+      "Hai lệnh trả về cùng kiểu dict"
+    ],
+    "correct_index": 0,
+    "explanation": "`Counter` là lớp con của `dict` chuyên đếm tần suất và hỗ trợ `.most_common(k)`.",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 28
+  }
+]

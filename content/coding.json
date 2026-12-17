@@ -4,7 +4,13 @@
     "topic": "ch1",
     "difficulty": "easy",
     "title": "[Đề mẫu OnTap tr.16] Phân tích chuỗi loại kẹo vào từ điển",
-    "prompt": "Cho danh sách chuỗi dạng `\"<tên_kẹo>,<giá>,<số_lượng>\"` (ví dụ `[\"doublemint,1.5,10\", \"mentos,0.7,20\", \"oreo,2.8,5\", \"chupachups,0.2,30\"]`).\nViết 3 hàm:\n1) `build_candy_dict(lines)` trả về dict `{tên_kẹo: int(số_lượng)}`.\n2) `min_candy_key(d)` trả về tên loại kẹo (key) có số lượng nhỏ nhất.\n3) `total_candy_boxes(d)` trả về tổng số lượng tất cả các hộp kẹo.",
+    "prompt": "Cho danh sách chuỗi dạng `\"<tên_kẹo>,<giá>,<số_lượng>\"`.\nViết 3 hàm:\n1) `build_candy_dict(lines)`: trả về dict `{tên_kẹo: int(số_lượng)}`.\n2) `min_candy_key(d)`: trả về tên loại kẹo (key) có số lượng nhỏ nhất.\n3) `total_candy_boxes(d)`: trả về tổng số lượng tất cả các hộp kẹo.",
+    "sample_io": [
+      {
+        "input": "lines = [\"doublemint,1.5,10\", \"mentos,0.7,20\", \"oreo,2.8,5\", \"chupachups,0.2,30\"]",
+        "output": "build_candy_dict(lines) -> {'doublemint': 10, 'mentos': 20, 'oreo': 5, 'chupachups': 30}\nmin_candy_key(d) -> 'oreo'\ntotal_candy_boxes(d) -> 65"
+      }
+    ],
     "starter_code": "def build_candy_dict(lines):\n    pass\n\ndef min_candy_key(d):\n    pass\n\ndef total_candy_boxes(d):\n    pass\n",
     "requires_packages": [],
     "tests": "L = ['doublemint,1.5,10', 'mentos,0.7,20', 'oreo,2.8,5', 'chupachups,0.2,30']\nd = submission.build_candy_dict(L)\nok1 = d == {'doublemint': 10, 'mentos': 20, 'oreo': 5, 'chupachups': 30}\n__RESULTS__.append({'name': 'build_candy_dict', 'passed': ok1, 'detail': f'got {d}'})\nmk = submission.min_candy_key(d)\nok2 = mk == 'oreo'\n__RESULTS__.append({'name': 'min_candy_key', 'passed': ok2, 'detail': f'got {mk}'})\ntot = submission.total_candy_boxes(d)\nok3 = tot == 65\n__RESULTS__.append({'name': 'total_candy_boxes', 'passed': ok3, 'detail': f'got {tot}'})\n",
@@ -32,7 +38,13 @@
     "topic": "ch1",
     "difficulty": "medium",
     "title": "Thống kê log cảm biến PM2.5 bằng String, Dict & Set",
-    "prompt": "Cho list các dòng log dạng `\"<station_id>;<pm25>;<status>\"` (vd `\"A01;25.5;OK\"`, `\"A02;-1;ERROR\"`).\nViết hàm `analyze_logs(records)` trả về tuple `(avg_by_station, error_stations)`:\n- `avg_by_station`: dict `{station_id: round(trung_bình_pm25_hợp_lệ, 2)}` chỉ tính các dòng có `status == 'OK'` và `float(pm25) >= 0`.\n- `error_stations`: `set` chứa các `station_id` từng xuất hiện dòng có `status == 'ERROR'`.",
+    "prompt": "Cho list các dòng log dạng `\"<station_id>;<pm25>;<status>\"`.\nViết hàm `analyze_logs(records)` trả về tuple `(avg_by_station, error_stations)`:\n- `avg_by_station`: dict `{station_id: round(trung_bình_pm25_hợp_lệ, 2)}` chỉ tính các dòng có `status == 'OK'` và `float(pm25) >= 0`.\n- `error_stations`: `set` chứa các `station_id` từng xuất hiện dòng có `status == 'ERROR'`.",
+    "sample_io": [
+      {
+        "input": "records = ['A01;20.0;OK', 'A01;30.0;OK', 'A02;-5;ERROR', 'A02;15.0;OK', 'A03;10.0;ERROR']",
+        "output": "({'A01': 25.0, 'A02': 15.0}, {'A02', 'A03'})"
+      }
+    ],
     "starter_code": "def analyze_logs(records):\n    pass\n",
     "requires_packages": [],
     "tests": "recs = ['A01;20.0;OK', 'A01;30.0;OK', 'A02;-5;ERROR', 'A02;15.0;OK', 'A03;10.0;ERROR']\navg_d, err_s = submission.analyze_logs(recs)\nok1 = avg_d == {'A01': 25.0, 'A02': 15.0}\n__RESULTS__.append({'name': 'avg_by_station', 'passed': ok1, 'detail': f'got {avg_d}'})\nok2 = err_s == {'A02', 'A03'}\n__RESULTS__.append({'name': 'error_stations', 'passed': ok2, 'detail': f'got {err_s}'})\n",
@@ -60,7 +72,13 @@
     "topic": "ch4",
     "difficulty": "easy",
     "title": "Sửa lỗi Mutable Default & Tránh Side Effect khi sao chép list",
-    "prompt": "Viết hàm `append_clean_scores(scores, new_items=None)` nhận:\n- `scores`: list các số (KHÔNG được làm thay đổi list `scores` gốc của người gọi).\n- `new_items`: list các số cần thêm (mặc định `None`, tránh bẫy mutable default `[]`).\nHàm trả về list mới gồm các phần tử `>= 0` của `scores` nối với các phần tử `>= 0` của `new_items`.",
+    "prompt": "Viết hàm `append_clean_scores(scores, new_items=None)` nhận:\n- `scores`: list các số.\n- `new_items`: list các số cần thêm (mặc định `None`).\nYêu cầu:\n- Trả về list MỚI gồm các phần tử `>= 0` của `scores` nối với các phần tử `>= 0` của `new_items`.\n- Không làm thay đổi list `scores` hoặc `new_items` gốc; các lần gọi sau với `new_items=None` không bị dính dữ liệu từ lần gọi trước.",
+    "sample_io": [
+      {
+        "input": "orig = [5, -1, 8]; append_clean_scores(orig) rồi append_clean_scores(orig, [10, -3])",
+        "output": "Lần 1: [5, 8], Lần 2: [5, 8, 10], orig vẫn là [5, -1, 8]"
+      }
+    ],
     "starter_code": "def append_clean_scores(scores, new_items=None):\n    pass\n",
     "requires_packages": [],
     "tests": "orig = [5, -1, 8]\nr1 = submission.append_clean_scores(orig)\nr2 = submission.append_clean_scores(orig, [10, -3])\nr3 = submission.append_clean_scores(orig)\nok1 = orig == [5, -1, 8]\n__RESULTS__.append({'name': 'no_mutation_on_orig', 'passed': ok1, 'detail': f'orig={orig}'})\nok2 = r1 == [5, 8] and r3 == [5, 8] and (r1 is not r3)\n__RESULTS__.append({'name': 'safe_default_arg', 'passed': ok2, 'detail': f'r1={r1}, r3={r3}'})\nok3 = r2 == [5, 8, 10]\n__RESULTS__.append({'name': 'filtered_append', 'passed': ok3, 'detail': f'r2={r2}'})\n",
@@ -88,7 +106,13 @@
     "topic": "ch2",
     "difficulty": "easy",
     "title": "[BT Ch.2 Bài 5] Sắp xếp trạm theo nhiều tiêu chí với sorted() & lambda",
-    "prompt": "Cho list dict `stations`, mỗi phần tử có dạng `{\"id\": ..., \"name\": ..., \"pm25\": ..., \"temp\": ...}`.\nViết hàm `sort_station_names(stations)` dùng `sorted()` và `lambda` để:\n- Sắp xếp `pm25` giảm dần.\n- Nếu `pm25` bằng nhau thì `temp` tăng dần.\n- Trả về list chỉ gồm tên trạm (`name`) theo thứ tự đã sắp xếp.",
+    "prompt": "Cho list dict `stations`, mỗi phần tử có dạng `{\"id\": ..., \"name\": ..., \"pm25\": ..., \"temp\": ...}`.\nViết hàm `sort_station_names(stations)` trả về list chỉ gồm tên trạm (`name`) được sắp xếp theo tiêu chí:\n1) `pm25` giảm dần.\n2) Nếu `pm25` bằng nhau thì `temp` tăng dần.\nRàng buộc: Không làm thay đổi list `stations` gốc.",
+    "sample_io": [
+      {
+        "input": "stations = [{'name':'A','pm25':32.5,'temp':30.1}, {'name':'B','pm25':41.8,'temp':31.0}, {'name':'C','pm25':32.5,'temp':28.8}]",
+        "output": "['B', 'C', 'A']"
+      }
+    ],
     "starter_code": "def sort_station_names(stations):\n    pass\n",
     "requires_packages": [],
     "tests": "stations = [\n    {'id': 'A01', 'name': 'Tan Son Hoa', 'pm25': 32.5, 'temp': 30.1},\n    {'id': 'A02', 'name': 'Thu Duc', 'pm25': 18.2, 'temp': 29.4},\n    {'id': 'A03', 'name': 'Bien Hoa', 'pm25': 41.8, 'temp': 31.0},\n    {'id': 'A04', 'name': 'Nha Be', 'pm25': 32.5, 'temp': 28.8},\n]\nout = submission.sort_station_names(stations)\nok = out == ['Bien Hoa', 'Nha Be', 'Tan Son Hoa', 'Thu Duc']\n__RESULTS__.append({'name': 'multi_criteria_sort', 'passed': ok, 'detail': f'got {out}'})\n",
@@ -112,7 +136,13 @@
     "topic": "ch2",
     "difficulty": "easy",
     "title": "[BT Ch.2 Bài 6-7] Biến đổi nhiệt độ với map() & Lọc dữ liệu hợp lệ với filter()",
-    "prompt": "Viết 2 hàm sử dụng `map()`/`filter()` và `lambda`:\n1) `celsius_to_f_and_labels(temps_c)` nhận list độ C, trả về tuple `(f_list, labels)` với `f_list` là độ F (`c * 9/5 + 32`) làm tròn 1 chữ số thập phân, `labels` là `'hot'` nếu `c > 32` ngược lại `'normal'`.\n2) `mean_valid_pm25(raw_values)` dùng `filter()` giữ các phần tử kiểu `(int, float)` (loại `bool`) và `>= 0`, rồi trả về giá trị trung bình.",
+    "prompt": "Viết 2 hàm:\n1) `celsius_to_f_and_labels(temps_c)`: nhận list độ C, trả về tuple `(f_list, labels)` với `f_list` là độ F (`c * 9/5 + 32`, làm tròn 1 chữ số thập phân) và `labels` là `'hot'` nếu `c > 32` ngược lại `'normal'`.\n2) `mean_valid_pm25(raw_values)`: lọc giữ các phần tử kiểu số (`int`/`float`, không tính `bool`) có giá trị `>= 0` và trả về trung bình cộng.",
+    "sample_io": [
+      {
+        "input": "celsius_to_f_and_labels([20, 32, 35])\nmean_valid_pm25([12.5, -999, None, 30.2, True])",
+        "output": "([68.0, 89.6, 95.0], ['normal', 'normal', 'hot'])\n21.35"
+      }
+    ],
     "starter_code": "def celsius_to_f_and_labels(temps_c):\n    pass\n\ndef mean_valid_pm25(raw_values):\n    pass\n",
     "requires_packages": [],
     "tests": "f_list, labels = submission.celsius_to_f_and_labels([20, 32, 35])\nok1 = f_list == [68.0, 89.6, 95.0] and labels == ['normal', 'normal', 'hot']\n__RESULTS__.append({'name': 'celsius_to_f_and_labels', 'passed': ok1, 'detail': f'{f_list}, {labels}'})\navg = submission.mean_valid_pm25([12.5, -999, 18.0, None, 25.4, 'error', 30.2, -1])\nok2 = abs(avg - 21.525) < 1e-6\n__RESULTS__.append({'name': 'mean_valid_pm25', 'passed': ok2, 'detail': f'avg={avg}'})\n",
@@ -140,7 +170,13 @@
     "topic": "ch2",
     "difficulty": "medium",
     "title": "[BT Ch.2 Bài 9-10] Higher-Order Function: apply_n_times & run_pipeline",
-    "prompt": "Viết 2 hàm bậc cao:\n1) `apply_n_times(func, value, n)`: áp dụng `func` liên tiếp `n` lần lên `value`. Nếu `n < 0` ném `ValueError`; nếu `n == 0` trả về `value`.\n2) `run_pipeline(values, functions)`: lần lượt áp dụng từng hàm trong `functions` lên mọi phần tử của `values` và trả về list kết quả cuối (KHÔNG thay đổi `values` gốc).",
+    "prompt": "Viết 2 hàm:\n1) `apply_n_times(func, value, n)`: áp dụng `func` liên tiếp `n` lần lên `value`. Nếu `n < 0` phát sinh `ValueError`; nếu `n == 0` trả về `value`.\n2) `run_pipeline(values, functions)`: lần lượt áp dụng từng hàm trong `functions` lên mọi phần tử của `values` và trả về list kết quả cuối (không làm đổi `values` gốc).",
+    "sample_io": [
+      {
+        "input": "apply_n_times(lambda x: x + 2, 1, 4)\nrun_pipeline([3, 6], [lambda x: x * 2, lambda x: x + 1])",
+        "output": "9\n[7, 13]"
+      }
+    ],
     "starter_code": "def apply_n_times(func, value, n):\n    pass\n\ndef run_pipeline(values, functions):\n    pass\n",
     "requires_packages": [],
     "tests": "ok1 = submission.apply_n_times(lambda x: x + 2, 1, 4) == 9 and submission.apply_n_times(lambda x: x * 2, 5, 0) == 5\n__RESULTS__.append({'name': 'apply_n_times', 'passed': ok1, 'detail': ''})\nraised = False\ntry:\n    submission.apply_n_times(lambda x: x, 1, -1)\nexcept ValueError:\n    raised = True\n__RESULTS__.append({'name': 'apply_n_times_negative_raises', 'passed': raised, 'detail': 'expected ValueError'})\norig = [3, 6, 9]\nfuncs = [lambda x: x * 2, lambda x: x + 1, lambda x: round(x / 3, 2)]\nres = submission.run_pipeline(orig, funcs)\nok3 = orig == [3, 6, 9] and res == [2.33, 4.33, 6.33]\n__RESULTS__.append({'name': 'run_pipeline', 'passed': ok3, 'detail': f'res={res}'})\n",
@@ -164,7 +200,13 @@
     "topic": "ch2",
     "difficulty": "medium",
     "title": "[BT Ch.2 Bài 13 & 15] Closure: make_threshold_checker & create_counter",
-    "prompt": "Viết 2 hàm closure:\n1) `make_threshold_checker(threshold, inclusive=True)`: trả về hàm `check(value)` trả `True` nếu `value >= threshold` (khi `inclusive=True`) hoặc `value > threshold` (khi `inclusive=False`).\n2) `create_counter()`: trả về hàm `counter(step=1)` mỗi lần gọi tăng bộ đếm lên `step` (dùng `nonlocal`) và trả về giá trị hiện tại.",
+    "prompt": "Viết 2 hàm:\n1) `make_threshold_checker(threshold, inclusive=True)`: trả về hàm `check(value)` trả `True` nếu `value >= threshold` (khi `inclusive=True`) hoặc `value > threshold` (khi `inclusive=False`).\n2) `create_counter()`: trả về hàm `counter(step=1)`; mỗi lần gọi tăng bộ đếm nội bộ lên `step` và trả về giá trị hiện tại. Mỗi bộ đếm phải có trạng thái độc lập.",
+    "sample_io": [
+      {
+        "input": "c = make_threshold_checker(35, True); c(35)\ncnt = create_counter(); cnt(), cnt(4)",
+        "output": "True\n(1, 5)"
+      }
+    ],
     "starter_code": "def make_threshold_checker(threshold, inclusive=True):\n    pass\n\ndef create_counter():\n    pass\n",
     "requires_packages": [],
     "tests": "c_inc = submission.make_threshold_checker(35, True)\nc_exc = submission.make_threshold_checker(35, False)\nok1 = c_inc(35) is True and c_inc(34) is False and c_exc(35) is False and c_exc(36) is True\n__RESULTS__.append({'name': 'threshold_checker', 'passed': ok1, 'detail': ''})\ncnt1 = submission.create_counter()\ncnt2 = submission.create_counter()\nok2 = (cnt1() == 1 and cnt1(4) == 5 and cnt2() == 1 and cnt1() == 6)\n__RESULTS__.append({'name': 'create_counter_nonlocal', 'passed': ok2, 'detail': ''})\n",
@@ -188,7 +230,13 @@
     "topic": "ch2",
     "difficulty": "hard",
     "title": "[BT Ch.2 Bài 16 & 18] Decorator: log_call & require_non_empty",
-    "prompt": "Viết 2 decorator dùng `@functools.wraps(func)` và `*args, **kwargs`:\n1) `log_call`: trước/sau khi gọi hàm gốc, in ra đúng 4 dòng:\n`[LOG] Function: <tên_hàm>`\n`[LOG] args: <args>`\n`[LOG] kwargs: <kwargs>`\n`[LOG] result: <kết_quả>`\nvà trả về kết quả hàm gốc.\n2) `require_non_empty`: kiểm tra đối số đầu tiên (`args[0]`); nếu rỗng (`not args` hoặc `len(args[0]) == 0`) thì phát sinh `ValueError(\"Dữ liệu đầu vào không được rỗng\")`.",
+    "prompt": "Viết 2 decorator:\n1) `log_call(func)`: sau khi gọi hàm gốc, in ra đúng 4 dòng theo thứ tự:\n`[LOG] Function: <tên_hàm>`\n`[LOG] args: <args>`\n`[LOG] kwargs: <kwargs>`\n`[LOG] result: <kết_quả>`\nvà trả về kết quả hàm gốc.\n2) `require_non_empty(func)`: kiểm tra đối số đầu tiên (`args[0]`); nếu không có đối số hoặc `len(args[0]) == 0` thì phát sinh `ValueError(\"Dữ liệu đầu vào không được rỗng\")`.\nRàng buộc: Cả hai decorator phải bảo toàn metadata (`__name__`, `__doc__`) của hàm được bọc và nhận mọi tham số vị trí/từ khóa.",
+    "sample_io": [
+      {
+        "input": "@log_call def add_pair(a, b=1): return a + b\nadd_pair(10, b=5)",
+        "output": "[LOG] Function: add_pair\n[LOG] args: (10,)\n[LOG] kwargs: {'b': 5}\n[LOG] result: 15\nTrả về: 15"
+      }
+    ],
     "starter_code": "from functools import wraps\n\ndef log_call(func):\n    pass\n\ndef require_non_empty(func):\n    pass\n",
     "requires_packages": [],
     "tests": "import io, contextlib\n@submission.log_call\ndef add_pair(a, b=1):\n    '''Add two'''\n    return a + b\nbuf = io.StringIO()\nwith contextlib.redirect_stdout(buf):\n    val = add_pair(10, b=5)\nout = buf.getvalue().strip().splitlines()\nok1 = val == 15 and add_pair.__name__ == 'add_pair' and out == [\n    '[LOG] Function: add_pair', '[LOG] args: (10,)', \"[LOG] kwargs: {'b': 5}\", '[LOG] result: 15'\n]\n__RESULTS__.append({'name': 'log_call', 'passed': ok1, 'detail': str(out)})\n@submission.require_non_empty\ndef calc_mean(vals):\n    return sum(vals) / len(vals)\nraised = False\ntry:\n    calc_mean([])\nexcept ValueError:\n    raised = True\nok2 = raised and calc_mean([2, 4]) == 3.0 and calc_mean.__name__ == 'calc_mean'\n__RESULTS__.append({'name': 'require_non_empty', 'passed': ok2, 'detail': ''})\n",
@@ -216,7 +264,13 @@
     "topic": "ch3",
     "difficulty": "easy",
     "title": "[BT Ch.3 Bài 3-5] Thao tácSequence: len, sum, any, all, enumerate, zip",
-    "prompt": "Viết 2 hàm:\n1) `sequence_summary(nums)` trả về dict gồm `count`, `total`, `min`, `max`, `has_negative` (dùng `any`), `all_positive` (dùng `all`, kiểm tra `> 0`).\n2) `pair_stations(names, values)` dùng `zip` và `enumerate(start=1)` trả về list tuple `(stt, name, value)`.",
+    "prompt": "Viết 2 hàm:\n1) `sequence_summary(nums)`: trả về dict gồm `count`, `total`, `min`, `max`, `has_negative` (có số `< 0` hay không), `all_positive` (tất cả `> 0` hay không).\n2) `pair_stations(names, values)`: ghép cặp tương ứng `names` và `values` kèm số thứ tự bắt đầu từ `1`, trả về list tuple `(stt, name, value)`.",
+    "sample_io": [
+      {
+        "input": "sequence_summary([2, -1, 5])\npair_stations(['A01', 'A02', 'A03'], [12.5, 18.0])",
+        "output": "{'count': 3, 'total': 6, 'min': -1, 'max': 5, 'has_negative': True, 'all_positive': False}\n[(1, 'A01', 12.5), (2, 'A02', 18.0)]"
+      }
+    ],
     "starter_code": "def sequence_summary(nums):\n    pass\n\ndef pair_stations(names, values):\n    pass\n",
     "requires_packages": [],
     "tests": "s = submission.sequence_summary([2, -1, 5])\nok1 = s == {'count': 3, 'total': 6, 'min': -1, 'max': 5, 'has_negative': True, 'all_positive': False}\n__RESULTS__.append({'name': 'sequence_summary', 'passed': ok1, 'detail': f'got {s}'})\np = submission.pair_stations(['A01', 'A02', 'A03'], [12.5, 18.0])\nok2 = p == [(1, 'A01', 12.5), (2, 'A02', 18.0)]\n__RESULTS__.append({'name': 'pair_stations', 'passed': ok2, 'detail': f'got {p}'})\n",
@@ -240,7 +294,13 @@
     "topic": "ch3",
     "difficulty": "medium",
     "title": "[BT Ch.3 Bài 9] Xây dựng Custom Iterator SlidingWindow",
-    "prompt": "Xây dựng lớp Iterator `SlidingWindow(data, size)` duyệt từng cửa sổ con dài `size` trượt lần lượt qua `data`.\n- Nếu `size <= 0`: phát sinh `ValueError`.\n- Cài đặt `__iter__(self)` và `__next__(self)` (ném `StopIteration` khi không đủ phần tử cho cửa sổ tiếp theo).\nVí dụ: `list(SlidingWindow([1, 2, 3, 4], 2))` -> `[[1, 2], [2, 3], [3, 4]]`.",
+    "prompt": "Xây dựng lớp Iterator `SlidingWindow(data, size)` duyệt từng cửa sổ con liên tiếp độ dài `size` trượt qua `data`.\n- Nếu `size <= 0`: phát sinh `ValueError` ngay khi khởi tạo.\n- Hỗ trợ giao thức Iterator (`__iter__`, `__next__`), dừng đúng lúc khi phần tử còn lại nhỏ hơn `size`.",
+    "sample_io": [
+      {
+        "input": "list(SlidingWindow([1, 2, 3, 4], 2))",
+        "output": "[[1, 2], [2, 3], [3, 4]]"
+      }
+    ],
     "starter_code": "class SlidingWindow:\n    def __init__(self, data, size):\n        pass\n\n    def __iter__(self):\n        pass\n\n    def __next__(self):\n        pass\n",
     "requires_packages": [],
     "tests": "res = list(submission.SlidingWindow([1, 2, 3, 4], 2))\nok1 = [list(w) for w in res] == [[1, 2], [2, 3], [3, 4]]\n__RESULTS__.append({'name': 'sliding_window_basic', 'passed': ok1, 'detail': f'got {res}'})\nempty = list(submission.SlidingWindow([1, 2], 5))\nok2 = empty == []\n__RESULTS__.append({'name': 'window_larger_than_data', 'passed': ok2, 'detail': ''})\nraised = False\ntry:\n    submission.SlidingWindow([1, 2], 0)\nexcept ValueError:\n    raised = True\n__RESULTS__.append({'name': 'invalid_size_raises', 'passed': raised, 'detail': ''})\n",
@@ -268,7 +328,13 @@
     "topic": "ch3",
     "difficulty": "medium",
     "title": "[BT Ch.3 Bài 11] Generator sinh số nguyên tố dùng yield",
-    "prompt": "Viết hàm generator `prime_numbers(limit)` sử dụng `yield` để lần lượt sinh tất cả các số nguyên tố `<= limit`.\nYêu cầu phải trả về một generator object (`inspect.isgenerator(...) == True`).",
+    "prompt": "Viết hàm generator `prime_numbers(limit)` sinh lần lượt tất cả các số nguyên tố `<= limit`.\nRàng buộc: Phải trả về một generator object (`inspect.isgenerator(...) == True`).",
+    "sample_io": [
+      {
+        "input": "list(prime_numbers(15))",
+        "output": "[2, 3, 5, 7, 11, 13]"
+      }
+    ],
     "starter_code": "def prime_numbers(limit):\n    pass\n",
     "requires_packages": [],
     "tests": "import inspect\ng = submission.prime_numbers(15)\nok1 = inspect.isgenerator(g)\n__RESULTS__.append({'name': 'is_generator', 'passed': ok1, 'detail': ''})\nvals = list(g)\nok2 = vals == [2, 3, 5, 7, 11, 13]\n__RESULTS__.append({'name': 'primes_up_to_15', 'passed': ok2, 'detail': f'got {vals}'})\nok3 = list(submission.prime_numbers(1)) == []\n__RESULTS__.append({'name': 'limit_below_2', 'passed': ok3, 'detail': ''})\n",
@@ -292,7 +358,13 @@
     "topic": "ch3",
     "difficulty": "medium",
     "title": "[BT Ch.3 Bài 13-14] Generator Pipeline lọc dữ liệu cảm biến",
-    "prompt": "Viết hàm generator `parse_valid_pm25(lines)` nhận iterable các dòng chuỗi (ví dụ `[\"20.5\", \"\", \"error\", \"-3\", \"35.2\"]`), bỏ qua dòng rỗng/khoảng trắng, bỏ qua chuỗi không ép float được và giá trị `< 0`, chỉ `yield` các số thực hợp lệ `>= 0`.",
+    "prompt": "Viết hàm generator `parse_valid_pm25(lines)` nhận iterable các chuỗi dòng đo: bỏ qua dòng rỗng/chỉ có khoảng trắng, bỏ qua chuỗi không ép float được và giá trị `< 0`, sinh lần lượt từng số thực hợp lệ `>= 0`.",
+    "sample_io": [
+      {
+        "input": "list(parse_valid_pm25([' 20.5 ', '', 'error', '-3', '0', '35.2']))",
+        "output": "[20.5, 0.0, 35.2]"
+      }
+    ],
     "starter_code": "def parse_valid_pm25(lines):\n    pass\n",
     "requires_packages": [],
     "tests": "import inspect\ng = submission.parse_valid_pm25([' 20.5 ', '', 'error', '-3', '0', '35.2'])\nok1 = inspect.isgenerator(g)\n__RESULTS__.append({'name': 'is_generator', 'passed': ok1, 'detail': ''})\nvals = list(g)\nok2 = vals == [20.5, 0.0, 35.2]\n__RESULTS__.append({'name': 'valid_values', 'passed': ok2, 'detail': f'got {vals}'})\n",
@@ -316,7 +388,13 @@
     "topic": "ch5",
     "difficulty": "easy",
     "title": "[TH 5_OOP Phần A] HinhChuNhat & Kế thừa Shape -> Square",
-    "prompt": "1) Định nghĩa class `HinhChuNhat(dai, rong)` với `__init__` và phương thức `area()` trả về diện tích.\n2) Định nghĩa class `Shape` có `getarea()` trả về `0`, và class con `Square(length)` kế thừa `Shape`, override `getarea()` trả về `length * length`.",
+    "prompt": "1) Định nghĩa class `HinhChuNhat(dai, rong)` với `__init__` và phương thức `area()` trả về diện tích.\n2) Định nghĩa class `Shape` có `getarea()` trả về `0`, và class con `Square(length)` kế thừa `Shape`, cài đặt lại `getarea()` trả về `length * length`.",
+    "sample_io": [
+      {
+        "input": "HinhChuNhat(5, 3).area()\nShape().getarea(), Square(4).getarea()",
+        "output": "15\n0, 16"
+      }
+    ],
     "starter_code": "class HinhChuNhat:\n    def __init__(self, dai, rong):\n        pass\n\n    def area(self):\n        pass\n\nclass Shape:\n    def getarea(self):\n        pass\n\nclass Square(Shape):\n    def __init__(self, length):\n        pass\n\n    def getarea(self):\n        pass\n",
     "requires_packages": [],
     "tests": "h = submission.HinhChuNhat(5, 3)\nok1 = h.area() == 15\n__RESULTS__.append({'name': 'HinhChuNhat.area', 'passed': ok1, 'detail': ''})\nsh = submission.Shape()\nsq = submission.Square(4)\nok2 = isinstance(sq, submission.Shape) and sh.getarea() == 0 and sq.getarea() == 16\n__RESULTS__.append({'name': 'Shape_and_Square', 'passed': ok2, 'detail': ''})\n",
@@ -340,7 +418,13 @@
     "topic": "ch5",
     "difficulty": "medium",
     "title": "[TH 5_OOP Phần B.1] Xây dựng class Student (điểm TB, học bổng, __str__)",
-    "prompt": "Tạo class `Student(name, number)` với:\n- `__init__`: lưu `name`, `number`, khởi tạo `self.score = [0] * number`.\n- `getName()`, `getScore(i)`, `setScore(i, val)` (hoặc `set_scores(scores)`).\n- `getAverage()`: trả về điểm trung bình.\n- `getHighScore()`: trả về điểm cao nhất.\n- `has_scholarship()`: trả `True` nếu `getAverage() > 8.0` và không có môn nào `< 4`.\n- `__str__()`: chuỗi chứa tên và danh sách điểm.",
+    "prompt": "Tạo class `Student(name, number)` với:\n- `__init__`: lưu `name`, `number`, khởi tạo `self.score = [0] * number`.\n- `getName()`, `getScore(i)`, `set_scores(scores)`.\n- `getAverage()`: trả về điểm trung bình.\n- `getHighScore()`: trả về điểm cao nhất.\n- `has_scholarship()`: trả `True` nếu điểm trung bình `> 8.0` và không có môn nào `< 4`.\n- `__str__()`: trả về chuỗi có chứa tên sinh viên và danh sách điểm.",
+    "sample_io": [
+      {
+        "input": "s = Student('An', 5); s.set_scores([9, 9, 8.5, 9, 8])\ns.getAverage(), s.getHighScore(), s.has_scholarship()",
+        "output": "8.7, 9, True"
+      }
+    ],
     "starter_code": "class Student:\n    def __init__(self, name, number):\n        pass\n",
     "requires_packages": [],
     "tests": "s = submission.Student('An', 5)\nok1 = s.getName() == 'An' and len(s.score) == 5 and all(x == 0 for x in s.score)\n__RESULTS__.append({'name': 'init_and_getName', 'passed': ok1, 'detail': ''})\ns.set_scores([9, 9, 8.5, 9, 8])\nok2 = abs(s.getAverage() - 8.7) < 1e-6 and s.getHighScore() == 9 and s.has_scholarship() is True\n__RESULTS__.append({'name': 'avg_high_scholarship_true', 'passed': ok2, 'detail': ''})\ns2 = submission.Student('Binh', 5)\ns2.set_scores([10, 10, 10, 10, 3.5])\nok3 = s2.has_scholarship() is False and 'Binh' in str(s2)\n__RESULTS__.append({'name': 'scholarship_blocked_under_4_and_str', 'passed': ok3, 'detail': str(s2)})\n",
@@ -372,7 +456,13 @@
     "topic": "ch5",
     "difficulty": "medium",
     "title": "[TH 5_OOP Phần B.2] MyComplexNumber & Nạp chồng toán tử số phức",
-    "prompt": "Xây dựng lớp `MyComplexNumber(real=0, imag=0)`:\n- `__str__()`: dạng `\"a + bi\"` (hoặc `\"a - |b|i\"` nếu `imag < 0`).\n- Nạp chồng `__add__`, `__sub__`, `__mul__` (nhớ `(a+bi)(c+di) = (ac-bd) + (ad+bc)i`).\n- `magnitude()`: trả về `math.hypot(self.real, self.imag)`.\n- Nạp chồng `__eq__` (bằng nhau cả phần thực & ảo) và `__lt__`, `__gt__` (so sánh theo độ lớn `magnitude()`).",
+    "prompt": "Xây dựng lớp `MyComplexNumber(real=0, imag=0)` biểu diễn số phức `real + imag*i`:\n- `__str__()`: dạng `\"a + bi\"` (hoặc `\"a - |b|i\"` nếu `imag < 0`).\n- Hỗ trợ các toán tử `+`, `-`, `*` giữa hai `MyComplexNumber` trả về `MyComplexNumber` mới.\n- `magnitude()`: trả về mô-đun của số phức.\n- Hỗ trợ `==` (bằng nhau cả phần thực & phần ảo), `<` và `>` (so sánh theo mô-đun).",
+    "sample_io": [
+      {
+        "input": "c1 = MyComplexNumber(3, 4); c2 = MyComplexNumber(1, -2)\nc1 + c2, c1 * c2, c1.magnitude(), c2 < c1",
+        "output": "4 + 2i, 11 - 2i, 5.0, True"
+      }
+    ],
     "starter_code": "import math\n\nclass MyComplexNumber:\n    def __init__(self, real=0, imag=0):\n        pass\n",
     "requires_packages": [],
     "tests": "c1 = submission.MyComplexNumber(3, 4)\nc2 = submission.MyComplexNumber(1, -2)\ns = c1 + c2\nd = c1 - c2\np = c1 * c2\nok1 = s.real == 4 and s.imag == 2 and d.real == 2 and d.imag == 6\n__RESULTS__.append({'name': 'add_sub', 'passed': ok1, 'detail': ''})\nok2 = p.real == 11 and p.imag == -2\n__RESULTS__.append({'name': 'mul', 'passed': ok2, 'detail': f'{p.real}, {p.imag}'})\nok3 = abs(c1.magnitude() - 5.0) < 1e-6 and (c2 < c1) and (c1 > c2) and (c1 == submission.MyComplexNumber(3, 4))\n__RESULTS__.append({'name': 'magnitude_and_comparisons', 'passed': ok3, 'detail': ''})\n",
@@ -400,7 +490,13 @@
     "topic": "ch5",
     "difficulty": "hard",
     "title": "[TH 5_OOP Phần B.3] Lớp PHANSO (rút gọn gcd, nghịch đảo, +, -, *, /, ==, <)",
-    "prompt": "Xây dựng lớp `PHANSO(tu=0, mau=1)`:\n- Nếu `mau == 0` phát sinh `ValueError`.\n- Tự chuẩn hóa dấu (`mau > 0`) và rút gọn bằng `math.gcd` ngay khi khởi tạo (hoặc hàm `rut_gon()`).\n- `nghich_dao()`: trả về `PHANSO(self.mau, self.tu)`.\n- `__str__()`: trả về `f\"{self.tu}/{self.mau}\"` (dạng tối giản).\n- Nạp chồng `__add__`, `__sub__`, `__mul__`, `__truediv__`, `__eq__`, `__lt__`.",
+    "prompt": "Xây dựng lớp `PHANSO(tu=0, mau=1)`:\n- Nếu `mau == 0` phát sinh `ValueError`.\n- Tự động tối giản phân số và chuẩn hóa dấu sao cho `mau > 0` ngay khi khởi tạo.\n- `nghich_dao()`: trả về `PHANSO` nghịch đảo mới.\n- `__str__()`: trả về chuỗi dạng `\"tu/mau\"` ở dạng tối giản.\n- Nạp chồng các toán tử `+`, `-`, `*`, `/`, `==`, `<` trên `PHANSO`.",
+    "sample_io": [
+      {
+        "input": "p1 = PHANSO(2, 4); p2 = PHANSO(1, 3)\nstr(p1), str(p1 + p2), str(p1 / p2), p2 < p1",
+        "output": "'1/2', '5/6', '3/2', True"
+      }
+    ],
     "starter_code": "import math\n\nclass PHANSO:\n    def __init__(self, tu=0, mau=1):\n        pass\n",
     "requires_packages": [],
     "tests": "p1 = submission.PHANSO(2, 4)\np2 = submission.PHANSO(1, 3)\nok1 = str(p1) == '1/2' and str(p1.nghich_dao()) == '2/1'\n__RESULTS__.append({'name': 'simplify_str_invert', 'passed': ok1, 'detail': str(p1)})\nok2 = (p1 + p2) == submission.PHANSO(5, 6) and (p1 - p2) == submission.PHANSO(1, 6)\n__RESULTS__.append({'name': 'add_sub', 'passed': ok2, 'detail': f'{p1+p2}, {p1-p2}'})\nok3 = (p1 * p2) == submission.PHANSO(1, 6) and (p1 / p2) == submission.PHANSO(3, 2) and (p2 < p1)\n__RESULTS__.append({'name': 'mul_div_lt', 'passed': ok3, 'detail': f'{p1*p2}, {p1/p2}'})\n",
@@ -432,7 +528,13 @@
     "topic": "ch5",
     "difficulty": "medium",
     "title": "[TH 5_OOP Phần B.4] Kế thừa nhiều tầng Shape -> Circle / Rectangle -> Square",
-    "prompt": "Xây dựng phân cấp lớp:\n- `Shape(color, name)`: `findarea()` và `findperimeter()` (`pass`), `__str__` trả về `self.name`.\n- `Circle(color, name, radius)` kế thừa `Shape`: dùng `super().__init__`, cài `findarea()` (`math.pi * r**2`) và `findperimeter()` (`2 * math.pi * r`).\n- `Rectangle(color, name, width, height)` kế thừa `Shape`: cài `findarea()` và `findperimeter()`.\n- `Square(color, name, side)` kế thừa `Rectangle`: gọi `super().__init__(color, name, side, side)`.",
+    "prompt": "Xây dựng hệ thống phân cấp lớp hình học:\n- `Shape(color, name)`: có thuộc tính `color`, `name`, hai phương thức `findarea()`, `findperimeter()` và `__str__` trả về `self.name`.\n- `Circle(color, name, radius)` kế thừa `Shape`: cài đặt `findarea()` và `findperimeter()`.\n- `Rectangle(color, name, width, height)` kế thừa `Shape`: cài đặt `findarea()` và `findperimeter()`.\n- `Square(color, name, side)` kế thừa `Rectangle`: cạnh hình vuông là `side`, tận dụng hành vi hình chữ nhật.",
+    "sample_io": [
+      {
+        "input": "sq = Square('green', 'S1', 5)\nisinstance(sq, Rectangle), sq.findarea(), sq.findperimeter(), str(sq)",
+        "output": "True, 25, 20, 'S1'"
+      }
+    ],
     "starter_code": "import math\n\nclass Shape:\n    def __init__(self, color, name):\n        pass\n",
     "requires_packages": [],
     "tests": "import math\nc = submission.Circle('red', 'C1', 2)\nr = submission.Rectangle('blue', 'R1', 3, 4)\nsq = submission.Square('green', 'S1', 5)\nok1 = isinstance(sq, submission.Rectangle) and isinstance(sq, submission.Shape)\n__RESULTS__.append({'name': 'inheritance_chain', 'passed': ok1, 'detail': ''})\nok2 = abs(c.findarea() - 4 * math.pi) < 1e-6 and abs(c.findperimeter() - 4 * math.pi) < 1e-6\n__RESULTS__.append({'name': 'circle_area_perim', 'passed': ok2, 'detail': ''})\nok3 = r.findarea() == 12 and r.findperimeter() == 14 and sq.findarea() == 25 and sq.findperimeter() == 20 and str(sq) == 'S1'\n__RESULTS__.append({'name': 'rect_square_str', 'passed': ok3, 'detail': ''})\n",
@@ -460,7 +562,13 @@
     "topic": "ch5",
     "difficulty": "hard",
     "title": "[TH 5_OOP Phần B.5] Hệ thống quản lý Employee (Experience, Fresher, Intern)",
-    "prompt": "Xây dựng lớp cha `Employee(emp_id, full_name, birthday, phone, email, employee_type)`:\n- Class attribute `Employee_count = 0`; mỗi lần tạo bất kỳ nhân viên nào thì tăng `Employee.Employee_count += 1`.\n- Phương thức `show_info()` trả về chuỗi mô tả gồm `emp_id`, `full_name` và loại.\nXây dựng 3 lớp con gọi `super().__init__` và override `show_info()`:\n- `Experience(..., exp_in_year, pro_skill)` (`employee_type = 0`)\n- `Fresher(..., graduation_date, graduation_rank, education)` (`employee_type = 1`)\n- `Intern(..., majors, semester, university_name)` (`employee_type = 2`)",
+    "prompt": "Xây dựng lớp cha `Employee(emp_id, full_name, birthday, phone, email, employee_type)`:\n- Class attribute `Employee_count = 0`; mỗi khi khởi tạo bất kỳ đối tượng nhân viên nào (kể cả lớp con), `Employee.Employee_count` tăng thêm `1`.\n- Phương thức `show_info()` trả về chuỗi mô tả gồm `emp_id`, `full_name` và loại.\nXây dựng 3 lớp con kế thừa `Employee` và cài đặt lại `show_info()` chứa thông tin riêng:\n- `Experience(..., exp_in_year, pro_skill)` (`employee_type = 0`)\n- `Fresher(..., graduation_date, graduation_rank, education)` (`employee_type = 1`)\n- `Intern(..., majors, semester, university_name)` (`employee_type = 2`)",
+    "sample_io": [
+      {
+        "input": "e1 = Experience('E1','An','1995','0901','a@b',5,'Python'); e2 = Intern('E3','Chi','2004','0903','c@b','IT',7,'SGU')",
+        "output": "Employee.Employee_count == 2; e1.employee_type == 0; e2.employee_type == 2"
+      }
+    ],
     "starter_code": "class Employee:\n    Employee_count = 0\n    def __init__(self, emp_id, full_name, birthday, phone, email, employee_type):\n        pass\n",
     "requires_packages": [],
     "tests": "submission.Employee.Employee_count = 0\ne1 = submission.Experience('E1', 'An', '1995', '0901', 'a@b', 5, 'Python')\ne2 = submission.Fresher('E2', 'Binh', '2002', '0902', 'b@b', '2025', 'Gioi', 'SGU')\ne3 = submission.Intern('E3', 'Chi', '2004', '0903', 'c@b', 'IT', 7, 'SGU')\nok1 = submission.Employee.Employee_count == 3 and e1.employee_type == 0 and e2.employee_type == 1 and e3.employee_type == 2\n__RESULTS__.append({'name': 'count_and_types', 'passed': ok1, 'detail': f'count={submission.Employee.Employee_count}'})\nok2 = all(isinstance(x, submission.Employee) for x in (e1, e2, e3))\n__RESULTS__.append({'name': 'inheritance', 'passed': ok2, 'detail': ''})\nok3 = 'Python' in e1.show_info() and 'Gioi' in e2.show_info() and 'SGU' in e3.show_info()\n__RESULTS__.append({'name': 'polymorphic_show_info', 'passed': ok3, 'detail': ''})\n",
@@ -488,7 +596,13 @@
     "topic": "ch6",
     "difficulty": "easy",
     "title": "[BT Ch.6 Nhóm A] NumPy Slicing 2D, Đảo cột & Copy độc lập",
-    "prompt": "Cho ma trận NumPy 2D `A` (shape ít nhất 5×4). Viết hàm `extract_submatrix_copy(A)` thực hiện:\n1) Lấy khối gồm các hàng từ chỉ số 1 đến 3 (tức hàng thứ 2–4, đếm từ 1) và cột chỉ số 1 đến 2 (cột thứ 2–3), tạo bản `.copy()` độc lập với `A`.\n2) Trả về tuple `(sub_copy, reversed_cols)` trong đó `reversed_cols` là bản sao của `A` có thứ tự cột bị đảo ngược.",
+    "prompt": "Cho ma trận NumPy 2D `A` (shape ít nhất 5×4). Viết hàm `extract_submatrix_copy(A)` thực hiện:\n1) Trích xuất ma trận con gồm các hàng chỉ số 1..3 và cột chỉ số 1..2, đảm bảo vùng nhớ độc lập với `A`.\n2) Tạo ma trận đảo ngược thứ tự các cột của `A` (độc lập với `A`).\nTrả về tuple `(sub_copy, reversed_cols)`.",
+    "sample_io": [
+      {
+        "input": "A = np.arange(1, 25).reshape(6, 4); sub, rev = extract_submatrix_copy(A)",
+        "output": "sub.shape == (3, 2), rev[0] == [4, 3, 2, 1], sửa sub không làm đổi A"
+      }
+    ],
     "starter_code": "import numpy as np\n\ndef extract_submatrix_copy(A):\n    pass\n",
     "requires_packages": [
       "numpy"
@@ -514,7 +628,13 @@
     "topic": "ch6",
     "difficulty": "medium",
     "title": "[BT Ch.6 Bài 6] Chuẩn hóa cột dùng Broadcasting & Tránh chia 0",
-    "prompt": "Viết hàm `standardize_columns(X)` nhận mảng 2D `X` (kiểu float):\n- Tính trung bình `mu` và độ lệch chuẩn `std` theo từng cột (`axis=0`).\n- Chuẩn hóa `Z = (X - mu) / safe_std` bằng broadcasting (không vòng lặp, không làm đổi `X`).\n- Nếu cột nào có `std == 0` thì cột đó trong `Z` bằng `0.0` (không sinh `NaN` hay `inf`).\n- Trả về `(Z, mu, std)`.",
+    "prompt": "Viết hàm `standardize_columns(X)` nhận mảng 2D `X`:\n- Tính trung bình `mu` và độ lệch chuẩn `std` theo từng cột.\n- Chuẩn hóa Z-score từng cột theo công thức `(X - mu) / std` (không dùng vòng lặp trên phần tử, không làm đổi `X`).\n- Ràng buộc: Nếu cột nào có `std == 0` thì cột đó trong `Z` phải bằng `0.0` (không sinh `NaN` hay `inf`).\n- Trả về tuple `(Z, mu, std)`.",
+    "sample_io": [
+      {
+        "input": "X = np.array([[10, 100, 5], [20, 200, 5], [30, 300, 5]], dtype=float)",
+        "output": "Z có cột 2 toàn 0.0, mu = [20., 200., 5.], Z.mean(axis=0) = [0., 0., 0.]"
+      }
+    ],
     "starter_code": "import numpy as np\n\ndef standardize_columns(X):\n    pass\n",
     "requires_packages": [
       "numpy"
@@ -544,7 +664,13 @@
     "topic": "ch6",
     "difficulty": "medium",
     "title": "[BT Ch.6 Bài 9] Làm sạch dữ liệu sai/NaN bằng Boolean Mask",
-    "prompt": "Cho mảng 2D `raw` (N×3) gồm 3 cột `[pm25, temp, humidity]`. Quy tắc hợp lệ:\n- `pm25 >= 0`, `-20 <= temp <= 60`, `0 <= humidity <= 100`, và mọi giá trị hữu hạn (`np.isfinite`).\nViết hàm `clean_sensor_matrix(raw)` (không đổi `raw`) trả về `(valid_rows, masked_nan)`:\n- `valid_rows`: mảng chỉ giữ lại các hàng hợp lệ hoàn toàn ở cả 3 cột.\n- `masked_nan`: bản sao giữ nguyên shape của `raw`, trong đó từng phần tử sai quy tắc bị thay bằng `np.nan`.",
+    "prompt": "Cho mảng 2D `raw` kích thước `(N, 3)` gồm 3 cột `[pm25, temp, humidity]`. Quy tắc hợp lệ:\n- `pm25 >= 0`, `-20 <= temp <= 60`, `0 <= humidity <= 100`, và mọi giá trị hữu hạn (`np.isfinite`).\nViết hàm `clean_sensor_matrix(raw)` (không làm đổi `raw`) trả về `(valid_rows, masked_nan)`:\n- `valid_rows`: mảng chỉ giữ lại các hàng hợp lệ hoàn toàn ở cả 3 cột.\n- `masked_nan`: bản sao giữ nguyên shape của `raw`, trong đó từng ô không hợp lệ bị thay thành `np.nan`.",
+    "sample_io": [
+      {
+        "input": "raw = np.array([[12.5, 28.0, 70.0], [-999, 29.5, 68.0], [35.1, np.nan, 65.0]])",
+        "output": "valid_rows.shape == (1, 3); masked_nan[1, 0] là NaN còn masked_nan[1, 1] == 29.5"
+      }
+    ],
     "starter_code": "import numpy as np\n\ndef clean_sensor_matrix(raw):\n    pass\n",
     "requires_packages": [
       "numpy"
@@ -575,6 +701,12 @@
     "difficulty": "easy",
     "title": "[SF Salaries Notebook] Truy vấn cơ bản trên DataFrame",
     "prompt": "Cho DataFrame `sal` có các cột `EmployeeName`, `JobTitle`, `BasePay`, `OvertimePay`, `TotalPayBenefits`, `Year`.\nViết hàm `sf_salaries_basic(sal)` trả về dict gồm:\n- `avg_basepay`: trung bình cột `BasePay` (float).\n- `max_overtime`: giá trị lớn nhất cột `OvertimePay` (float).\n- `joseph_job`: `JobTitle` của nhân viên có `EmployeeName == 'JOSEPH DRISCOLL'` (string).\n- `highest_name`: `EmployeeName` của người có `TotalPayBenefits` cao nhất (string).",
+    "sample_io": [
+      {
+        "input": "sal gồm 3 dòng: NATHANIEL FORD (TotalPayBenefits 567595.43), GARY JIMENEZ, JOSEPH DRISCOLL",
+        "output": "{'avg_basepay': ..., 'max_overtime': 245131.88, 'joseph_job': 'CAPTAIN, FIRE SUPPRESSION', 'highest_name': 'NATHANIEL FORD'}"
+      }
+    ],
     "starter_code": "import pandas as pd\n\ndef sf_salaries_basic(sal):\n    pass\n",
     "requires_packages": [
       "pandas"
@@ -604,7 +736,13 @@
     "topic": "ch8",
     "difficulty": "medium",
     "title": "[SF Salaries Notebook] groupby Year, nunique, value_counts & đếm từ 'chief'",
-    "prompt": "Cho DataFrame `sal` có các cột `JobTitle`, `BasePay`, `Year`.\nViết hàm `sf_salaries_grouped(sal)` trả về dict gồm:\n- `mean_by_year`: dict `{year: mean_BasePay}` từ `groupby('Year')['BasePay'].mean()`.\n- `unique_jobs`: số lượng `JobTitle` khác nhau (`nunique`).\n- `top_job`: tên `JobTitle` phổ biến nhất (`value_counts`).\n- `chief_count`: số nhân viên mà `JobTitle` có chứa từ `'chief'` (không phân biệt hoa thường, tách theo từ hoặc kiểm tra `'chief' in title.lower().split()`).",
+    "prompt": "Cho DataFrame `sal` có các cột `JobTitle`, `BasePay`, `Year`.\nViết hàm `sf_salaries_grouped(sal)` trả về dict gồm:\n- `mean_by_year`: dict `{year: mean_BasePay}` tính lương cơ bản trung bình theo từng năm.\n- `unique_jobs`: tổng số chức danh (`JobTitle`) phân biệt (int).\n- `top_job`: tên chức danh (`JobTitle`) xuất hiện nhiều nhất (string).\n- `chief_count`: số nhân viên mà `JobTitle` có chứa từ độc lập `'chief'` không phân biệt hoa thường (int).",
+    "sample_io": [
+      {
+        "input": "sal có 'Fire Chief', 'CHIEF OF POLICE', 'Transit Operator' (x2), 'Nurse'",
+        "output": "{'mean_by_year': {...}, 'unique_jobs': 4, 'top_job': 'Transit Operator', 'chief_count': 2}"
+      }
+    ],
     "starter_code": "import pandas as pd\n\ndef sf_salaries_grouped(sal):\n    pass\n",
     "requires_packages": [
       "pandas"
@@ -634,7 +772,13 @@
     "topic": "ch8",
     "difficulty": "medium",
     "title": "[BT Ch.8 Bài 5-6] Làm sạch DataFrame không sửa gốc & gán nhãn vector hóa",
-    "prompt": "Cho DataFrame `raw` có các cột `timestamp`, `pm25`, `humidity` (dạng thô có thể chứa chuỗi lỗi `'NA'`, số âm hoặc ngoài 0–100).\nViết hàm `clean_air_df(raw)` (KHÔNG đổi `raw`) trả về `(clean, stats)`:\n1) Ép `timestamp` bằng `pd.to_datetime(..., errors='coerce')`, `pm25` và `humidity` bằng `pd.to_numeric(..., errors='coerce')`.\n2) Đổi `pm25 < 0` thành `NaN`; `humidity < 0` hoặc `> 100` thành `NaN`.\n3) Thêm cột `pm25_status`: `'Missing'` nếu `pm25` thiếu, `'Low'` nếu `<= 25`, `'High'` nếu `> 25`.\n4) `stats`: dict `{'bad_ts': int, 'bad_pm25': int, 'bad_hum': int}` đếm số ô bị NaT/NaN sau bước làm sạch.",
+    "prompt": "Cho DataFrame `raw` có các cột `timestamp`, `pm25`, `humidity` (dạng thô có thể chứa chuỗi lỗi `'NA'`, số âm hoặc ngoài 0–100).\nViết hàm `clean_air_df(raw)` (không làm đổi `raw`) trả về `(clean, stats)`:\n1) Chuyển `timestamp` sang kiểu datetime (lỗi thành `NaT`), chuyển `pm25` và `humidity` sang kiểu số (lỗi thành `NaN`).\n2) Thay `pm25 < 0` thành `NaN`; thay `humidity < 0` hoặc `> 100` thành `NaN`.\n3) Thêm cột `pm25_status`: `'Missing'` nếu `pm25` thiếu, `'Low'` nếu `<= 25`, `'High'` nếu `> 25`.\n4) `stats`: dict `{'bad_ts': int, 'bad_pm25': int, 'bad_hum': int}` đếm số ô bị `NaT`/`NaN` sau làm sạch.",
+    "sample_io": [
+      {
+        "input": "raw có 4 dòng: timestamp ['2026-01-01 08:00', 'bad-date', ...], pm25 ['20.0', '-5', 'NA', '35.5'], humidity ['70', '120', '65', '80']",
+        "output": "pm25_status == ['Low', 'Missing', 'Missing', 'High']; stats == {'bad_ts': 1, 'bad_pm25': 2, 'bad_hum': 1}"
+      }
+    ],
     "starter_code": "import numpy as np\nimport pandas as pd\n\ndef clean_air_df(raw):\n    pass\n",
     "requires_packages": [
       "numpy",
@@ -665,7 +809,13 @@
     "topic": "ch8",
     "difficulty": "medium",
     "title": "[BT Ch.8 Bài 7] Tổng hợp theo trạm với groupby().agg() & tỷ lệ thiếu",
-    "prompt": "Cho DataFrame `clean_df` có các cột `station_id`, `pm25` (đã có thể chứa `NaN`).\nViết hàm `summarize_stations(clean_df)` dùng `groupby('station_id', as_index=False).agg(...)` tạo bảng gồm:\n`station_id`, `n_rows` (`size`), `n_valid_pm25` (`count`), `mean_pm25`, `max_pm25`, `missing_rate` (`1 - n_valid_pm25 / n_rows`), và sắp xếp theo `mean_pm25` giảm dần (reset index).",
+    "prompt": "Cho DataFrame `clean_df` có các cột `station_id`, `pm25` (có thể chứa `NaN`).\nViết hàm `summarize_stations(clean_df)` trả về bảng tổng hợp theo từng `station_id` gồm các cột:\n`station_id`, `n_rows` (tổng số dòng), `n_valid_pm25` (số dòng `pm25` không bị thiếu), `mean_pm25`, `max_pm25`, `missing_rate` (`1 - n_valid_pm25 / n_rows`).\nKết quả sắp xếp theo `mean_pm25` giảm dần và reset lại index.",
+    "sample_io": [
+      {
+        "input": "A01: [10.0, NaN]; A02: [30.0, 50.0]",
+        "output": "Thứ tự station_id: ['A02', 'A01']; A01 có n_rows=2, n_valid_pm25=1, missing_rate=0.5"
+      }
+    ],
     "starter_code": "import pandas as pd\n\ndef summarize_stations(clean_df):\n    pass\n",
     "requires_packages": [
       "pandas"
@@ -691,7 +841,13 @@
     "topic": "ch8",
     "difficulty": "hard",
     "title": "[BT Ch.8 Bài 8-9] Gộp bản ghi trùng (station_id, timestamp) & pd.merge",
-    "prompt": "Cho `clean_df` (cột `station_id`, `timestamp`, `pm25`) có thể bị trùng cặp `(station_id, timestamp)` và bảng `meta_df` (cột `station_id`, `district`).\nViết hàm `dedup_and_merge(clean_df, meta_df)`:\n1) Bỏ các hàng thiếu `timestamp`, gộp các hàng trùng `(station_id, timestamp)` bằng giá trị trung bình của `pm25`.\n2) Trộn (left merge) kết quả với `meta_df` theo `station_id` có `validate='many_to_one'`.\n3) Sắp xếp theo `station_id`, `timestamp` tăng dần và reset index.",
+    "prompt": "Cho `clean_df` (cột `station_id`, `timestamp`, `pm25`) có thể bị trùng cặp `(station_id, timestamp)` và bảng `meta_df` (cột `station_id`, `district`).\nViết hàm `dedup_and_merge(clean_df, meta_df)`:\n1) Loại bỏ hàng thiếu `timestamp`, gộp các hàng trùng `(station_id, timestamp)` bằng giá trị trung bình của `pm25`.\n2) Ghép (left join) kết quả với `meta_df` theo `station_id` (mỗi trạm trong `meta_df` chỉ xuất hiện duy nhất một dòng).\n3) Sắp xếp theo `station_id`, `timestamp` tăng dần và reset lại index.",
+    "sample_io": [
+      {
+        "input": "A01 trùng 08:00 với pm25 [20.0, 30.0], A04 có timestamp NaT; meta có A01 -> 'Tan Binh'",
+        "output": "2 dòng (A01 08:00 pm25=25.0 district='Tan Binh', A02 09:00)"
+      }
+    ],
     "starter_code": "import pandas as pd\n\ndef dedup_and_merge(clean_df, meta_df):\n    pass\n",
     "requires_packages": [
       "pandas"
@@ -711,5 +867,73 @@
     "explanation": "Thay vì drop_duplicates làm mất giá trị đo, groupby trung bình giữ được thông tin từ các bản ghi trùng giờ.",
     "source_file": "Bài tập chương 8 pandas.docx.pdf",
     "source_page": 7
+  },
+  {
+    "id": "co_ch7_image_uint8_crop",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "title": "[Ch.7 Ảnh số] Tăng sáng an toàn tránh tràn uint8 & Cắt vùng ROI",
+    "prompt": "Cho mảng ảnh NumPy `img` shape `(H, W, 3)` có kiểu `np.uint8` và một số nguyên `delta`.\nViết hàm `brighten_and_crop(img, delta, y1, y2, x1, x2)`:\n1) Tăng độ sáng mọi pixel thêm `delta`, chặn giá trị trong đoạn `[0, 255]` và giữ kiểu `np.uint8` (không được tràn vòng modulo 256, không làm thay đổi `img` gốc).\n2) Cắt vùng ảnh con theo `[y1:y2, x1:x2]`.\n3) Trả về tuple `(cropped_uint8, round(float(cropped_uint8.mean()), 2))`.",
+    "sample_io": [
+      {
+        "input": "img shape (4, 4, 3) uint8 giá trị 250; delta=20, y1=1, y2=3, x1=0, x2=2",
+        "output": "(cropped shape (2, 2, 3) dtype uint8 toàn 255, 255.0)"
+      }
+    ],
+    "starter_code": "import numpy as np\n\ndef brighten_and_crop(img, delta, y1, y2, x1, x2):\n    pass\n",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\nimg = np.full((4, 4, 3), 250, dtype=np.uint8)\nimg[0, 0, :] = 10\ncrop, avg = submission.brighten_and_crop(img, 20, 1, 3, 0, 2)\nok1 = img[1, 0, 0] == 250 and crop.dtype == np.uint8 and crop.shape == (2, 2, 3)\n__RESULTS__.append({'name': 'dtype_shape_no_mutation', 'passed': ok1, 'detail': f'{crop.dtype}, {crop.shape}'})\nok2 = int(crop.min()) == 255 and int(crop.max()) == 255 and abs(avg - 255.0) < 1e-6\n__RESULTS__.append({'name': 'safe_clip_255', 'passed': ok2, 'detail': f'avg={avg}'})\ncrop_neg, avg_neg = submission.brighten_and_crop(img, -30, 0, 2, 0, 2)\nok3 = int(crop_neg[0, 0, 0]) == 0 and int(crop_neg[0, 1, 0]) == 220\n__RESULTS__.append({'name': 'safe_clip_0_negative_delta', 'passed': ok3, 'detail': f'{crop_neg[0,0,0]}, {crop_neg[0,1,0]}'})\n",
+    "rubric": [
+      {
+        "criterion": "Ép kiểu số nguyên rộng hơn (int16/int32) trước khi cộng/trừ delta",
+        "points": 0.8
+      },
+      {
+        "criterion": "Dùng np.clip(..., 0, 255).astype(np.uint8) và không đổi ảnh gốc",
+        "points": 0.7
+      },
+      {
+        "criterion": "Cắt đúng lát [y1:y2, x1:x2] và tính trung bình làm tròn 2 chữ số",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef brighten_and_crop(img, delta, y1, y2, x1, x2):\n    adjusted = np.clip(img.astype(np.int32) + int(delta), 0, 255).astype(np.uint8)\n    cropped = adjusted[y1:y2, x1:x2].copy()\n    return cropped, round(float(cropped.mean()), 2)\n",
+    "explanation": "Phải ép img sang int32/int16 trước khi cộng delta vì cộng trực tiếp trên uint8 sẽ tràn 256 (250+20 -> 14).",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 11
+  },
+  {
+    "id": "co_ch7_regex_timeseries",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "title": "[Ch.7 Text Regex & Time Series] Trích xuất Email & Resample theo ngày",
+    "prompt": "Viết hàm `extract_emails_and_daily_mean(text, df)`:\n1) Dùng `re` trích xuất tất cả địa chỉ email hợp lệ từ `text` (dạng `<user>@<domain>.<tld>`), trả về list đã loại trùng và sắp xếp tăng dần.\n2) Với DataFrame `df` có cột `timestamp` và `value`: chuyển `timestamp` sang datetime (bỏ các dòng ngày không hợp lệ), tính giá trị trung bình cột `value` theo từng ngày `'YYYY-MM-DD'`, trả về dict `{date_str: round(float(mean), 2)}`.\nTrả về tuple `(emails, daily_mean_dict)`.",
+    "sample_io": [
+      {
+        "input": "text = 'LH: a@sgu.edu.vn, B@GMAIL.COM, a@sgu.edu.vn'\ndf = [('2026-01-01 08:00', 10), ('2026-01-01 12:00', 20), ('bad-ts', 99)]",
+        "output": "(['B@GMAIL.COM', 'a@sgu.edu.vn'], {'2026-01-01': 15.0})"
+      }
+    ],
+    "starter_code": "import re\nimport pandas as pd\n\ndef extract_emails_and_daily_mean(text, df):\n    pass\n",
+    "requires_packages": [
+      "pandas"
+    ],
+    "tests": "import pandas as pd\ntxt = 'Liên hệ an.nguyen@sgu.edu.vn hoặc support@py-lab.org và an.nguyen@sgu.edu.vn.'\ndf = pd.DataFrame({\n    'timestamp': ['2026-05-01 08:00', '2026-05-01 20:00', 'invalid-date', '2026-05-02 09:00'],\n    'value': [10.0, 20.0, 999.0, 33.456],\n})\nemails, daily = submission.extract_emails_and_daily_mean(txt, df)\nok1 = emails == ['an.nguyen@sgu.edu.vn', 'support@py-lab.org']\n__RESULTS__.append({'name': 'regex_unique_sorted_emails', 'passed': ok1, 'detail': str(emails)})\nok2 = daily == {'2026-05-01': 15.0, '2026-05-02': 33.46}\n__RESULTS__.append({'name': 'daily_timeseries_mean', 'passed': ok2, 'detail': str(daily)})\n",
+    "rubric": [
+      {
+        "criterion": "Viết regex email hợp lệ, loại trùng bằng set và sorted()",
+        "points": 1.0
+      },
+      {
+        "criterion": "Chuyển timestamp errors='coerce', bỏ NaT và gom/resample trung bình theo ngày",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import re\nimport pandas as pd\n\ndef extract_emails_and_daily_mean(text, df):\n    emails = sorted(set(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}', text)))\n    work = df.copy()\n    work['timestamp'] = pd.to_datetime(work['timestamp'], errors='coerce')\n    work = work.dropna(subset=['timestamp'])\n    daily = work.set_index('timestamp')['value'].resample('D').mean().dropna()\n    daily_dict = {dt.strftime('%Y-%m-%d'): round(float(val), 2) for dt, val in daily.items()}\n    return emails, daily_dict\n",
+    "explanation": "Kết hợp regex email chuẩn và pd.to_datetime(..., errors='coerce') + resample('D').mean() trong Time Series.",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 32
   }
 ]

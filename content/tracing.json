@@ -778,5 +778,71 @@
     ],
     "source_file": "Bài tập chương 8 pandas.docx.pdf",
     "source_page": 2
+  },
+  {
+    "id": "tr_29_ch7_image_uint8_shape",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "title": "[Ch.7 Ảnh số] Tràn số uint8, Shape (H, W, C) và np.clip",
+    "code": "import numpy as np\na = np.array([250, 100], dtype=np.uint8)\nb = np.array([10, 50], dtype=np.uint8)\nprint((a + b).tolist())\nimg = np.zeros((4, 6, 3), dtype=np.uint8)\nprint(img.shape, img.dtype)\nsafe = np.clip(a.astype(np.int16) + 20, 0, 255).astype(np.uint8)\nprint(safe.tolist())",
+    "expected_output": "[4, 150]\n(4, 6, 3) uint8\n[255, 120]",
+    "step_trace": [
+      {
+        "line": 4,
+        "state": "uint8 overflow (260 mod 256 = 4)",
+        "output": "[4, 150]",
+        "explanation": "Cộng trực tiếp trên uint8 bị tràn vòng 256."
+      },
+      {
+        "line": 6,
+        "state": "H=4, W=6, C=3",
+        "output": "(4, 6, 3) uint8",
+        "explanation": "Ảnh RGB trong NumPy có shape (Height, Width, Channels)."
+      },
+      {
+        "line": 8,
+        "state": "ép int16 rồi clip [0, 255]",
+        "output": "[255, 120]",
+        "explanation": "np.clip chặn trần ở 255 thay vì tràn về 14."
+      }
+    ],
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 11
+  },
+  {
+    "id": "tr_30_ch7_unicode_regex",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "title": "[Ch.7 Text & Regex] Độ dài UTF-8 & Regex Greedy vs Lazy",
+    "code": "import re\ns = 'Điểm 9.5 và 10'\nprint(len(s), len(s.encode('utf-8')))\nprint(re.findall(r'\\d+', s))\nhtml = '<b>Py</b><i>3</i>'\nprint(re.findall(r'<.*>', html))\nprint(re.findall(r'<.*?>', html))",
+    "expected_output": "14 18\n['9', '5', '10']\n['<b>Py</b><i>3</i>']\n['<b>', '</b>', '<i>', '</i>']",
+    "step_trace": [
+      {
+        "line": 3,
+        "state": "14 ký tự, 18 bytes UTF-8",
+        "output": "14 18",
+        "explanation": "Ký tự tiếng Việt có dấu chiếm nhiều hơn 1 byte khi encode UTF-8."
+      },
+      {
+        "line": 4,
+        "state": "tìm các cụm chữ số",
+        "output": "['9', '5', '10']",
+        "explanation": "r'\\d+' tách tại dấu chấm nên ra '9', '5', '10'."
+      },
+      {
+        "line": 6,
+        "state": "tham lam .* ăn hết từ < đầu tới > cuối",
+        "output": "['<b>Py</b><i>3</i>']",
+        "explanation": "Quantifier * là greedy (tham lam)."
+      },
+      {
+        "line": 7,
+        "state": ".*? dừng ở > gần nhất",
+        "output": "['<b>', '</b>', '<i>', '</i>']",
+        "explanation": "*? là non-greedy (lazy), khớp từng thẻ HTML riêng."
+      }
+    ],
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 24
   }
 ]

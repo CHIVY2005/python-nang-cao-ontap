@@ -1,9 +1,9 @@
 import { reviewFlashcard } from "../api.js";
-import { escapeHtml, renderNumberedCode, renderSlideRefBadge } from "../app.js";
+import { EXAM_TOPICS, escapeHtml, getTopicMeta, renderNumberedCode, renderSlideRefBadge } from "../app.js";
 
 const localUi = {
   topic: "all",
-  tag: "all",
+  tag: "practical",
   mode: "due",
   index: 0,
   flipped: false,
@@ -16,10 +16,11 @@ const TAG_LABEL = {
 };
 
 export function renderFlashcards(container, ctx) {
-  const { state, refreshProgress, showToast } = ctx;
+  const { state, navigate, refreshProgress, showToast } = ctx;
   if (state.focusTopic) {
     localUi.topic = state.focusTopic;
     localUi.mode = "all";
+    localUi.tag = "practical";
     localUi.index = 0;
     localUi.flipped = false;
     state.focusTopic = null;
@@ -31,7 +32,11 @@ export function renderFlashcards(container, ctx) {
 
   const filtered = allCards.filter((c) => {
     if (localUi.topic !== "all" && c.topic !== localUi.topic) return false;
-    if (localUi.tag !== "all" && c.tag !== localUi.tag) return false;
+    if (localUi.tag === "practical") {
+      if (c.tag !== "trap" && c.tag !== "syntax") return false;
+    } else if (localUi.tag !== "all" && c.tag !== localUi.tag) {
+      return false;
+    }
     if (localUi.mode === "due") {
       const rec = srsMap[c.id];
       if (rec && rec.due_at > nowIso) return false;
@@ -42,33 +47,44 @@ export function renderFlashcards(container, ctx) {
   if (localUi.index >= filtered.length) localUi.index = 0;
   const card = filtered[localUi.index] || null;
   const srs = card ? srsMap[card.id] : null;
+  const tpMeta = card ? getTopicMeta(card.topic) : null;
+  const activeTopicForJump = localUi.topic !== "all" ? localUi.topic : card ? card.topic : null;
 
   container.innerHTML = `
     <div class="card">
       <div class="toolbar" style="justify-content: space-between;">
         <div class="toolbar" style="margin:0;">
-          <label>Chương:
+          <label>Chủ đề ôn tập:
             <select id="fc-topic">
-              <option value="all">Tất cả (Ch.1–8)</option>
-              ${[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `<option value="ch${n}" ${localUi.topic === `ch${n}` ? "selected" : ""}>Chương ${n}</option>`).join("")}
+              <option value="all">Tất cả (8 chủ đề · ${allCards.length} thẻ)</option>
+              ${EXAM_TOPICS.map((tp) => `<option value="${tp.id}" ${localUi.topic === tp.id ? "selected" : ""}>${escapeHtml(tp.short)}</option>`).join("")}
             </select>
           </label>
-          <label>Nhãn:
+          <label>Nhóm thẻ:
             <select id="fc-tag">
-              <option value="all" ${localUi.tag === "all" ? "selected" : ""}>Tất cả</option>
-              <option value="trap" ${localUi.tag === "trap" ? "selected" : ""}>Bẫy thi giấy</option>
+              <option value="practical" ${localUi.tag === "practical" ? "selected" : ""}>Thực chiến (Bẫy + Cú pháp)</option>
+              <option value="trap" ${localUi.tag === "trap" ? "selected" : ""}>Chỉ Bẫy thi giấy</option>
+              <option value="syntax" ${localUi.tag === "syntax" ? "selected" : ""}>Chỉ Cú pháp viết tay</option>
               <option value="core" ${localUi.tag === "core" ? "selected" : ""}>Kiến thức lõi</option>
-              <option value="syntax" ${localUi.tag === "syntax" ? "selected" : ""}>Cú pháp viết tay</option>
+              <option value="all" ${localUi.tag === "all" ? "selected" : ""}>Tất cả nhãn (${allCards.length})</option>
             </select>
           </label>
-          <label>Chế độ:
+          <label>Chế độ SRS:
             <select id="fc-mode">
-              <option value="due" ${localUi.mode === "due" ? "selected" : ""}>Cần ôn hôm nay (SRS)</option>
+              <option value="due" ${localUi.mode === "due" ? "selected" : ""}>Cần ôn hôm nay</option>
               <option value="all" ${localUi.mode === "all" ? "selected" : ""}>Tất cả thẻ</option>
             </select>
           </label>
         </div>
-        <span class="pill pill-accent">${filtered.length ? `Thẻ ${localUi.index + 1} / ${filtered.length}` : "0 thẻ"}</span>
+        <div class="toolbar" style="margin:0;">
+          ${
+            activeTopicForJump
+              ? `<button type="button" id="fc-to-quiz" class="btn btn-secondary btn-sm">Trắc nghiệm ${escapeHtml(getTopicMeta(activeTopicForJump).short)}</button>
+                 <button type="button" id="fc-to-debug" class="btn btn-secondary btn-sm">Tìm lỗi ${escapeHtml(getTopicMeta(activeTopicForJump).short)}</button>`
+              : ""
+          }
+          <span class="pill pill-accent">${filtered.length ? `Thẻ ${localUi.index + 1} / ${filtered.length}` : "0 thẻ"}</span>
+        </div>
       </div>
     </div>
 
@@ -79,7 +95,7 @@ export function renderFlashcards(container, ctx) {
         <div>
           <div class="toolbar" style="justify-content: space-between;">
             <div>
-              <span class="pill pill-accent">${escapeHtml(card.topic.toUpperCase())}</span>
+              <span class="pill pill-accent">${escapeHtml(tpMeta.short)}</span>
               <span class="pill ${card.tag === "trap" ? "pill-danger" : card.tag === "syntax" ? "pill-warn" : "pill-success"}">${TAG_LABEL[card.tag] || card.tag}</span>
               ${srs ? `<span class="pill pill-muted">Ôn ${srs.reps} lần · chu kỳ ${srs.interval_days}d</span>` : `<span class="pill pill-muted">Thẻ mới</span>`}
             </div>
@@ -94,7 +110,7 @@ export function renderFlashcards(container, ctx) {
               ${card.code_example ? renderNumberedCode(card.code_example) : ""}
             </div>
           `
-              : `<p class="muted">Nhấp vào thẻ hoặc bấm "Lật đáp án" để kiểm tra trí nhớ trước khi xem.</p>`
+              : `<p class="muted">Nhấp vào thẻ hoặc bấm "Lật đáp án" để kiểm tra trí nhớ trước khi chuyển sang làm Trắc nghiệm / Code.</p>`
           }
         </div>
         <div class="toolbar" style="margin-top: 14px; margin-bottom: 0; justify-content: space-between;">
@@ -114,8 +130,11 @@ export function renderFlashcards(container, ctx) {
         : `
       <div class="card">
         <h3>Không còn thẻ nào đến hạn ở bộ lọc này!</h3>
-        <p class="muted">Chuyển sang chế độ "Tất cả thẻ" để xem lại toàn bộ hoặc đổi Chương khác.</p>
-        <button type="button" id="fc-show-all" class="btn btn-primary">Hiện tất cả thẻ</button>
+        <p class="muted">Bạn có thể chuyển sang "Tất cả thẻ", mở rộng nhóm thẻ sang "Tất cả nhãn", hoặc luyện ngay Trắc nghiệm / Tìm lỗi sai.</p>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" id="fc-show-all" class="btn btn-primary">Hiện tất cả thẻ</button>
+          <button type="button" id="fc-show-all-tags" class="btn btn-secondary">Mở cả Kiến thức lõi</button>
+        </div>
       </div>
     `
     }
@@ -142,10 +161,28 @@ export function renderFlashcards(container, ctx) {
     renderFlashcards(container, ctx);
   });
 
+  const toQuizBtn = document.getElementById("fc-to-quiz");
+  if (toQuizBtn && activeTopicForJump) {
+    toQuizBtn.addEventListener("click", () => navigate("quiz", { focusTopic: activeTopicForJump }));
+  }
+  const toDebugBtn = document.getElementById("fc-to-debug");
+  if (toDebugBtn && activeTopicForJump) {
+    toDebugBtn.addEventListener("click", () => navigate("debug", { focusTopic: activeTopicForJump }));
+  }
+
   const showAllBtn = document.getElementById("fc-show-all");
   if (showAllBtn) {
     showAllBtn.addEventListener("click", () => {
       localUi.mode = "all";
+      localUi.index = 0;
+      renderFlashcards(container, ctx);
+    });
+  }
+  const showAllTagsBtn = document.getElementById("fc-show-all-tags");
+  if (showAllTagsBtn) {
+    showAllTagsBtn.addEventListener("click", () => {
+      localUi.mode = "all";
+      localUi.tag = "all";
       localUi.index = 0;
       renderFlashcards(container, ctx);
     });

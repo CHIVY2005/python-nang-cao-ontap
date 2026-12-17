@@ -164,14 +164,16 @@ export async function loadMeta() {
 
 export async function loadContent() {
   if (getMode() === "static") {
-    const [curriculum, flashcards, tracing, coding, mock_exams] = await Promise.all([
-      fetch("./content/curriculum_12days.json").then((r) => r.json()),
+    const [curriculum, flashcards, tracing, debug, coding, quiz, mock_exams] = await Promise.all([
+      fetch("./content/curriculum_4days.json").then((r) => r.json()),
       fetch("./content/flashcards.json").then((r) => r.json()),
       fetch("./content/tracing.json").then((r) => r.json()),
+      fetch("./content/debug.json").then((r) => r.json()),
       fetch("./content/coding.json").then((r) => r.json()),
+      fetch("./content/quiz.json").then((r) => r.json()),
       fetch("./content/mock_exams.json").then((r) => r.json()),
     ]);
-    return { curriculum, flashcards, tracing, coding, mock_exams };
+    return { curriculum, flashcards, tracing, debug, coding, quiz, mock_exams };
   }
   return apiJson("/api/content");
 }
@@ -417,11 +419,66 @@ export async function gradeCoding(question, userCode, record = true, onStatus = 
   });
 }
 
-export async function recordStaticCodingRubric(questionId, passed, score, userCode) {
+export async function gradeDebug(question, userCode, record = true, onStatus = null) {
+  if (getMode() === "static") {
+    const res = await runPyodideGrade(question, userCode, onStatus);
+    if (record && res.status !== "static_rubric") {
+      const state = readLocalState();
+      const score = res.total_tests > 0 ? Number((res.passed_tests / res.total_tests).toFixed(2)) : 0;
+      state.attempts.push({
+        kind: "debug",
+        question_id: question.id,
+        passed: res.passed ? 1 : 0,
+        score,
+        submission: userCode || "",
+        created_at: new Date().toISOString(),
+      });
+      writeLocalState(state);
+    }
+    return res;
+  }
+  return apiJson("/api/grade/debug", {
+    method: "POST",
+    body: JSON.stringify({ question_id: question.id, user_code: userCode, record }),
+  });
+}
+
+export async function gradeQuiz(question, selectedIndex, record = true) {
+  if (getMode() === "static") {
+    const correctIdx = Number(question.correct_index);
+    const passed = Number(selectedIndex) === correctIdx;
+    const score = passed ? 1.0 : 0.0;
+    if (record) {
+      const state = readLocalState();
+      state.attempts.push({
+        kind: "quiz",
+        question_id: question.id,
+        passed: passed ? 1 : 0,
+        score,
+        submission: String(selectedIndex),
+        created_at: new Date().toISOString(),
+      });
+      writeLocalState(state);
+    }
+    return {
+      passed,
+      score,
+      selected_index: Number(selectedIndex),
+      correct_index: correctIdx,
+      explanation: question.explanation || "",
+    };
+  }
+  return apiJson("/api/grade/quiz", {
+    method: "POST",
+    body: JSON.stringify({ question_id: question.id, selected_index: selectedIndex, record }),
+  });
+}
+
+export async function recordStaticRubric(kind, questionId, passed, score, userCode) {
   if (getMode() !== "static") return;
   const state = readLocalState();
   state.attempts.push({
-    kind: "coding",
+    kind,
     question_id: questionId,
     passed: passed ? 1 : 0,
     score,
@@ -429,6 +486,10 @@ export async function recordStaticCodingRubric(questionId, passed, score, userCo
     created_at: new Date().toISOString(),
   });
   writeLocalState(state);
+}
+
+export async function recordStaticCodingRubric(questionId, passed, score, userCode) {
+  return recordStaticRubric("coding", questionId, passed, score, userCode);
 }
 
 export async function submitExam(examId, totalScore, breakdown, durationSec) {

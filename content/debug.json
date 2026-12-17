@@ -1,0 +1,472 @@
+[
+  {
+    "id": "dbg_ch1_01_2d_list_alias",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "title": "[Ch.1] Lỗi aliasing khi tạo ma trận 2D bằng [[0]*cols]*rows",
+    "prompt": "Hàm `set_diagonal_board(n)` cần tạo ma trận vuông `n x n` toàn số `0`, sau đó gán `board[i][i] = i + 1` trên đường chéo chính và trả về `board`.\nHãy tìm và sửa lỗi trong đoạn code để chỉ các phần tử trên đường chéo bị cập nhật.",
+    "symptom": "Input: set_diagonal_board(3)\nExpected: [[1, 0, 0], [0, 2, 0], [0, 0, 3]]\nActual hiện tại: [[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+    "buggy_code": "def set_diagonal_board(n):\n    board = [[0] * n] * n\n    for i in range(n):\n        board[i][i] = i + 1\n    return board\n",
+    "bug_lines": [2],
+    "bug_type": "Aliasing ma trận 2D (Shallow list * n)",
+    "requires_packages": [],
+    "tests": "res = submission.set_diagonal_board(3)\nok1 = res == [[1, 0, 0], [0, 2, 0], [0, 0, 3]]\n__RESULTS__.append({'name': 'diagonal_3x3', 'passed': ok1, 'detail': str(res)})\nres2 = submission.set_diagonal_board(2)\nok2 = res2 == [[1, 0], [0, 2]] and (res2[0] is not res2[1])\n__RESULTS__.append({'name': 'independent_rows', 'passed': ok2, 'detail': str(res2)})\n",
+    "rubric": [
+      {
+        "criterion": "Nhận diện lỗi `[[0] * n] * n` khiến các hàng trỏ chung một list",
+        "points": 1.0
+      },
+      {
+        "criterion": "Thay bằng list comprehension `[[0] * n for _ in range(n)]`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def set_diagonal_board(n):\n    board = [[0] * n for _ in range(n)]\n    for i in range(n):\n        board[i][i] = i + 1\n    return board\n",
+    "explanation": "Phép nhân `[[0] * n] * n` nhân bản cùng một tham chiếu list hàng con. Dùng `[[0] * n for _ in range(n)]` để tạo n list độc lập.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 83
+  },
+  {
+    "id": "dbg_ch1_02_candy_sort_str_and_none",
+    "topic": "ch1",
+    "difficulty": "medium",
+    "title": "[Ch.1] Lỗi list.sort() trả về None & so sánh chuỗi thay vì int",
+    "prompt": "Hàm `sorted_top_candies(lines)` nhận danh sách chuỗi `\"<tên>,<giá>,<số_lượng>\"`.\nYêu cầu trả về tuple `(top_name, sorted_names)` với `top_name` là tên kẹo có số lượng (`int`) lớn nhất, và `sorted_names` là danh sách tên kẹo sắp xếp theo số lượng giảm dần (không làm đổi `lines` gốc).",
+    "symptom": "Input: ['a,1.0,9', 'b,1.0,12']\nExpected: ('b', ['b', 'a'])\nActual hiện tại: TypeError: 'NoneType' object is not subscriptable (và '9' > '12' khi so chuỗi)",
+    "buggy_code": "def sorted_top_candies(lines):\n    parsed = [(s.split(',')[0], s.split(',')[2]) for s in lines]\n    ordered = parsed.sort(key=lambda item: item[1], reverse=True)\n    top_name = ordered[0][0]\n    return top_name, [item[0] for item in ordered]\n",
+    "bug_lines": [2, 3],
+    "bug_type": "list.sort() trả về None + quên ép int khi so sánh số",
+    "requires_packages": [],
+    "tests": "lines = ['doublemint,1.5,9', 'mentos,0.7,20', 'oreo,2.8,5', 'chupachups,0.2,100']\ntop_name, ordered_names = submission.sorted_top_candies(lines)\nok1 = top_name == 'chupachups'\n__RESULTS__.append({'name': 'numeric_max_candy', 'passed': ok1, 'detail': f'got {top_name}'})\nok2 = ordered_names == ['chupachups', 'mentos', 'doublemint', 'oreo']\n__RESULTS__.append({'name': 'numeric_desc_order', 'passed': ok2, 'detail': str(ordered_names)})\n",
+    "rubric": [
+      {
+        "criterion": "Ép `int(s.split(',')[2])` để so sánh đúng theo giá trị số ('100' > '20' > '9')",
+        "points": 1.0
+      },
+      {
+        "criterion": "Dùng `sorted(parsed, ...)` thay cho `ordered = parsed.sort(...)` vì `.sort()` trả về None",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def sorted_top_candies(lines):\n    parsed = [(s.split(',')[0], int(s.split(',')[2])) for s in lines]\n    ordered = sorted(parsed, key=lambda item: item[1], reverse=True)\n    top_name = ordered[0][0]\n    return top_name, [item[0] for item in ordered]\n",
+    "explanation": "Có 2 lỗi kinh điển: (1) `list.sort()` sửa tại chỗ và trả về `None`; (2) so sánh số lượng ở dạng `str` khiến `'9' > '100'`, phải ép `int(...)`.",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "dbg_ch2_01_closure_late_binding",
+    "topic": "ch2",
+    "difficulty": "medium",
+    "title": "[Ch.2] Bẫy Late Binding trong danh sách Closure/Lambda",
+    "prompt": "Hàm `make_multipliers(n)` cần trả về list `n` hàm `[f0, f1, ..., f_{n-1}]` sao cho `f_i(x)` trả về `x * i`.",
+    "symptom": "Input: funcs = make_multipliers(4); [f(10) for f in funcs]\nExpected: [0, 10, 20, 30]\nActual hiện tại: [30, 30, 30, 30]",
+    "buggy_code": "def make_multipliers(n):\n    funcs = []\n    for i in range(n):\n        funcs.append(lambda x: x * i)\n    return funcs\n",
+    "bug_lines": [4],
+    "bug_type": "Closure Late Binding trong vòng lặp",
+    "requires_packages": [],
+    "tests": "funcs = submission.make_multipliers(4)\nout = [f(10) for f in funcs]\nok1 = out == [0, 10, 20, 30]\n__RESULTS__.append({'name': 'multipliers_0_to_3', 'passed': ok1, 'detail': str(out)})\nfuncs2 = submission.make_multipliers(3)\nok2 = [f(2) for f in funcs2] == [0, 2, 4]\n__RESULTS__.append({'name': 'multipliers_arg_2', 'passed': ok2, 'detail': ''})\n",
+    "rubric": [
+      {
+        "criterion": "Nhận diện lambda bắt tham chiếu biến vòng lặp i (late binding)",
+        "points": 1.0
+      },
+      {
+        "criterion": "Đóng băng giá trị i qua tham số mặc định `lambda x, i=i: x * i`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def make_multipliers(n):\n    funcs = []\n    for i in range(n):\n        funcs.append(lambda x, i=i: x * i)\n    return funcs\n",
+    "explanation": "Trong Python, closure tra cứu biến `i` tại thời điểm gọi hàm chứ không phải lúc tạo lambda. Thêm `i=i` giúp lưu giá trị i của từng vòng lặp.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 27
+  },
+  {
+    "id": "dbg_ch2_02_decorator_missing_return_wraps",
+    "topic": "ch2",
+    "difficulty": "medium",
+    "title": "[Ch.2] Lỗi Decorator làm mất giá trị trả về và mất metadata __name__",
+    "prompt": "Decorator `trace_result(func)` cần ghi nhận số lần gọi vào list toàn cục `CALL_LOG` (lưu `func.__name__`), bảo toàn `__name__` / `__doc__` của hàm gốc, và trả về đúng kết quả của hàm gốc.",
+    "symptom": "Input: @trace_result def mul(a, b): return a * b\nExpected: mul(3, 4) == 12 và mul.__name__ == 'mul'\nActual hiện tại: mul(3, 4) is None và mul.__name__ == 'wrapper'",
+    "buggy_code": "from functools import wraps\n\nCALL_LOG = []\n\ndef trace_result(func):\n    def wrapper(*args, **kwargs):\n        CALL_LOG.append(func.__name__)\n        func(*args, **kwargs)\n    return wrapper\n",
+    "bug_lines": [6, 8],
+    "bug_type": "Decorator quên @wraps(func) và quên return kết quả",
+    "requires_packages": [],
+    "tests": "submission.CALL_LOG.clear()\n@submission.trace_result\ndef mul(a, b=1):\n    '''Multiply'''\n    return a * b\nres = mul(3, b=4)\nok1 = res == 12\n__RESULTS__.append({'name': 'returns_original_value', 'passed': ok1, 'detail': f'got {res}'})\nok2 = mul.__name__ == 'mul' and mul.__doc__ == 'Multiply' and submission.CALL_LOG == ['mul']\n__RESULTS__.append({'name': 'preserves_metadata_and_logs', 'passed': ok2, 'detail': f'name={mul.__name__}'})\n",
+    "rubric": [
+      {
+        "criterion": "Thêm `@wraps(func)` ngay trên `def wrapper(*args, **kwargs)`",
+        "points": 1.0
+      },
+      {
+        "criterion": "Trả về `return func(*args, **kwargs)` trong `wrapper`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "from functools import wraps\n\nCALL_LOG = []\n\ndef trace_result(func):\n    @wraps(func)\n    def wrapper(*args, **kwargs):\n        CALL_LOG.append(func.__name__)\n        return func(*args, **kwargs)\n    return wrapper\n",
+    "explanation": "Thiếu `return` trong `wrapper` khiến mọi hàm được trang trí trả về `None`; thiếu `@wraps(func)` khiến `__name__` đổi thành `'wrapper'`.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 38
+  },
+  {
+    "id": "dbg_ch3_01_exhausted_map_iterator",
+    "topic": "ch3",
+    "difficulty": "easy",
+    "title": "[Ch.3] Lỗi dùng lại Iterator map() đã cạn sau lượt duyệt đầu tiên",
+    "prompt": "Hàm `squares_stats(nums)` tính danh sách bình phương của `nums` và trả về tuple `(total, maximum, sq_list)`.\nLưu ý: nếu `nums` rỗng thì trả về `(0, None, [])`.",
+    "symptom": "Input: squares_stats([1, 2, 3])\nExpected: (14, 9, [1, 4, 9])\nActual hiện tại: ValueError: max() iterable argument is empty",
+    "buggy_code": "def squares_stats(nums):\n    if not nums:\n        return 0, None, []\n    sq = map(lambda x: x * x, nums)\n    total = sum(sq)\n    maximum = max(sq)\n    return total, maximum, list(sq)\n",
+    "bug_lines": [4],
+    "bug_type": "Iterator exhaustion (map() chỉ duyệt 1 lần)",
+    "requires_packages": [],
+    "tests": "res = submission.squares_stats([1, 2, 3])\nok1 = res == (14, 9, [1, 4, 9])\n__RESULTS__.append({'name': 'non_empty_stats', 'passed': ok1, 'detail': str(res)})\nempty = submission.squares_stats([])\nok2 = empty == (0, None, [])\n__RESULTS__.append({'name': 'empty_input', 'passed': ok2, 'detail': str(empty)})\n",
+    "rubric": [
+      {
+        "criterion": "Nhận ra `map()` trả về iterator chỉ tiêu thụ một lần ở `sum(sq)`",
+        "points": 1.0
+      },
+      {
+        "criterion": "Chuyển `sq` sang `list` (hoặc list comprehension) trước khi dùng nhiều lần",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def squares_stats(nums):\n    if not nums:\n        return 0, None, []\n    sq = [x * x for x in nums]\n    total = sum(sq)\n    maximum = max(sq)\n    return total, maximum, sq\n",
+    "explanation": "Trong Python 3, `map()` là iterator một chiều. Sau `sum(sq)`, `sq` đã rỗng nên `max(sq)` ném `ValueError` và `list(sq)` ra `[]`.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "dbg_ch3_02_iterator_missing_stop",
+    "topic": "ch3",
+    "difficulty": "medium",
+    "title": "[Ch.3] Lỗi Custom Iterator thiếu StopIteration & sai __iter__",
+    "prompt": "Xây dựng Iterator `CountDown(start)` đếm lùi từ `start` về `1`.\nVí dụ: `list(CountDown(3))` -> `[3, 2, 1]`, `list(CountDown(0))` -> `[]`.",
+    "symptom": "Input: list(CountDown(3))\nExpected: [3, 2, 1]\nActual hiện tại: TypeError: __iter__ returned non-iterator of type 'NoneType' (và chạy vô hạn nếu không dừng khi <= 0)",
+    "buggy_code": "class CountDown:\n    def __init__(self, start):\n        self.cur = start\n\n    def __iter__(self):\n        pass\n\n    def __next__(self):\n        val = self.cur\n        self.cur -= 1\n        return val\n",
+    "bug_lines": [6, 9],
+    "bug_type": "Custom Iterator quên return self và quên raise StopIteration",
+    "requires_packages": [],
+    "tests": "ok1 = list(submission.CountDown(4)) == [4, 3, 2, 1]\n__RESULTS__.append({'name': 'countdown_4', 'passed': ok1, 'detail': str(list(submission.CountDown(4)))})\nok2 = list(submission.CountDown(0)) == []\n__RESULTS__.append({'name': 'countdown_zero', 'passed': ok2, 'detail': ''})\n",
+    "rubric": [
+      {
+        "criterion": "`__iter__(self)` trả về `self`",
+        "points": 1.0
+      },
+      {
+        "criterion": "`__next__(self)` kiểm tra `self.cur <= 0` và `raise StopIteration`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "class CountDown:\n    def __init__(self, start):\n        self.cur = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.cur <= 0:\n            raise StopIteration\n        val = self.cur\n        self.cur -= 1\n        return val\n",
+    "explanation": "Mọi Iterator chuẩn phải cài `__iter__` trả về `self` và `__next__` ném `StopIteration` khi hết dữ liệu.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 23
+  },
+  {
+    "id": "dbg_ch4_01_mutable_default_list",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "title": "[Ch.4] Bẫy Mutable Default Argument [] trong định nghĩa hàm",
+    "prompt": "Hàm `register_student(name, group=None)` (hoặc tham số mặc định danh sách rỗng) cần thêm `name` vào list và trả về list đó, đảm bảo mỗi lần gọi không truyền đối số thứ 2 đều bắt đầu từ danh sách rỗng mới.",
+    "symptom": "Input: g1 = register_student('An'); g2 = register_student('Binh')\nExpected: g1 == ['An'] và g2 == ['Binh']\nActual hiện tại: g2 bị dính thành ['An', 'Binh']",
+    "buggy_code": "def register_student(name, group=[]):\n    group.append(name)\n    return group\n",
+    "bug_lines": [1],
+    "bug_type": "Mutable Default Argument (group=[])",
+    "requires_packages": [],
+    "tests": "g1 = submission.register_student('An')\ng2 = submission.register_student('Binh')\nok1 = g1 == ['An'] and g2 == ['Binh'] and (g1 is not g2)\n__RESULTS__.append({'name': 'fresh_default_list', 'passed': ok1, 'detail': f'g1={g1}, g2={g2}'})\ncustom = ['X']\ng3 = submission.register_student('Y', custom)\nok2 = g3 == ['X', 'Y'] and g3 is custom\n__RESULTS__.append({'name': 'explicit_list_preserved', 'passed': ok2, 'detail': str(g3)})\n",
+    "rubric": [
+      {
+        "criterion": "Đổi giá trị mặc định sang `group=None`",
+        "points": 1.0
+      },
+      {
+        "criterion": "Khởi tạo `if group is None: group = []` bên trong thân hàm",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def register_student(name, group=None):\n    if group is None:\n        group = []\n    group.append(name)\n    return group\n",
+    "explanation": "Giá trị mặc định chỉ được tạo 1 lần duy nhất lúc định nghĩa `def`. Dùng `group=[]` khiến mọi lần gọi dùng chung một list.",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 30
+  },
+  {
+    "id": "dbg_ch4_02_missing_nonlocal",
+    "topic": "ch4",
+    "difficulty": "medium",
+    "title": "[Ch.4] Lỗi UnboundLocalError khi gán biến enclosing thiếu nonlocal",
+    "prompt": "Hàm `make_step_tracker(limit)` trả về hàm `step(amount=1)` tăng tổng tích lũy lên `amount`, nhưng nếu tổng mới vượt `limit` thì chỉ trả về `limit` (và kẹp tổng ở `limit`).",
+    "symptom": "Input: t = make_step_tracker(10); t(4)\nExpected: 4\nActual hiện tại: UnboundLocalError: cannot access local variable 'total' where it is not associated with a value",
+    "buggy_code": "def make_step_tracker(limit):\n    total = 0\n    def step(amount=1):\n        total = min(limit, total + amount)\n        return total\n    return step\n",
+    "bug_lines": [4],
+    "bug_type": "UnboundLocalError do thiếu khai báo nonlocal",
+    "requires_packages": [],
+    "tests": "t = submission.make_step_tracker(10)\nvals = [t(4), t(3), t(5)]\nok1 = vals == [4, 7, 10]\n__RESULTS__.append({'name': 'step_tracker_clamped', 'passed': ok1, 'detail': str(vals)})\nt2 = submission.make_step_tracker(5)\nok2 = t2(2) == 2 and t(1) == 10\n__RESULTS__.append({'name': 'independent_trackers', 'passed': ok2, 'detail': ''})\n",
+    "rubric": [
+      {
+        "criterion": "Nhận diện lỗi Python coi `total` là biến local vì có phép gán `total = ...`",
+        "points": 1.0
+      },
+      {
+        "criterion": "Khai báo `nonlocal total` đầu hàm `step`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def make_step_tracker(limit):\n    total = 0\n    def step(amount=1):\n        nonlocal total\n        total = min(limit, total + amount)\n        return total\n    return step\n",
+    "explanation": "Bất kỳ phép gán nào trong thân hàm con đều khiến Python đánh dấu biến đó là Local trừ khi có khai báo `nonlocal` hoặc `global`.",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 22
+  },
+  {
+    "id": "dbg_ch4_03_shallow_copy_nested",
+    "topic": "ch4",
+    "difficulty": "medium",
+    "title": "[Ch.4] Lỗi Shallow Copy (.copy()) làm hỏng dữ liệu lồng nhau",
+    "prompt": "Hàm `bump_matrix(matrix, delta)` cần tạo bản sao hoàn toàn độc lập của ma trận 2D `matrix`, cộng `delta` vào từng phần tử của bản sao rồi trả về bản sao đó (tuyệt đối không làm đổi `matrix` gốc).",
+    "symptom": "Input: orig = [[1, 2], [3, 4]]; out = bump_matrix(orig, 10)\nExpected: out == [[11, 12], [13, 14]] và orig vẫn là [[1, 2], [3, 4]]\nActual hiện tại: orig bị sửa theo thành [[11, 12], [13, 14]]",
+    "buggy_code": "import copy\n\ndef bump_matrix(matrix, delta):\n    cloned = matrix.copy()\n    for row in cloned:\n        for j in range(len(row)):\n            row[j] += delta\n    return cloned\n",
+    "bug_lines": [4],
+    "bug_type": "Shallow Copy chia sẻ tham chiếu list lồng nhau",
+    "requires_packages": [],
+    "tests": "orig = [[1, 2], [3, 4]]\nout = submission.bump_matrix(orig, 10)\nok1 = out == [[11, 12], [13, 14]]\n__RESULTS__.append({'name': 'bumped_values', 'passed': ok1, 'detail': str(out)})\nok2 = orig == [[1, 2], [3, 4]] and (out[0] is not orig[0])\n__RESULTS__.append({'name': 'original_unchanged', 'passed': ok2, 'detail': f'orig={orig}'})\n",
+    "rubric": [
+      {
+        "criterion": "Nhận diện `.copy()` chỉ là shallow copy nên các list hàng con vẫn dùng chung",
+        "points": 1.0
+      },
+      {
+        "criterion": "Dùng `copy.deepcopy(matrix)` (hoặc tạo từng hàng list mới)",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import copy\n\ndef bump_matrix(matrix, delta):\n    cloned = copy.deepcopy(matrix)\n    for row in cloned:\n        for j in range(len(row)):\n            row[j] += delta\n    return cloned\n",
+    "explanation": "`.copy()` hay `[:]` chỉ sao chép list lớp ngoài; các list con bên trong vẫn trỏ chung vùng nhớ với bản gốc.",
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 11
+  },
+  {
+    "id": "dbg_ch5_01_class_attr_and_mutable",
+    "topic": "ch5",
+    "difficulty": "medium",
+    "title": "[Ch.5] Lỗi Class Attribute bị chia sẻ list & self.total += 1 shadowing",
+    "prompt": "Xây dựng class `CourseGroup(title)`:\n- Class attribute `total_groups = 0` đếm tổng số nhóm đã tạo qua `CourseGroup.total_groups`.\n- Mỗi đối tượng có danh sách `self.members` riêng ban đầu rỗng.\n- Phương thức `add_member(name)` thêm thành viên chỉ vào nhóm hiện tại.",
+    "symptom": "Input: g1 = CourseGroup('A'); g2 = CourseGroup('B'); g1.add_member('An')\nExpected: CourseGroup.total_groups == 2 và g2.members == []\nActual hiện tại: CourseGroup.total_groups vẫn là 0 và g2.members bị dính ['An']",
+    "buggy_code": "class CourseGroup:\n    total_groups = 0\n    members = []\n\n    def __init__(self, title):\n        self.title = title\n        self.total_groups += 1\n\n    def add_member(self, name):\n        self.members.append(name)\n",
+    "bug_lines": [3, 7],
+    "bug_type": "Dùng nhầm mutable class attribute & shadowing class counter",
+    "requires_packages": [],
+    "tests": "submission.CourseGroup.total_groups = 0\ng1 = submission.CourseGroup('A')\ng2 = submission.CourseGroup('B')\ng1.add_member('An')\nok1 = submission.CourseGroup.total_groups == 2\n__RESULTS__.append({'name': 'class_counter', 'passed': ok1, 'detail': f'total={submission.CourseGroup.total_groups}'})\nok2 = g1.members == ['An'] and g2.members == []\n__RESULTS__.append({'name': 'separate_members', 'passed': ok2, 'detail': f'g2={g2.members}'})\n",
+    "rubric": [
+      {
+        "criterion": "Khởi tạo `self.members = []` bên trong `__init__` thay vì class attribute",
+        "points": 1.0
+      },
+      {
+        "criterion": "Tăng `CourseGroup.total_groups += 1` thay cho `self.total_groups += 1`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "class CourseGroup:\n    total_groups = 0\n\n    def __init__(self, title):\n        self.title = title\n        self.members = []\n        CourseGroup.total_groups += 1\n\n    def add_member(self, name):\n        self.members.append(name)\n",
+    "explanation": "`self.total_groups += 1` đọc class attr rồi tạo instance attr riêng trên `self`, không tăng `CourseGroup.total_groups`. List `members` đặt ở class sẽ bị mọi instance dùng chung.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 38
+  },
+  {
+    "id": "dbg_ch5_02_missing_super_init",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "title": "[Ch.5] Lỗi lớp con kế thừa quên gọi super().__init__ và nhầm thứ tự super()",
+    "prompt": "Lớp `Rect(width, height)` có `area()`. Lớp `ColoredSquare(side, color)` kế thừa `Rect`, cần gọi constructor lớp cha với `width=side, height=side` và lưu `self.color = color`, sao cho `area()` hoạt động bình thường.",
+    "symptom": "Input: sq = ColoredSquare(5, 'blue'); sq.area()\nExpected: 25 và sq.color == 'blue'\nActual hiện tại: AttributeError: 'ColoredSquare' object has no attribute 'width'",
+    "buggy_code": "class Rect:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\nclass ColoredSquare(Rect):\n    def __init__(self, side, color):\n        self.color = color\n",
+    "bug_lines": [11],
+    "bug_type": "Quên gọi super().__init__(side, side) ở lớp con",
+    "requires_packages": [],
+    "tests": "sq = submission.ColoredSquare(5, 'blue')\nok1 = isinstance(sq, submission.Rect) and sq.area() == 25 and sq.color == 'blue'\n__RESULTS__.append({'name': 'super_init_and_area', 'passed': ok1, 'detail': f'color={sq.color}'})\n",
+    "rubric": [
+      {
+        "criterion": "Nhận diện lớp con ghi đè `__init__` nhưng không gọi `__init__` của lớp cha",
+        "points": 1.0
+      },
+      {
+        "criterion": "Gọi `super().__init__(side, side)` trong `ColoredSquare.__init__`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "class Rect:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\nclass ColoredSquare(Rect):\n    def __init__(self, side, color):\n        super().__init__(side, side)\n        self.color = color\n",
+    "explanation": "Khi lớp con định nghĩa `__init__` mới, Python không tự gọi `Rect.__init__`; phải gọi tường minh `super().__init__(side, side)`.",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "dbg_ch6_01_slice_view_mutation",
+    "topic": "ch6",
+    "difficulty": "medium",
+    "title": "[Ch.6 NumPy] Lỗi Slicing View làm biến đổi mảng đầu vào",
+    "prompt": "Hàm `double_center_block(A)` nhận mảng 2D `A` kích thước `(4, 4)` (int/float), trích khối trung tâm `A[1:3, 1:3]`, nhân đôi giá trị trong khối trích ra và trả về khối mới (tuyệt đối KHÔNG được làm đổi mảng `A` gốc).",
+    "symptom": "Input: A = np.arange(16).reshape(4, 4); block = double_center_block(A)\nExpected: A[1, 1] vẫn là 5, block[0, 0] == 10\nActual hiện tại: A[1, 1] bị đổi thành 10 theo block",
+    "buggy_code": "import numpy as np\n\ndef double_center_block(A):\n    sub = A[1:3, 1:3]\n    sub *= 2\n    return sub\n",
+    "bug_lines": [4],
+    "bug_type": "NumPy Slicing tạo View dùng chung bộ nhớ với A",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\nA = np.arange(16).reshape(4, 4)\nblock = submission.double_center_block(A)\nok1 = int(A[1, 1]) == 5 and int(block[0, 0]) == 10\n__RESULTS__.append({'name': 'view_vs_copy', 'passed': ok1, 'detail': f'A[1,1]={A[1,1]}, block[0,0]={block[0,0]}'})\nok2 = block.shape == (2, 2) and np.array_equal(block, np.array([[10, 12], [18, 20]]))\n__RESULTS__.append({'name': 'block_values', 'passed': ok2, 'detail': str(block.tolist())})\n",
+    "rubric": [
+      {
+        "criterion": "Hiểu slice `A[1:3, 1:3]` trong NumPy là view trỏ chung buffer",
+        "points": 1.0
+      },
+      {
+        "criterion": "Gọi `.copy()` (`sub = A[1:3, 1:3].copy()`) trước khi `sub *= 2`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef double_center_block(A):\n    sub = A[1:3, 1:3].copy()\n    sub *= 2\n    return sub\n",
+    "explanation": "Khác với list Python (`[:]`), slicing trong NumPy luôn tạo view. Phải gọi `.copy()` nếu thao tác in-place như `*=`.",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "dbg_ch6_02_wrong_axis_and_nan",
+    "topic": "ch6",
+    "difficulty": "medium",
+    "title": "[Ch.6 NumPy] Lỗi nhầm axis=1 với axis=0 và np.mean không bỏ qua NaN",
+    "prompt": "Cho ma trận 2D `X` (các hàng là mẫu đo, các cột là từng cảm biến, có thể chứa `np.nan`).\nViết hàm `column_means_ignore_nan(X)` trả về mảng 1D trung bình từng CỘT bỏ qua `np.nan`.",
+    "symptom": "Input: X = np.array([[10., np.nan], [20., 40.], [30., 60.]])\nExpected: array([20., 50.]) (shape (2,))\nActual hiện tại: Trả về vector theo hàng shape (3,) chứa NaN!",
+    "buggy_code": "import numpy as np\n\ndef column_means_ignore_nan(X):\n    return np.mean(X, axis=1)\n",
+    "bug_lines": [4],
+    "bug_type": "Nhầm axis=1 (theo hàng) thành axis=0 (theo cột) + np.mean thay vì np.nanmean",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\nX = np.array([[10.0, np.nan], [20.0, 40.0], [30.0, 60.0]])\nres = submission.column_means_ignore_nan(X)\nok = res.shape == (2,) and np.allclose(res, [20.0, 50.0])\n__RESULTS__.append({'name': 'col_nanmean', 'passed': ok, 'detail': str(res)})\n",
+    "rubric": [
+      {
+        "criterion": "Đổi `axis=1` thành `axis=0` để gom theo cột",
+        "points": 1.0
+      },
+      {
+        "criterion": "Dùng `np.nanmean` để bỏ qua giá trị NaN",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef column_means_ignore_nan(X):\n    return np.nanmean(X, axis=0)\n",
+    "explanation": "Trong NumPy 2D, `axis=0` rút gọn dọc theo các hàng (cho kết quả theo từng cột). `np.mean` lan truyền `NaN`, phải dùng `np.nanmean`.",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 25
+  },
+  {
+    "id": "dbg_ch8_01_bool_and_operator",
+    "topic": "ch8",
+    "difficulty": "easy",
+    "title": "[Ch.7 Pandas] Lỗi dùng `and` thay `&` khi lọc Series & quên bọc ngoặc",
+    "prompt": "Cho DataFrame `df` có cột `city`, `pm25`, `temp`.\nHàm `filter_hot_polluted(df)` cần trả về bản sao DataFrame các dòng thỏa mãn ĐỒNG THỜI `pm25 > 35` và `temp >= 32`.",
+    "symptom": "Input: df 3 dòng\nExpected: DataFrame chỉ gồm các dòng thỏa 2 điều kiện\nActual hiện tại: ValueError: The truth value of a Series is ambiguous",
+    "buggy_code": "import pandas as pd\n\ndef filter_hot_polluted(df):\n    return df[df['pm25'] > 35 and df['temp'] >= 32]\n",
+    "bug_lines": [4],
+    "bug_type": "Dùng từ khóa `and` thay cho `&` + thiếu ngoặc `(...)`",
+    "requires_packages": [
+      "pandas"
+    ],
+    "tests": "import pandas as pd\ndf = pd.DataFrame({'city': ['A', 'B', 'C'], 'pm25': [40, 20, 50], 'temp': [33, 35, 29]})\nout = submission.filter_hot_polluted(df)\nok = list(out['city']) == ['A']\n__RESULTS__.append({'name': 'filter_two_conditions', 'passed': ok, 'detail': str(list(out['city']))})\n",
+    "rubric": [
+      {
+        "criterion": "Thay `and` bằng toán tử bitwise `&`",
+        "points": 1.0
+      },
+      {
+        "criterion": "Bọc mỗi điều kiện trong ngoặc `(df['pm25'] > 35) & (df['temp'] >= 32)` và trả về `.copy()`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import pandas as pd\n\ndef filter_hot_polluted(df):\n    mask = (df['pm25'] > 35) & (df['temp'] >= 32)\n    return df.loc[mask].copy()\n",
+    "explanation": "Pandas boolean Series bắt buộc dùng `&`, `|`, `~` và phải bọc ngoặc từng điều kiện vì độ ưu tiên của `&` cao hơn `>`, `>=`.",
+    "source_file": "Advanced_Python_8_ Pandas_scikit-learn.pdf",
+    "source_page": 28
+  },
+  {
+    "id": "dbg_ch8_02_nan_equality_check",
+    "topic": "ch8",
+    "difficulty": "medium",
+    "title": "[Ch.7 Pandas] Lỗi kiểm tra NaN bằng `== np.nan` và SettingWithCopy",
+    "prompt": "Cho DataFrame `df` có cột `station`, `pm25` (chứa giá trị `NaN`).\nHàm `fill_missing_with_zero(df)` cần KHÔNG đổi `df` gốc, thay mọi ô `pm25` bị thiếu thành `0.0` và trả về DataFrame mới.",
+    "symptom": "Input: df có pm25 = [10.0, np.nan]\nExpected: Bản sao có pm25 = [10.0, 0.0], df gốc giữ nguyên NaN\nActual hiện tại: NaN không bao giờ được gán vì `NaN == np.nan` luôn là False!",
+    "buggy_code": "import numpy as np\nimport pandas as pd\n\ndef fill_missing_with_zero(df):\n    out = df\n    out[out['pm25'] == np.nan]['pm25'] = 0.0\n    return out\n",
+    "bug_lines": [5, 6],
+    "bug_type": "Kiểm tra NaN bằng `== np.nan` + không .copy() + chained indexing",
+    "requires_packages": [
+      "numpy",
+      "pandas"
+    ],
+    "tests": "import numpy as np, pandas as pd\ndf = pd.DataFrame({'station': ['S1', 'S2'], 'pm25': [12.5, np.nan]})\nout = submission.fill_missing_with_zero(df)\nok1 = pd.isna(df.loc[1, 'pm25']) and float(out.loc[1, 'pm25']) == 0.0 and float(out.loc[0, 'pm25']) == 12.5\n__RESULTS__.append({'name': 'fill_nan_no_mutation', 'passed': ok1, 'detail': str(out['pm25'].tolist())})\n",
+    "rubric": [
+      {
+        "criterion": "Sao chép `out = df.copy()` để không sửa `df` gốc",
+        "points": 0.7
+      },
+      {
+        "criterion": "Dùng `.isna()` / `.fillna(0.0)` hoặc `out.loc[out['pm25'].isna(), 'pm25'] = 0.0` thay cho `== np.nan`",
+        "points": 1.3
+      }
+    ],
+    "reference_solution": "import numpy as np\nimport pandas as pd\n\ndef fill_missing_with_zero(df):\n    out = df.copy()\n    out['pm25'] = out['pm25'].fillna(0.0)\n    return out\n",
+    "explanation": "Theo chuẩn IEEE 754, `np.nan == np.nan` trả `False`; ngoài ra gán kiểu `df[...]['col'] = ...` vi phạm chained assignment. Phải dùng `.isna()` hoặc `.fillna()` trên bản `.copy()`.",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "dbg_ch7_01_uint8_overflow",
+    "topic": "ch7",
+    "difficulty": "medium",
+    "title": "[Ch.8 Ảnh số] Lỗi tràn số uint8 khi tăng độ sáng ảnh NumPy",
+    "prompt": "Hàm `increase_brightness(img, delta)` nhận mảng ảnh `img` kiểu `np.uint8` và số nguyên dương `delta` (`0..255`).\nTrả về mảng ảnh `np.uint8` mới đã cộng thêm `delta`, mọi giá trị vượt quá `255` phải được chặn lại ở `255` (không đổi `img` gốc).",
+    "symptom": "Input: pixel = 240, delta = 30\nExpected: 255\nActual hiện tại: Bị tràn về 14 (270 mod 256 = 14)!",
+    "buggy_code": "import numpy as np\n\ndef increase_brightness(img, delta):\n    d = np.uint8(delta)\n    return np.clip(img + d, 0, 255).astype(np.uint8)\n",
+    "bug_lines": [4, 5],
+    "bug_type": "Tràn số uint8 trước khi kịp gọi np.clip",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\nimg = np.array([[[240, 100, 255]]], dtype=np.uint8)\nout = submission.increase_brightness(img, 30)\nok1 = out.dtype == np.uint8 and out.tolist() == [[[255, 130, 255]]]\n__RESULTS__.append({'name': 'brighten_clipped_255', 'passed': ok1, 'detail': str(out.tolist())})\nok2 = int(img[0, 0, 0]) == 240\n__RESULTS__.append({'name': 'no_input_mutation', 'passed': ok2, 'detail': ''})\n",
+    "rubric": [
+      {
+        "criterion": "Hiểu phép cộng `uint8 + uint8` tràn modulo 256 trước khi `np.clip` chạy",
+        "points": 1.0
+      },
+      {
+        "criterion": "Ép sang kiểu `int16`/`int32` trước khi cộng rồi mới `np.clip(..., 0, 255).astype(np.uint8)`",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef increase_brightness(img, delta):\n    res = img.astype(np.int32) + int(delta)\n    return np.clip(res, 0, 255).astype(np.uint8)\n",
+    "explanation": "Nếu cộng trực tiếp trên kiểu `uint8`, `240 + 30` lập tức tràn vòng thành `14` rồi `np.clip(14, 0, 255)` vẫn giữ nguyên `14`!",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 11
+  },
+  {
+    "id": "dbg_ch7_02_regex_greedy_tags",
+    "topic": "ch7",
+    "difficulty": "easy",
+    "title": "[Ch.8 Regex] Lỗi Regex tham lam (Greedy .*) nuốt nhiều thẻ HTML",
+    "prompt": "Hàm `extract_bracket_tokens(text)` nhận chuỗi chứa các thẻ đánh dấu dạng `[...]` (ví dụ `\"[OK] user [WARN] disk [ERR]\"`) và trả về list tất cả các thẻ bao gồm cả dấu ngoặc vuông theo đúng thứ tự xuất hiện.",
+    "symptom": "Input: '[OK] user [WARN]'\nExpected: ['[OK]', '[WARN]']\nActual hiện tại: ['[OK] user [WARN]']",
+    "buggy_code": "import re\n\ndef extract_bracket_tokens(text):\n    return re.findall(r'\\[.*\\]', text)\n",
+    "bug_lines": [4],
+    "bug_type": "Greedy quantifier `.*` thay vì non-greedy `.*?`",
+    "requires_packages": [],
+    "tests": "out1 = submission.extract_bracket_tokens('[OK] user [WARN] disk [ERR]')\nok1 = out1 == ['[OK]', '[WARN]', '[ERR]']\n__RESULTS__.append({'name': 'separate_tags', 'passed': ok1, 'detail': str(out1)})\nout2 = submission.extract_bracket_tokens('no tags here')\nok2 = out2 == []\n__RESULTS__.append({'name': 'no_tags', 'passed': ok2, 'detail': str(out2)})\n",
+    "rubric": [
+      {
+        "criterion": "Nhận diện `.*` mặc định ăn tham lam tới dấu `]` cuối cùng",
+        "points": 1.0
+      },
+      {
+        "criterion": "Đổi sang lazy quantifier `r'\\[.*?\\]'` (hoặc `r'\\[[^\\]]*\\]'`)",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import re\n\ndef extract_bracket_tokens(text):\n    return re.findall(r'\\[.*?\\]', text)\n",
+    "explanation": "Lượng từ `.*` mặc định là greedy (khớp dài nhất có thể). Thêm `?` thành `.*?` (non-greedy/lazy) để dừng tại dấu `]` đầu tiên gặp.",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 25
+  }
+]
