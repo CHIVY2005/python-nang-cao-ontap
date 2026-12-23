@@ -1,5 +1,5 @@
-import { reviewFlashcard } from "../api.js";
-import { EXAM_TOPICS, escapeHtml, getTopicMeta, renderNumberedCode, renderSlideRefBadge } from "../app.js";
+import { reviewFlashcard } from "../api.js?v=20261223b";
+import { EXAM_TOPICS, escapeHtml, getTopicMeta, renderNumberedCode, renderSlideRefBadge } from "../app.js?v=20261223b";
 
 const localUi = {
   topic: "all",

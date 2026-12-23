@@ -1,4 +1,4 @@
-import { gradeTracing } from "../api.js";
+import { gradeTracing } from "../api.js?v=20261223b";
 import {
   escapeHtml,
   formatDuration,
@@ -6,7 +6,7 @@ import {
   renderNumberedCode,
   renderSlideRefBadge,
   renderTopicOptions,
-} from "../app.js";
+} from "../app.js?v=20261223b";
 
 const localUi = {
   topic: "all",

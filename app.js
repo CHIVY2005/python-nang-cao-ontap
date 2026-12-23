@@ -1,11 +1,11 @@
-import { loadContent, loadMeta, loadProgress } from "./api.js?v=20261223";
-import { renderCoding } from "./views/coding.js?v=20261223";
-import { renderDashboard } from "./views/dashboard.js?v=20261223";
-import { renderDebug } from "./views/debug.js";
-import { renderExam } from "./views/exam.js";
-import { renderFlashcards } from "./views/flashcards.js";
-import { renderQuiz } from "./views/quiz.js";
-import { renderTracing } from "./views/tracing.js?v=20261223";
+import { loadContent, loadMeta, loadProgress } from "./api.js?v=20261223b";
+import { renderCoding } from "./views/coding.js?v=20261223b";
+import { renderDashboard } from "./views/dashboard.js?v=20261223b";
+import { renderDebug } from "./views/debug.js?v=20261223b";
+import { renderExam } from "./views/exam.js?v=20261223b";
+import { renderFlashcards } from "./views/flashcards.js?v=20261223b";
+import { renderQuiz } from "./views/quiz.js?v=20261223b";
+import { renderTracing } from "./views/tracing.js?v=20261223b";
 
 export const EXAM_TOPICS = [
   { id: "ch1", num: 1, title: "Giới thiệu & Kiểu dữ liệu cơ bản", short: "1. Giới thiệu", slide: "Advanced_Python_1_Gioi_thieu.pdf", page: 1 },
@@ -288,4 +288,7 @@ async function init() {
   }
 }
 
-init();
+if (!window.__EXAM_APP_BOOTED__) {
+  window.__EXAM_APP_BOOTED__ = true;
+  init();
+}

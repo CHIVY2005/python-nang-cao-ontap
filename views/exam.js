@@ -1,5 +1,5 @@
-import { gradeCoding, gradeTracing, submitExam } from "../api.js";
-import { attachPaperEditor, escapeHtml, formatInlineCode, renderNumberedCode } from "../app.js";
+import { gradeCoding, gradeTracing, submitExam } from "../api.js?v=20261223b";
+import { attachPaperEditor, escapeHtml, formatInlineCode, renderNumberedCode } from "../app.js?v=20261223b";
 
 const examUi = {
   selectedExamId: "exam_1",

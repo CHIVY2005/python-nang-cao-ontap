@@ -1,5 +1,5 @@
-import { exportProgress, importProgress } from "../api.js";
-import { EXAM_TOPICS, escapeHtml, renderSlideRefBadge } from "../app.js";
+import { exportProgress, importProgress } from "../api.js?v=20261223b";
+import { EXAM_TOPICS, escapeHtml, renderSlideRefBadge } from "../app.js?v=20261223b";
 
 const KIND_META = {
   tracing: { label: "Tracing", tab: "tracing", badge: "pill-accent" },

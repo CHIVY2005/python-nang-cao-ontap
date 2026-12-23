@@ -1,4 +1,4 @@
-import { gradeDebug, recordStaticRubric } from "../api.js";
+import { gradeDebug, recordStaticRubric } from "../api.js?v=20261223b";
 import {
   attachPaperEditor,
   escapeHtml,
@@ -8,7 +8,7 @@ import {
   renderNumberedCode,
   renderSlideRefBadge,
   renderTopicOptions,
-} from "../app.js";
+} from "../app.js?v=20261223b";
 
 const localUi = {
   topic: "all",
