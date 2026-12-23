@@ -164,14 +164,15 @@ export async function loadMeta() {
 
 export async function loadContent() {
   if (getMode() === "static") {
+    const opts = { cache: "no-cache" };
     const [curriculum, flashcards, tracing, debug, coding, quiz, mock_exams] = await Promise.all([
-      fetch("./content/curriculum_4days.json").then((r) => r.json()),
-      fetch("./content/flashcards.json").then((r) => r.json()),
-      fetch("./content/tracing.json").then((r) => r.json()),
-      fetch("./content/debug.json").then((r) => r.json()),
-      fetch("./content/coding.json").then((r) => r.json()),
-      fetch("./content/quiz.json").then((r) => r.json()),
-      fetch("./content/mock_exams.json").then((r) => r.json()),
+      fetch("./content/curriculum_4days.json", opts).then((r) => r.json()),
+      fetch("./content/flashcards.json", opts).then((r) => r.json()),
+      fetch("./content/tracing.json", opts).then((r) => r.json()),
+      fetch("./content/debug.json", opts).then((r) => r.json()),
+      fetch("./content/coding.json", opts).then((r) => r.json()),
+      fetch("./content/quiz.json", opts).then((r) => r.json()),
+      fetch("./content/mock_exams.json", opts).then((r) => r.json()),
     ]);
     return { curriculum, flashcards, tracing, debug, coding, quiz, mock_exams };
   }

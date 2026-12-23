@@ -57,9 +57,21 @@ export function renderCoding(container, ctx) {
 
   const filtered = items.filter((q) => {
     if (localUi.topic === "wrong") return wrongIds.has(q.id);
+    if (localUi.topic === "warmup_all") return Boolean(q.warmup);
+    if (localUi.topic === "warmup_dang2") return Boolean(q.warmup && q.exam_group === "dang2");
+    if (localUi.topic === "warmup_dang3") return Boolean(q.warmup && q.exam_group === "dang3");
+    if (localUi.topic === "warmup_dang4") return Boolean(q.warmup && q.exam_group === "dang4");
+    if (localUi.topic === "warmup_dang5") return Boolean(q.warmup && q.exam_group === "dang5");
     if (localUi.topic !== "all" && q.topic !== localUi.topic) return false;
     return true;
   });
+  const warmupCounts = {
+    all: items.filter((q) => q.warmup).length,
+    dang2: items.filter((q) => q.warmup && q.exam_group === "dang2").length,
+    dang3: items.filter((q) => q.warmup && q.exam_group === "dang3").length,
+    dang4: items.filter((q) => q.warmup && q.exam_group === "dang4").length,
+    dang5: items.filter((q) => q.warmup && q.exam_group === "dang5").length,
+  };
 
   if (!localUi.selectedId || !filtered.some((q) => q.id === localUi.selectedId)) {
     localUi.selectedId = filtered[0]?.id || null;
@@ -180,6 +192,11 @@ export function renderCoding(container, ctx) {
       <div class="toolbar" style="margin:0; flex:1;">
         <select id="co-filter" aria-label="Lọc theo chủ đề">
           ${renderTopicOptions(localUi.topic, items, wrongIds.size, "Tất cả chủ đề")}
+          <option value="warmup_all" ${localUi.topic === "warmup_all" ? "selected" : ""}>★ Tất cả bài Làm quen (${warmupCounts.all})</option>
+          <option value="warmup_dang2" ${localUi.topic === "warmup_dang2" ? "selected" : ""}>★ Làm quen Dạng 2 — Chuỗi &amp; Dict (${warmupCounts.dang2})</option>
+          <option value="warmup_dang3" ${localUi.topic === "warmup_dang3" ? "selected" : ""}>★ Làm quen Dạng 3 — HOF &amp; Tuần tự (${warmupCounts.dang3})</option>
+          <option value="warmup_dang4" ${localUi.topic === "warmup_dang4" ? "selected" : ""}>★ Làm quen Dạng 4 — OOP (${warmupCounts.dang4})</option>
+          <option value="warmup_dang5" ${localUi.topic === "warmup_dang5" ? "selected" : ""}>★ Làm quen Dạng 5 — NumPy &amp; Pandas (${warmupCounts.dang5})</option>
         </select>
         <select id="co-picker" aria-label="Chọn bài tập" style="flex:1; min-width:240px;">
           ${problemOptions || "<option value=''>Không có bài nào khớp bộ lọc</option>"}
@@ -201,6 +218,7 @@ export function renderCoding(container, ctx) {
             <div>
               <span class="pill pill-accent">${escapeHtml(topicMeta.short)}</span>
               <span class="pill pill-muted">${escapeHtml(current.difficulty)}</span>
+              ${current.warmup ? `<span class="pill pill-success">Làm quen</span>` : ""}
               ${wrongIds.has(current.id) ? `<span class="pill pill-danger">Cần làm lại</span>` : ""}
             </div>
             <div>

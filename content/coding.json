@@ -935,5 +935,1219 @@
     "explanation": "Kết hợp regex email chuẩn và pd.to_datetime(..., errors='coerce') + resample('D').mean() trong Time Series.",
     "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
     "source_page": 32
+  },
+  {
+    "id": "co_w2_01",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 1] Tách 1 chuỗi 'tên,giá,sl' thành tuple đúng kiểu",
+    "prompt": "Viết hàm `parse_item(line)` nhận 1 chuỗi dạng `\"<tên>,<giá>,<số_lượng>\"` (có thể có khoảng trắng thừa) và trả về tuple `(tên_str, giá_float, sl_int)`.",
+    "sample_io": [
+      {
+        "input": "line = \" oreo , 2.5 , 10 \"",
+        "output": "('oreo', 2.5, 10)"
+      }
+    ],
+    "starter_code": "def parse_item(line):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.parse_item(' oreo , 2.5 , 10 ')\n__RESULTS__.append({'name': 'basic_strip', 'passed': r1 == ('oreo', 2.5, 10), 'detail': f'got {r1}'})\nr2 = submission.parse_item('mentos,0.7,20')\n__RESULTS__.append({'name': 'types_check', 'passed': r2 == ('mentos', 0.7, 20) and type(r2[1]) is float and type(r2[2]) is int, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Tách chuỗi bằng split(',') và bỏ khoảng trắng bằng strip()",
+        "points": 0.5
+      },
+      {
+        "criterion": "Ép đúng float cho giá và int cho số lượng",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def parse_item(line):\n    name, price, qty = [x.strip() for x in line.split(',')]\n    return (name, float(price), int(qty))\n",
+    "explanation": "Dùng split(',') tách 3 phần, strip() dọn khoảng trắng rồi ép float()/int().",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "co_w2_02",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 2] Chuyển list chuỗi 'tên,sl' thành Dictionary",
+    "prompt": "Viết hàm `pairs_to_dict(lines)` nhận list các chuỗi dạng `\"<tên>,<số_lượng>\"` (key không trùng) và trả về dict `{tên: int(số_lượng)}`.",
+    "sample_io": [
+      {
+        "input": "lines = ['tao,10', 'cam,5']",
+        "output": "{'tao': 10, 'cam': 5}"
+      }
+    ],
+    "starter_code": "def pairs_to_dict(lines):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.pairs_to_dict(['tao,10', 'cam,5'])\n__RESULTS__.append({'name': 'basic', 'passed': r1 == {'tao': 10, 'cam': 5}, 'detail': f'got {r1}'})\nr2 = submission.pairs_to_dict([' le , 8 '])\n__RESULTS__.append({'name': 'strip_and_int', 'passed': r2 == {'le': 8}, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Khởi tạo dict và duyệt từng chuỗi split(',')",
+        "points": 0.5
+      },
+      {
+        "criterion": "Gán d[name.strip()] = int(qty)",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def pairs_to_dict(lines):\n    d = {}\n    for s in lines:\n        name, qty = s.split(',')\n        d[name.strip()] = int(qty)\n    return d\n",
+    "explanation": "Khởi tạo dict rỗng, duyệt từng chuỗi, tách rồi ép int cho value.",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 17
+  },
+  {
+    "id": "co_w2_03",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 3] Tính tổng tất cả giá trị trong Dictionary",
+    "prompt": "Viết hàm `sum_dict_values(d)` trả về tổng tất cả value số trong từ điển `d` (nếu `d` rỗng trả về `0`).",
+    "sample_io": [
+      {
+        "input": "d = {'a': 10, 'b': 25, 'c': 5}",
+        "output": "40"
+      }
+    ],
+    "starter_code": "def sum_dict_values(d):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.sum_dict_values({'a': 10, 'b': 25, 'c': 5})\n__RESULTS__.append({'name': 'normal', 'passed': r1 == 40, 'detail': f'got {r1}'})\nr2 = submission.sum_dict_values({})\n__RESULTS__.append({'name': 'empty', 'passed': r2 == 0, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng sum(d.values()) chính xác",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def sum_dict_values(d):\n    return sum(d.values())\n",
+    "explanation": "sum(d.values()) tự động trả 0 khi dict rỗng.",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 19
+  },
+  {
+    "id": "co_w2_04",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 4] Tìm key có value NHỎ nhất trong Dictionary",
+    "prompt": "Viết hàm `find_min_key(d)` nhận dict không rỗng có value là số, trả về key ứng với value nhỏ nhất.",
+    "sample_io": [
+      {
+        "input": "d = {'doublemint': 10, 'oreo': 5, 'mentos': 20}",
+        "output": "'oreo'"
+      }
+    ],
+    "starter_code": "def find_min_key(d):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.find_min_key({'doublemint': 10, 'oreo': 5, 'mentos': 20})\n__RESULTS__.append({'name': 'candy', 'passed': r1 == 'oreo', 'detail': f'got {r1}'})\nr2 = submission.find_min_key({'x': 100, 'y': -3, 'z': 50})\n__RESULTS__.append({'name': 'negative', 'passed': r2 == 'y', 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Tìm đúng key ứng với value nhỏ nhất",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def find_min_key(d):\n    return min(d.items(), key=lambda t: t[1])[0]\n",
+    "explanation": "Mỗi phần tử t của d.items() là (key, value); so sánh theo t[1] rồi lấy [0].",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "co_w2_05",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 5] Tìm key có value LỚN nhất trong Dictionary",
+    "prompt": "Viết hàm `find_max_key(d)` nhận dict không rỗng có value là số, trả về key ứng với value lớn nhất.",
+    "sample_io": [
+      {
+        "input": "d = {'An': 7.5, 'Binh': 9.2, 'Chi': 8.1}",
+        "output": "'Binh'"
+      }
+    ],
+    "starter_code": "def find_max_key(d):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.find_max_key({'An': 7.5, 'Binh': 9.2, 'Chi': 8.1})\n__RESULTS__.append({'name': 'scores', 'passed': r1 == 'Binh', 'detail': f'got {r1}'})\nr2 = submission.find_max_key({'a': -10, 'b': -2, 'c': -5})\n__RESULTS__.append({'name': 'all_negative', 'passed': r2 == 'b', 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Tìm đúng key ứng với value lớn nhất (kể cả số âm)",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def find_max_key(d):\n    return max(d.items(), key=lambda t: t[1])[0]\n",
+    "explanation": "Tương tự find_min_key nhưng đổi min() thành max().",
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "co_w2_06",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 6] Đếm tần suất từ bằng dict.get()",
+    "prompt": "Viết hàm `count_words(text)` đếm số lần xuất hiện mỗi từ trong chuỗi `text` (tách theo khoảng trắng, không phân biệt hoa/thường).",
+    "sample_io": [
+      {
+        "input": "text = 'Python hay python vui'",
+        "output": "{'python': 2, 'hay': 1, 'vui': 1}"
+      }
+    ],
+    "starter_code": "def count_words(text):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.count_words('Python hay python vui')\n__RESULTS__.append({'name': 'case_insensitive', 'passed': r1 == {'python': 2, 'hay': 1, 'vui': 1}, 'detail': f'got {r1}'})\nr2 = submission.count_words('  ')\n__RESULTS__.append({'name': 'blank', 'passed': r2 == {}, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Chuẩn hóa chữ thường và split()",
+        "points": 0.5
+      },
+      {
+        "criterion": "Cộng dồn bằng d.get(w, 0) + 1",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def count_words(text):\n    d = {}\n    for w in text.lower().split():\n        d[w] = d.get(w, 0) + 1\n    return d\n",
+    "explanation": "d.get(w, 0) tránh lỗi KeyError khi gặp từ lần đầu.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 135
+  },
+  {
+    "id": "co_w2_07",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 7] Lọc duy nhất & tìm phần tử chung bằng Set",
+    "prompt": "Viết hàm `unique_and_common(a, b)` trả về tuple `(unique_sorted_a, common_set)`:\n- `unique_sorted_a`: list các phần tử duy nhất của `a`, sắp tăng dần.\n- `common_set`: set các phần tử có mặt ở cả `a` và `b`.",
+    "sample_io": [
+      {
+        "input": "a = [3, 1, 2, 1], b = [2, 3, 4]",
+        "output": "([1, 2, 3], {2, 3})"
+      }
+    ],
+    "starter_code": "def unique_and_common(a, b):\n    pass\n",
+    "requires_packages": [],
+    "tests": "u, c = submission.unique_and_common([3, 1, 2, 1], [2, 3, 4])\n__RESULTS__.append({'name': 'unique_sorted', 'passed': u == [1, 2, 3], 'detail': f'got {u}'})\n__RESULTS__.append({'name': 'common_set', 'passed': c == {2, 3} and isinstance(c, set), 'detail': f'got {c}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng sorted(set(a))",
+        "points": 0.5
+      },
+      {
+        "criterion": "Dùng set(a) & set(b)",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def unique_and_common(a, b):\n    sa = set(a)\n    return sorted(sa), sa & set(b)\n",
+    "explanation": "Chuyển sang set để khử trùng và lấy giao bằng toán tử &.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 128
+  },
+  {
+    "id": "co_w2_08",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 8] Cộng dồn khi KEY bị trùng (đơn hàng)",
+    "prompt": "Viết hàm `accumulate_sales(lines)` nhận list chuỗi `\"<ten_hang>,<so_luong>\"` (tên hàng có thể lặp nhiều dòng). Trả về dict tổng số lượng theo từng mặt hàng.",
+    "sample_io": [
+      {
+        "input": "lines = ['but,3', 'vo,2', 'but,5']",
+        "output": "{'but': 8, 'vo': 2}"
+      }
+    ],
+    "starter_code": "def accumulate_sales(lines):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.accumulate_sales(['but,3', 'vo,2', 'but,5'])\n__RESULTS__.append({'name': 'accumulate', 'passed': r1 == {'but': 8, 'vo': 2}, 'detail': f'got {r1}'})\nr2 = submission.accumulate_sales(['sach,1', 'sach,4', 'thuoc,2'])\n__RESULTS__.append({'name': 'multi', 'passed': r2 == {'sach': 5, 'thuoc': 2}, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Tách chuỗi và ép int(qty)",
+        "points": 0.5
+      },
+      {
+        "criterion": "Cộng dồn bằng d.get(name, 0) + int(qty)",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def accumulate_sales(lines):\n    d = {}\n    for s in lines:\n        name, qty = s.split(',')\n        k = name.strip()\n        d[k] = d.get(k, 0) + int(qty)\n    return d\n",
+    "explanation": "Key bị trùng nên tuyệt đối không gán ghi đè d[k] = int(qty), phải dùng d.get(k, 0) + int(qty).",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 138
+  },
+  {
+    "id": "co_w2_09",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 9] Lọc các key có value >= ngưỡng & sắp xếp alphabet",
+    "prompt": "Viết hàm `filter_keys_ge(d, threshold)` trả về list các key trong `d` có `value >= threshold`, sắp xếp theo thứ tự bảng chữ cái.",
+    "sample_io": [
+      {
+        "input": "d = {'c': 10, 'a': 15, 'b': 5}, threshold = 10",
+        "output": "['a', 'c']"
+      }
+    ],
+    "starter_code": "def filter_keys_ge(d, threshold):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.filter_keys_ge({'c': 10, 'a': 15, 'b': 5}, 10)\n__RESULTS__.append({'name': 'filter_sort', 'passed': r1 == ['a', 'c'], 'detail': f'got {r1}'})\nr2 = submission.filter_keys_ge({'x': 1, 'y': 2}, 10)\n__RESULTS__.append({'name': 'none_match', 'passed': r2 == [], 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Lọc đúng điều kiện v >= threshold",
+        "points": 0.5
+      },
+      {
+        "criterion": "Sắp xếp danh sách key tăng dần bằng sorted()",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def filter_keys_ge(d, threshold):\n    return sorted(k for k, v in d.items() if v >= threshold)\n",
+    "explanation": "Kết hợp generator expression với sorted() cho code sạch đúng 1 dòng.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 142
+  },
+  {
+    "id": "co_w2_10",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang2",
+    "title": "[Làm quen 10] Gom danh sách theo key bằng dict.setdefault()",
+    "prompt": "Viết hàm `group_scores(pairs)` nhận list tuple `(ten, diem)` và trả về dict `{ten: [ds_diem]}` giữ nguyên thứ tự xuất hiện.",
+    "sample_io": [
+      {
+        "input": "pairs = [('An', 8), ('Binh', 7), ('An', 9)]",
+        "output": "{'An': [8, 9], 'Binh': [7]}"
+      }
+    ],
+    "starter_code": "def group_scores(pairs):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.group_scores([('An', 8), ('Binh', 7), ('An', 9)])\n__RESULTS__.append({'name': 'basic_group', 'passed': r1 == {'An': [8, 9], 'Binh': [7]}, 'detail': f'got {r1}'})\nr2 = submission.group_scores([])\n__RESULTS__.append({'name': 'empty', 'passed': r2 == {}, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng setdefault(name, []).append(score) chính xác",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def group_scores(pairs):\n    groups = {}\n    for name, score in pairs:\n        groups.setdefault(name, []).append(score)\n    return groups\n",
+    "explanation": "setdefault(k, []) tự tạo list rỗng nếu key chưa có, sau đó .append() thêm phần tử.",
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 145
+  },
+  {
+    "id": "co_w3_01",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 1] Bình phương mọi số bằng map() & lambda",
+    "prompt": "Viết hàm `square_all(nums)` dùng `map()` và `lambda` trả về list MỚI gồm bình phương từng phần tử (không sửa list `nums` gốc).",
+    "sample_io": [
+      {
+        "input": "nums = [1, -2, 3]",
+        "output": "[1, 4, 9]"
+      }
+    ],
+    "starter_code": "def square_all(nums):\n    pass\n",
+    "requires_packages": [],
+    "tests": "orig = [1, -2, 3]\nout = submission.square_all(orig)\n__RESULTS__.append({'name': 'values', 'passed': out == [1, 4, 9] and isinstance(out, list), 'detail': f'got {out}'})\n__RESULTS__.append({'name': 'no_mutation', 'passed': orig == [1, -2, 3], 'detail': f'orig={orig}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng list(map(lambda x: x * x, nums))",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def square_all(nums):\n    return list(map(lambda x: x * x, nums))\n",
+    "explanation": "Nhớ bọc list(...) bên ngoài map() để nhận về list chứ không phải iterator.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 12
+  },
+  {
+    "id": "co_w3_02",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 2] Lọc số dương bằng filter() & lambda",
+    "prompt": "Viết hàm `keep_positive(nums)` dùng `filter()` và `lambda` trả về list chỉ gồm các số `> 0`.",
+    "sample_io": [
+      {
+        "input": "nums = [-3, 0, 5, -1, 8]",
+        "output": "[5, 8]"
+      }
+    ],
+    "starter_code": "def keep_positive(nums):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.keep_positive([-3, 0, 5, -1, 8])\n__RESULTS__.append({'name': 'filter_pos', 'passed': r1 == [5, 8] and isinstance(r1, list), 'detail': f'got {r1}'})\nr2 = submission.keep_positive([-1, 0])\n__RESULTS__.append({'name': 'empty_out', 'passed': r2 == [], 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng list(filter(lambda x: x > 0, nums))",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def keep_positive(nums):\n    return list(filter(lambda x: x > 0, nums))\n",
+    "explanation": "filter() giữ các phần tử làm lambda trả True; nhớ ép list().",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 14
+  },
+  {
+    "id": "co_w3_03",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 3] Sắp xếp list dict theo điểm giảm dần bằng sorted()",
+    "prompt": "Viết hàm `sort_by_score_desc(students)` nhận list dict `[{'name': ..., 'score': ...}]`. Trả về list mới sắp xếp theo `score` giảm dần mà KHÔNG làm đổi list gốc.",
+    "sample_io": [
+      {
+        "input": "students = [{'name':'A','score':7}, {'name':'B','score':9}]",
+        "output": "[{'name':'B','score':9}, {'name':'A','score':7}]"
+      }
+    ],
+    "starter_code": "def sort_by_score_desc(students):\n    pass\n",
+    "requires_packages": [],
+    "tests": "orig = [{'name': 'A', 'score': 7}, {'name': 'B', 'score': 9}, {'name': 'C', 'score': 8}]\nout = submission.sort_by_score_desc(orig)\n__RESULTS__.append({'name': 'order', 'passed': [x['name'] for x in out] == ['B', 'C', 'A'], 'detail': f'got {out}'})\n__RESULTS__.append({'name': 'orig_unchanged', 'passed': [x['name'] for x in orig] == ['A', 'B', 'C'], 'detail': f'orig={orig}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng sorted(students, key=lambda s: -s['score'])",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def sort_by_score_desc(students):\n    return sorted(students, key=lambda s: s['score'], reverse=True)\n",
+    "explanation": "Dùng sorted() để giữ nguyên list gốc; reverse=True hoặc -s['score'] đều đúng.",
+    "source_file": "Bài tập chương 2_Tổng hợp.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "co_w3_04",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 4] Hàm bậc cao: apply_twice(fn, x)",
+    "prompt": "Viết hàm `apply_twice(fn, x)` nhận một hàm callback `fn` và giá trị `x`, trả về kết quả áp dụng `fn` 2 lần liên tiếp: `fn(fn(x))`.",
+    "sample_io": [
+      {
+        "input": "apply_twice(lambda n: n + 3, 4)",
+        "output": "10"
+      }
+    ],
+    "starter_code": "def apply_twice(fn, x):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.apply_twice(lambda n: n + 3, 4)\n__RESULTS__.append({'name': 'add3', 'passed': r1 == 10, 'detail': f'got {r1}'})\nr2 = submission.apply_twice(lambda s: s + '!', 'hi')\n__RESULTS__.append({'name': 'string_fn', 'passed': r2 == 'hi!!', 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Trả về fn(fn(x))",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def apply_twice(fn, x):\n    return fn(fn(x))\n",
+    "explanation": "Trong Python hàm là đối tượng truyền thẳng vào tham số được.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 19
+  },
+  {
+    "id": "co_w3_05",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 5] Closure cơ bản: make_multiplier(k)",
+    "prompt": "Viết hàm `make_multiplier(k)` trả về một hàm con `mul(x)` luôn trả về `x * k`.",
+    "sample_io": [
+      {
+        "input": "times3 = make_multiplier(3); times3(5)",
+        "output": "15"
+      }
+    ],
+    "starter_code": "def make_multiplier(k):\n    pass\n",
+    "requires_packages": [],
+    "tests": "t3 = submission.make_multiplier(3)\nt10 = submission.make_multiplier(10)\n__RESULTS__.append({'name': 'times3', 'passed': callable(t3) and t3(5) == 15, 'detail': f'got {t3(5) if callable(t3) else t3}'})\n__RESULTS__.append({'name': 'independent', 'passed': t10(4) == 40 and t3(2) == 6, 'detail': 'check independence'})\n",
+    "rubric": [
+      {
+        "criterion": "Định nghĩa hàm con nhớ biến k",
+        "points": 0.5
+      },
+      {
+        "criterion": "Trả về tên hàm con (KHÔNG có dấu ngoặc ())",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def make_multiplier(k):\n    def mul(x):\n        return x * k\n    return mul\n",
+    "explanation": "Hàm con chỉ đọc k nên không cần nonlocal; nhớ return mul (không viết mul()).",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 25
+  },
+  {
+    "id": "co_w3_06",
+    "topic": "ch2",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 6] Decorator cơ bản: @double_result giữ @wraps",
+    "prompt": "Viết decorator `double_result(fn)` dùng `@wraps(fn)` sao cho hàm được bọc luôn trả về `2 * kết_quả_gốc` (chấp nhận mọi `*args, **kwargs`).",
+    "sample_io": [
+      {
+        "input": "@double_result\ndef add(a, b): return a + b\nadd(3, 4)",
+        "output": "14 (và add.__name__ == 'add')"
+      }
+    ],
+    "starter_code": "from functools import wraps\n\ndef double_result(fn):\n    pass\n",
+    "requires_packages": [],
+    "tests": "@submission.double_result\ndef add(a, b): return a + b\n__RESULTS__.append({'name': 'doubled_value', 'passed': add(3, 4) == 14, 'detail': f'got {add(3, 4)}'})\n__RESULTS__.append({'name': 'wraps_name', 'passed': add.__name__ == 'add', 'detail': f'name={add.__name__}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng @wraps(fn) và wrapper(*args, **kwargs)",
+        "points": 0.5
+      },
+      {
+        "criterion": "Trả về 2 * fn(*args, **kwargs) và return wrapper",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "from functools import wraps\n\ndef double_result(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        return 2 * fn(*args, **kwargs)\n    return wrapper\n",
+    "explanation": "Khung 6 dòng chuẩn thi giấy: @wraps(fn) + wrapper(*args, **kwargs) + return kết quả + return wrapper.",
+    "source_file": "Advanced_Python_2_ Higher order function.pdf",
+    "source_page": 35
+  },
+  {
+    "id": "co_w3_07",
+    "topic": "ch3",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 7] Ghép 2 list thành Dictionary bằng zip()",
+    "prompt": "Viết hàm `zip_to_dict(keys, values)` dùng `zip()` ghép 2 list thành dict `{key: value}` (tự dừng theo dãy ngắn hơn).",
+    "sample_io": [
+      {
+        "input": "keys=['a','b','c'], values=[1,2]",
+        "output": "{'a': 1, 'b': 2}"
+      }
+    ],
+    "starter_code": "def zip_to_dict(keys, values):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.zip_to_dict(['a', 'b', 'c'], [1, 2])\n__RESULTS__.append({'name': 'zip_short', 'passed': r1 == {'a': 1, 'b': 2}, 'detail': f'got {r1}'})\nr2 = submission.zip_to_dict(['x', 'y'], [10, 20])\n__RESULTS__.append({'name': 'zip_equal', 'passed': r2 == {'x': 10, 'y': 20}, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng dict(zip(keys, values))",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def zip_to_dict(keys, values):\n    return dict(zip(keys, values))\n",
+    "explanation": "zip() tự dừng khi 1 trong 2 dãy hết phần tử.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 14
+  },
+  {
+    "id": "co_w3_08",
+    "topic": "ch3",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 8] Đánh số dòng từ 1 bằng enumerate()",
+    "prompt": "Viết hàm `numbered_lines(items)` dùng `enumerate(items, start=1)` trả về list chuỗi dạng `\"1. apple\"`, `\"2. banana\"`, ...",
+    "sample_io": [
+      {
+        "input": "items = ['apple', 'banana']",
+        "output": "['1. apple', '2. banana']"
+      }
+    ],
+    "starter_code": "def numbered_lines(items):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.numbered_lines(['apple', 'banana'])\n__RESULTS__.append({'name': 'numbered', 'passed': r1 == ['1. apple', '2. banana'], 'detail': f'got {r1}'})\nr2 = submission.numbered_lines([])\n__RESULTS__.append({'name': 'empty', 'passed': r2 == [], 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng enumerate(items, start=1) định dạng f'{i}. {val}'",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def numbered_lines(items):\n    return [f'{i}. {val}' for i, val in enumerate(items, start=1)]\n",
+    "explanation": "enumerate(items, start=1) tránh phải tự quản lý biến đếm i bằng tay.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 12
+  },
+  {
+    "id": "co_w3_09",
+    "topic": "ch3",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 9] Kiểm tra điều kiện bằng any() và all()",
+    "prompt": "Viết hàm `check_flags(nums)` trả về tuple `(has_negative, all_even)` dùng `any()` và `all()`:\n- `has_negative`: có ít nhất 1 số `< 0`.\n- `all_even`: mọi số đều chẵn (`x % 2 == 0`).",
+    "sample_io": [
+      {
+        "input": "nums = [2, 4, -6]",
+        "output": "(True, True)"
+      }
+    ],
+    "starter_code": "def check_flags(nums):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.check_flags([2, 4, -6])\n__RESULTS__.append({'name': 'both_true', 'passed': r1 == (True, True), 'detail': f'got {r1}'})\nr2 = submission.check_flags([1, 2, 4])\n__RESULTS__.append({'name': 'both_false', 'passed': r2 == (False, False), 'detail': f'got {r2}'})\nr3 = submission.check_flags([])\n__RESULTS__.append({'name': 'empty_truth', 'passed': r3 == (False, True), 'detail': f'got {r3}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng any(x < 0 for x in nums)",
+        "points": 0.5
+      },
+      {
+        "criterion": "Dùng all(x % 2 == 0 for x in nums)",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "def check_flags(nums):\n    return any(x < 0 for x in nums), all(x % 2 == 0 for x in nums)\n",
+    "explanation": "Lưu ý bẫy: any([]) là False, all([]) là True.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "co_w3_10",
+    "topic": "ch3",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang3",
+    "title": "[Làm quen 10] Generator đơn giản dùng yield: count_up(n)",
+    "prompt": "Viết hàm Generator `count_up(n)` dùng `yield` sinh lần lượt các số nguyên `1, 2, ..., n` (nếu `n <= 0` thì không sinh gì).",
+    "sample_io": [
+      {
+        "input": "list(count_up(4))",
+        "output": "[1, 2, 3, 4]"
+      }
+    ],
+    "starter_code": "def count_up(n):\n    pass\n",
+    "requires_packages": [],
+    "tests": "import inspect\ng = submission.count_up(4)\n__RESULTS__.append({'name': 'is_generator', 'passed': inspect.isgenerator(g), 'detail': f'type={type(g)}'} )\n__RESULTS__.append({'name': 'values', 'passed': list(g) == [1, 2, 3, 4] and list(submission.count_up(0)) == [], 'detail': 'check yield values'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng vòng lặp và yield i từ 1 đến n",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "def count_up(n):\n    for i in range(1, n + 1):\n        yield i\n",
+    "explanation": "Chỉ cần có từ khóa yield bên trong def, Python tự biến hàm thành Generator.",
+    "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
+    "source_page": 29
+  },
+  {
+    "id": "co_w4_01",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 1] Class cơ bản Point2D với __init__ và __str__",
+    "prompt": "Viết class `Point2D(x, y)` lưu `self.x`, `self.y` và cài `__str__` trả về chuỗi dạng `\"(x, y)\"`.",
+    "sample_io": [
+      {
+        "input": "str(Point2D(3, 4))",
+        "output": "'(3, 4)'"
+      }
+    ],
+    "starter_code": "class Point2D:\n    pass\n",
+    "requires_packages": [],
+    "tests": "p = submission.Point2D(3, 4)\n__RESULTS__.append({'name': 'attrs', 'passed': p.x == 3 and p.y == 4, 'detail': f'({p.x},{p.y})'})\n__RESULTS__.append({'name': 'str_fmt', 'passed': str(p) == '(3, 4)', 'detail': f'got {str(p)!r}'})\n",
+    "rubric": [
+      {
+        "criterion": "Cài __init__(self, x, y)",
+        "points": 0.5
+      },
+      {
+        "criterion": "Cài __str__ trả f'({self.x}, {self.y})'",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "class Point2D:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def __str__(self):\n        return f'({self.x}, {self.y})'\n",
+    "explanation": "__init__ khởi tạo thuộc tính; __str__ định dạng chuỗi khi print(obj).",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 1
+  },
+  {
+    "id": "co_w4_02",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 2] Class Rect tính diện tích & chu vi",
+    "prompt": "Viết class `Rect(width, height)` với 2 phương thức `area()` (trả `width * height`) và `perimeter()` (trả `2 * (width + height)`).",
+    "sample_io": [
+      {
+        "input": "r = Rect(3, 5); (r.area(), r.perimeter())",
+        "output": "(15, 16)"
+      }
+    ],
+    "starter_code": "class Rect:\n    pass\n",
+    "requires_packages": [],
+    "tests": "r = submission.Rect(3, 5)\n__RESULTS__.append({'name': 'area', 'passed': r.area() == 15, 'detail': f'got {r.area()}'})\n__RESULTS__.append({'name': 'perimeter', 'passed': r.perimeter() == 16, 'detail': f'got {r.perimeter()}'})\n",
+    "rubric": [
+      {
+        "criterion": "Lưu self.width, self.height trong __init__",
+        "points": 0.4
+      },
+      {
+        "criterion": "Cài đúng area() và perimeter() có return",
+        "points": 0.6
+      }
+    ],
+    "reference_solution": "class Rect:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n    def area(self):\n        return self.width * self.height\n    def perimeter(self):\n        return 2 * (self.width + self.height)\n",
+    "explanation": "Nhớ mọi method đều có self ở tham số đầu tiên và dùng return.",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 1
+  },
+  {
+    "id": "co_w4_03",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 3] Class BankAccount: nạp & rút tiền an toàn",
+    "prompt": "Viết class `BankAccount(owner, balance=0)`:\n- `deposit(amount)`: cộng `amount` vào `self.balance` (nếu `amount > 0`).\n- `withdraw(amount)`: nếu `0 < amount <= self.balance` thì trừ và trả `True`, ngược lại giữ nguyên và trả `False`.",
+    "sample_io": [
+      {
+        "input": "a = BankAccount('Vy', 100); a.withdraw(40), a.withdraw(80), a.balance",
+        "output": "(True, False, 60)"
+      }
+    ],
+    "starter_code": "class BankAccount:\n    pass\n",
+    "requires_packages": [],
+    "tests": "acc = submission.BankAccount('Vy', 100)\nacc.deposit(20)\nok1 = acc.withdraw(50) is True and acc.balance == 70\nok2 = acc.withdraw(100) is False and acc.balance == 70\n__RESULTS__.append({'name': 'deposit_withdraw', 'passed': ok1, 'detail': f'bal={acc.balance}'})\n__RESULTS__.append({'name': 'reject_overdraft', 'passed': ok2, 'detail': f'bal={acc.balance}'})\n",
+    "rubric": [
+      {
+        "criterion": "Cài __init__ và deposit()",
+        "points": 0.4
+      },
+      {
+        "criterion": "Cài withdraw() kiểm tra số dư và trả bool",
+        "points": 0.6
+      }
+    ],
+    "reference_solution": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n    def deposit(self, amount):\n        if amount > 0:\n            self.balance += amount\n    def withdraw(self, amount):\n        if 0 < amount <= self.balance:\n            self.balance -= amount\n            return True\n        return False\n",
+    "explanation": "Thao tác trên self.balance và trả bool rõ ràng khi kiểm tra điều kiện rút.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 18
+  },
+  {
+    "id": "co_w4_04",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 4] Class Attribute đếm số lượng đối tượng Book.count",
+    "prompt": "Viết class `Book(title)` có class attribute `count = 0`. Mỗi khi khởi tạo một `Book` mới, tăng `Book.count` lên 1 và lưu `self.title`.",
+    "sample_io": [
+      {
+        "input": "Book('A'); Book('B'); Book.count",
+        "output": "2"
+      }
+    ],
+    "starter_code": "class Book:\n    count = 0\n    pass\n",
+    "requires_packages": [],
+    "tests": "submission.Book.count = 0\nb1 = submission.Book('A')\nb2 = submission.Book('B')\n__RESULTS__.append({'name': 'class_count', 'passed': submission.Book.count == 2 and b1.count == 2, 'detail': f'count={submission.Book.count}'})\n__RESULTS__.append({'name': 'instance_title', 'passed': b1.title == 'A' and b2.title == 'B', 'detail': f'{b1.title}, {b2.title}'})\n",
+    "rubric": [
+      {
+        "criterion": "Tăng đúng Book.count += 1 (KHÔNG viết self.count += 1)",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "class Book:\n    count = 0\n    def __init__(self, title):\n        self.title = title\n        Book.count += 1\n",
+    "explanation": "Phải viết Book.count += 1; viết self.count += 1 sẽ tạo biến riêng (shadowing) trên từng object.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 22
+  },
+  {
+    "id": "co_w4_05",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 5] Kế thừa & Ghi đè phương thức (Animal → Dog)",
+    "prompt": "Viết class `Animal(name)` có phương thức `speak()` trả `'...'`. Viết class `Dog(Animal)` ghi đè `speak()` trả về `f'{self.name}: Woof'`.",
+    "sample_io": [
+      {
+        "input": "Dog('Rex').speak()",
+        "output": "'Rex: Woof'"
+      }
+    ],
+    "starter_code": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n",
+    "requires_packages": [],
+    "tests": "a = submission.Animal('X')\nd = submission.Dog('Rex')\n__RESULTS__.append({'name': 'inheritance', 'passed': isinstance(d, submission.Animal) and a.speak() == '...', 'detail': f'a={a.speak()}'})\n__RESULTS__.append({'name': 'override', 'passed': d.speak() == 'Rex: Woof', 'detail': f'd={d.speak()}'})\n",
+    "rubric": [
+      {
+        "criterion": "Khai báo Dog(Animal) đúng",
+        "points": 0.5
+      },
+      {
+        "criterion": "Ghi đè speak() dùng self.name kế thừa",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return '...'\n\nclass Dog(Animal):\n    def speak(self):\n        return f'{self.name}: Woof'\n",
+    "explanation": "Không định nghĩa lại __init__ ở Dog thì Dog tự thừa hưởng __init__ của Animal.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 32
+  },
+  {
+    "id": "co_w4_06",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 6] Kế thừa dùng super().__init__() (Person → Learner)",
+    "prompt": "Viết `Person(name)` lưu `self.name`. Viết `Learner(Person)` có `__init__(self, name, sid)` gọi `super().__init__(name)`, lưu `self.sid` và cài `__str__` trả `f'{self.sid} - {self.name}'`.",
+    "sample_io": [
+      {
+        "input": "str(Learner('An', 'SV01'))",
+        "output": "'SV01 - An'"
+      }
+    ],
+    "starter_code": "class Person:\n    pass\n\nclass Learner(Person):\n    pass\n",
+    "requires_packages": [],
+    "tests": "ln = submission.Learner('An', 'SV01')\n__RESULTS__.append({'name': 'super_init', 'passed': isinstance(ln, submission.Person) and ln.name == 'An' and ln.sid == 'SV01', 'detail': f'{ln.name}/{ln.sid}'})\n__RESULTS__.append({'name': 'str_fmt', 'passed': str(ln) == 'SV01 - An', 'detail': f'got {str(ln)!r}'})\n",
+    "rubric": [
+      {
+        "criterion": "Gọi super().__init__(name) ở dòng đầu Learner.__init__",
+        "points": 0.6
+      },
+      {
+        "criterion": "Cài __str__ đúng định dạng",
+        "points": 0.4
+      }
+    ],
+    "reference_solution": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Learner(Person):\n    def __init__(self, name, sid):\n        super().__init__(name)\n        self.sid = sid\n    def __str__(self):\n        return f'{self.sid} - {self.name}'\n",
+    "explanation": "Nhớ KHÔNG truyền self vào super().__init__(name).",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "co_w4_07",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 7] Nạp chồng toán tử + (__add__) trả object MỚI (Vec2D)",
+    "prompt": "Viết class `Vec2D(x, y)` nạp chồng toán tử `+` (`__add__`) trả về một `Vec2D` MỚI có `(self.x + other.x, self.y + other.y)` — không làm thay đổi `self`.",
+    "sample_io": [
+      {
+        "input": "v = Vec2D(1, 2) + Vec2D(3, 4); (v.x, v.y)",
+        "output": "(4, 6)"
+      }
+    ],
+    "starter_code": "class Vec2D:\n    pass\n",
+    "requires_packages": [],
+    "tests": "a = submission.Vec2D(1, 2)\nb = submission.Vec2D(3, 4)\nc = a + b\n__RESULTS__.append({'name': 'add_result', 'passed': isinstance(c, submission.Vec2D) and c.x == 4 and c.y == 6, 'detail': f'({c.x},{c.y})'})\n__RESULTS__.append({'name': 'no_mutate_self', 'passed': a.x == 1 and a.y == 2 and c is not a, 'detail': f'a=({a.x},{a.y})'})\n",
+    "rubric": [
+      {
+        "criterion": "Cài __add__ trả về Vec2D(...) mới, không sửa self",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "class Vec2D:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def __add__(self, other):\n        return Vec2D(self.x + other.x, self.y + other.y)\n",
+    "explanation": "Luật vàng nạp chồng toán tử: luôn return object mới, cấm sửa self.",
+    "source_file": "Advanced_Python_5_ OOP.pdf",
+    "source_page": 40
+  },
+  {
+    "id": "co_w4_08",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 8] Nạp chồng so sánh == (__eq__) và < (__lt__) (Box)",
+    "prompt": "Viết class `Box(volume)` nạp chồng `__eq__` (trả `True` nếu `other` là `Box` và cùng `volume`) và `__lt__` (so sánh `self.volume < other.volume`).",
+    "sample_io": [
+      {
+        "input": "Box(10) == Box(10), Box(5) < Box(10)",
+        "output": "(True, True)"
+      }
+    ],
+    "starter_code": "class Box:\n    pass\n",
+    "requires_packages": [],
+    "tests": "b1, b2, b3 = submission.Box(10), submission.Box(10), submission.Box(5)\n__RESULTS__.append({'name': 'eq', 'passed': (b1 == b2) is True and (b1 == b3) is False and (b1 == 10) is False, 'detail': 'check __eq__'})\n__RESULTS__.append({'name': 'lt', 'passed': (b3 < b1) is True and (b1 < b3) is False, 'detail': 'check __lt__'})\n",
+    "rubric": [
+      {
+        "criterion": "Cài __eq__ kiểm tra isinstance(other, Box)",
+        "points": 0.5
+      },
+      {
+        "criterion": "Cài __lt__ trả bool",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "class Box:\n    def __init__(self, volume):\n        self.volume = volume\n    def __eq__(self, other):\n        return isinstance(other, Box) and self.volume == other.volume\n    def __lt__(self, other):\n        return self.volume < other.volume\n",
+    "explanation": "Kiểm tra isinstance giúp tránh lỗi AttributeError khi so sánh với kiểu khác.",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "co_w4_09",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 9] SimpleFrac: chuẩn hóa dấu mẫu & rút gọn bằng gcd",
+    "prompt": "Viết class `SimpleFrac(tu, mau)`: nếu `mau == 0` raise `ValueError`; nếu `mau < 0` đẩy dấu `-` lên `tu`; rút gọn bằng `math.gcd` (dùng chia nguyên `//`). Cài `__str__` trả `f'{self.tu}/{self.mau}'`.",
+    "sample_io": [
+      {
+        "input": "str(SimpleFrac(2, -6))",
+        "output": "'-1/3'"
+      }
+    ],
+    "starter_code": "import math\n\nclass SimpleFrac:\n    pass\n",
+    "requires_packages": [],
+    "tests": "f = submission.SimpleFrac(2, -6)\n__RESULTS__.append({'name': 'reduce_sign', 'passed': f.tu == -1 and f.mau == 3 and str(f) == '-1/3', 'detail': f'got {str(f)}'})\nraised = False\ntry:\n    submission.SimpleFrac(1, 0)\nexcept ValueError:\n    raised = True\n__RESULTS__.append({'name': 'zero_denom', 'passed': raised, 'detail': f'raised={raised}'})\n",
+    "rubric": [
+      {
+        "criterion": "Chặn mau == 0 và đẩy dấu âm lên tử",
+        "points": 0.5
+      },
+      {
+        "criterion": "Rút gọn bằng // math.gcd và cài __str__",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "import math\n\nclass SimpleFrac:\n    def __init__(self, tu, mau):\n        if mau == 0:\n            raise ValueError('mau must be nonzero')\n        if mau < 0:\n            tu, mau = -tu, -mau\n        g = math.gcd(abs(tu), mau)\n        self.tu = tu // g\n        self.mau = mau // g\n    def __str__(self):\n        return f'{self.tu}/{self.mau}'\n",
+    "explanation": "Chuẩn hóa ngay trong __init__ là bước khởi động trực tiếp cho bài tủ PHANSO.",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "co_w4_10",
+    "topic": "ch5",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang4",
+    "title": "[Làm quen 10] FracAdd: rút gọn & cộng 2 phân số tối giản",
+    "prompt": "Viết class `FracAdd(tu, mau)` (chuẩn hóa dấu & rút gọn bằng `math.gcd` trong `__init__`, có `__str__`) và nạp chồng `__add__` trả về `FracAdd` MỚI đã tối giản.",
+    "sample_io": [
+      {
+        "input": "str(FracAdd(1, 2) + FracAdd(1, 6))",
+        "output": "'2/3'"
+      }
+    ],
+    "starter_code": "import math\n\nclass FracAdd:\n    pass\n",
+    "requires_packages": [],
+    "tests": "f1 = submission.FracAdd(1, 2)\nf2 = submission.FracAdd(1, 6)\ns = f1 + f2\n__RESULTS__.append({'name': 'add_reduced', 'passed': isinstance(s, submission.FracAdd) and str(s) == '2/3', 'detail': f'got {str(s)}'})\n__RESULTS__.append({'name': 'no_mutation', 'passed': str(f1) == '1/2' and str(f2) == '1/6', 'detail': f'{f1}, {f2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Rút gọn bằng gcd trong __init__",
+        "points": 0.5
+      },
+      {
+        "criterion": "__add__ trả FracAdd mới không sửa self",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "import math\n\nclass FracAdd:\n    def __init__(self, tu, mau):\n        if mau < 0:\n            tu, mau = -tu, -mau\n        g = math.gcd(abs(tu), mau)\n        self.tu = tu // g\n        self.mau = mau // g\n    def __add__(self, o):\n        return FracAdd(self.tu * o.mau + o.tu * self.mau, self.mau * o.mau)\n    def __str__(self):\n        return f'{self.tu}/{self.mau}'\n",
+    "explanation": "Nhờ gọi FracAdd(...) trong __add__, kết quả cộng tự động rút gọn tối giản.",
+    "source_file": "TH 5_OOP.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "co_w5_01",
+    "topic": "ch6",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 1] NumPy Slicing an toàn với .copy()",
+    "prompt": "Viết hàm `safe_slice_set(arr, start, end, val)` cắt mảng `arr[start:end]` thành bản sao độc lập (`.copy()`), gán phần tử đầu tiên của mảng con bằng `val` và trả về mảng con đó — KHÔNG làm thay đổi `arr` gốc.",
+    "sample_io": [
+      {
+        "input": "a = np.array([10,20,30,40]); safe_slice_set(a, 1, 3, 99)",
+        "output": "array([99, 30]) và a vẫn là [10,20,30,40]"
+      }
+    ],
+    "starter_code": "import numpy as np\n\ndef safe_slice_set(arr, start, end, val):\n    pass\n",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\na = np.array([10, 20, 30, 40])\nsub = submission.safe_slice_set(a, 1, 3, 99)\n__RESULTS__.append({'name': 'sub_value', 'passed': sub.tolist() == [99, 30], 'detail': f'sub={sub.tolist()}'})\n__RESULTS__.append({'name': 'orig_intact', 'passed': a.tolist() == [10, 20, 30, 40], 'detail': f'a={a.tolist()}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng arr[start:end].copy() trước khi gán",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef safe_slice_set(arr, start, end, val):\n    sub = arr[start:end].copy()\n    sub[0] = val\n    return sub\n",
+    "explanation": "NumPy slicing trả VIEW chung bộ nhớ; thêm .copy() để bảo vệ mảng gốc.",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "co_w5_02",
+    "topic": "ch6",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 2] NumPy tổng theo cột (axis=0) & theo hàng (axis=1)",
+    "prompt": "Viết hàm `axis_sums(mat)` nhận mảng 2D NumPy `mat`, trả về tuple `(col_sums, row_sums)` dạng list Python (`axis=0` là cột, `axis=1` là hàng).",
+    "sample_io": [
+      {
+        "input": "mat = np.array([[1, 2, 3], [4, 5, 6]])",
+        "output": "([5, 7, 9], [6, 15])"
+      }
+    ],
+    "starter_code": "import numpy as np\n\ndef axis_sums(mat):\n    pass\n",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\nm = np.array([[1, 2, 3], [4, 5, 6]])\ncs, rs = submission.axis_sums(m)\n__RESULTS__.append({'name': 'col_sums', 'passed': cs == [5, 7, 9], 'detail': f'got {cs}'})\n__RESULTS__.append({'name': 'row_sums', 'passed': rs == [6, 15], 'detail': f'got {rs}'})\n",
+    "rubric": [
+      {
+        "criterion": "Tính đúng mat.sum(axis=0).tolist()",
+        "points": 0.5
+      },
+      {
+        "criterion": "Tính đúng mat.sum(axis=1).tolist()",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef axis_sums(mat):\n    return mat.sum(axis=0).tolist(), mat.sum(axis=1).tolist()\n",
+    "explanation": "Mẹo nhớ: axis=0 ép dọc (gộp theo cột), axis=1 ép ngang (gộp theo hàng).",
+    "source_file": "Advanced_Python_6_ Numpy and matplotlib.pdf",
+    "source_page": 16
+  },
+  {
+    "id": "co_w5_03",
+    "topic": "ch6",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 3] NumPy Boolean Mask: thay số âm bằng 0",
+    "prompt": "Viết hàm `clamp_negatives(arr)` trả về bản sao mảng NumPy đã thay toàn bộ phần tử `< 0` thành `0` (KHÔNG sửa `arr` gốc).",
+    "sample_io": [
+      {
+        "input": "a = np.array([-3, 5, -1, 0, 4])",
+        "output": "array([0, 5, 0, 0, 4])"
+      }
+    ],
+    "starter_code": "import numpy as np\n\ndef clamp_negatives(arr):\n    pass\n",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\na = np.array([-3, 5, -1, 0, 4])\nout = submission.clamp_negatives(a)\n__RESULTS__.append({'name': 'clamped', 'passed': out.tolist() == [0, 5, 0, 0, 4], 'detail': f'out={out.tolist()}'})\n__RESULTS__.append({'name': 'no_mutation', 'passed': a.tolist() == [-3, 5, -1, 0, 4], 'detail': f'a={a.tolist()}'})\n",
+    "rubric": [
+      {
+        "criterion": "Copy mảng và gán out[out < 0] = 0",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef clamp_negatives(arr):\n    out = np.array(arr, copy=True)\n    out[out < 0] = 0\n    return out\n",
+    "explanation": "Boolean mask gán đồng loạt cả mảng không cần viết vòng for.",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "co_w5_04",
+    "topic": "ch6",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 4] Tính trung bình mảng NumPy bỏ qua NaN",
+    "prompt": "Viết hàm `mean_ignore_nan(arr)` tính trung bình bỏ qua các phần tử `NaN` bằng `np.nanmean()`, trả về `round(float(...), 2)`.",
+    "sample_io": [
+      {
+        "input": "arr = np.array([1.0, np.nan, 2.0, 3.0])",
+        "output": "2.0"
+      }
+    ],
+    "starter_code": "import numpy as np\n\ndef mean_ignore_nan(arr):\n    pass\n",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\nr1 = submission.mean_ignore_nan(np.array([1.0, np.nan, 2.0, 3.0]))\n__RESULTS__.append({'name': 'with_nan', 'passed': r1 == 2.0, 'detail': f'got {r1}'})\nr2 = submission.mean_ignore_nan(np.array([1.0, 2.0, np.nan, 5.0]))\n__RESULTS__.append({'name': 'round2', 'passed': r2 == 2.67, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng np.nanmean(arr) và làm tròn 2 chữ số",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef mean_ignore_nan(arr):\n    return round(float(np.nanmean(arr)), 2)\n",
+    "explanation": "np.mean() sẽ trả nan nếu có NaN; bắt buộc dùng np.nanmean().",
+    "source_file": "Bai_tap_Chuong_6_NumPy_Truc_quan_du_lieu.docx.pdf",
+    "source_page": 2
+  },
+  {
+    "id": "co_w5_05",
+    "topic": "ch8",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 5] Pandas thống kê mean & max của 1 cột",
+    "prompt": "Viết hàm `col_stats(df, col)` trả về tuple `(round(float(mean), 2), float(max))` cho cột số `col` trong DataFrame `df`.",
+    "sample_io": [
+      {
+        "input": "df = pd.DataFrame({'pay': [10, 20, 35]})",
+        "output": "(21.67, 35.0)"
+      }
+    ],
+    "starter_code": "import pandas as pd\n\ndef col_stats(df, col):\n    pass\n",
+    "requires_packages": [
+      "pandas"
+    ],
+    "tests": "import pandas as pd\ndf = pd.DataFrame({'pay': [10, 20, 35]})\nm, mx = submission.col_stats(df, 'pay')\n__RESULTS__.append({'name': 'mean', 'passed': m == 21.67, 'detail': f'got {m}'})\n__RESULTS__.append({'name': 'max', 'passed': mx == 35.0, 'detail': f'got {mx}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng df[col].mean() và df[col].max()",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import pandas as pd\n\ndef col_stats(df, col):\n    return round(float(df[col].mean()), 2), float(df[col].max())\n",
+    "explanation": "Đây là 2 thao tác mở đầu quen thuộc nhất trong bài SF Salaries.",
+    "source_file": "01-SF Salaries Exercise.ipynb",
+    "source_page": 1
+  },
+  {
+    "id": "co_w5_06",
+    "topic": "ch8",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 6] Pandas lọc nhiều điều kiện bằng & kèm ngoặc",
+    "prompt": "Viết hàm `filter_range(df, col, low, high)` trả về DataFrame chỉ gồm các dòng có `low <= df[col] <= high` (nhớ dùng `&` và ngoặc đơn `(...)`).",
+    "sample_io": [
+      {
+        "input": "df = pd.DataFrame({'v': [5, 10, 15, 25]}), low=10, high=20",
+        "output": "DataFrame gồm các dòng [10, 15]"
+      }
+    ],
+    "starter_code": "import pandas as pd\n\ndef filter_range(df, col, low, high):\n    pass\n",
+    "requires_packages": [
+      "pandas"
+    ],
+    "tests": "import pandas as pd\ndf = pd.DataFrame({'v': [5, 10, 15, 25]})\nout = submission.filter_range(df, 'v', 10, 20)\n__RESULTS__.append({'name': 'filtered_values', 'passed': out['v'].tolist() == [10, 15], 'detail': f\"got {out['v'].tolist()}\"})\n__RESULTS__.append({'name': 'is_df', 'passed': isinstance(out, pd.DataFrame), 'detail': f'type={type(out)}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng df[(df[col] >= low) & (df[col] <= high)]",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import pandas as pd\n\ndef filter_range(df, col, low, high):\n    return df[(df[col] >= low) & (df[col] <= high)].copy()\n",
+    "explanation": "Trong Pandas CẤM dùng chữ 'and'; bắt buộc dùng '&' kèm ngoặc đơn bọc từng điều kiện.",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 3
+  },
+  {
+    "id": "co_w5_07",
+    "topic": "ch8",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 7] Pandas đếm NaN bằng .isna() & điền bằng .fillna()",
+    "prompt": "Viết hàm `count_and_fill_na(df, col, fill_val)` trả về tuple `(missing_count, filled_df)` không sửa `df` gốc.",
+    "sample_io": [
+      {
+        "input": "df = pd.DataFrame({'x': [1.0, None, 3.0]}), fill_val=0.0",
+        "output": "(1, DataFrame với [1.0, 0.0, 3.0])"
+      }
+    ],
+    "starter_code": "import pandas as pd\n\ndef count_and_fill_na(df, col, fill_val):\n    pass\n",
+    "requires_packages": [
+      "pandas"
+    ],
+    "tests": "import pandas as pd, numpy as np\ndf = pd.DataFrame({'x': [1.0, np.nan, 3.0]})\ncnt, out = submission.count_and_fill_na(df, 'x', 0.0)\n__RESULTS__.append({'name': 'count_na', 'passed': cnt == 1 and out['x'].tolist() == [1.0, 0.0, 3.0], 'detail': f'cnt={cnt}, vals={out[\"x\"].tolist()}'})\n__RESULTS__.append({'name': 'orig_preserved', 'passed': int(df['x'].isna().sum()) == 1, 'detail': 'orig modified'})\n",
+    "rubric": [
+      {
+        "criterion": "Đếm đúng bằng int(df[col].isna().sum())",
+        "points": 0.5
+      },
+      {
+        "criterion": "Copy DataFrame và fillna(fill_val)",
+        "points": 0.5
+      }
+    ],
+    "reference_solution": "import pandas as pd\n\ndef count_and_fill_na(df, col, fill_val):\n    out = df.copy()\n    missing = int(out[col].isna().sum())\n    out[col] = out[col].fillna(fill_val)\n    return missing, out\n",
+    "explanation": "Cấm dùng == np.nan; luôn dùng .isna() và copy DataFrame trước khi sửa cột.",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 4
+  },
+  {
+    "id": "co_w5_08",
+    "topic": "ch8",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 8] Pandas groupby() tính trung bình theo nhóm",
+    "prompt": "Viết hàm `group_mean_dict(df, group_col, val_col)` dùng `groupby()` trả về dict `{tên_nhóm: round(float(mean), 2)}`.",
+    "sample_io": [
+      {
+        "input": "df = pd.DataFrame({'g': ['A','A','B'], 'v': [10, 20, 30]})",
+        "output": "{'A': 15.0, 'B': 30.0}"
+      }
+    ],
+    "starter_code": "import pandas as pd\n\ndef group_mean_dict(df, group_col, val_col):\n    pass\n",
+    "requires_packages": [
+      "pandas"
+    ],
+    "tests": "import pandas as pd\ndf = pd.DataFrame({'g': ['A', 'A', 'B'], 'v': [10, 20, 30]})\nr = submission.group_mean_dict(df, 'g', 'v')\n__RESULTS__.append({'name': 'grouped_mean', 'passed': r == {'A': 15.0, 'B': 30.0}, 'detail': f'got {r}'})\ndf2 = pd.DataFrame({'g': ['X', 'X', 'Y'], 'v': [1, 2, 5]})\nr2 = submission.group_mean_dict(df2, 'g', 'v')\n__RESULTS__.append({'name': 'second_case', 'passed': r2 == {'X': 1.5, 'Y': 5.0}, 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng df.groupby(group_col)[val_col].mean()",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import pandas as pd\n\ndef group_mean_dict(df, group_col, val_col):\n    s = df.groupby(group_col)[val_col].mean()\n    return {k: round(float(v), 2) for k, v in s.items()}\n",
+    "explanation": "groupby().mean() trả Series theo index là tên nhóm; chuyển sang dict gọn đẹp.",
+    "source_file": "Bài tập chương 8 pandas.docx.pdf",
+    "source_page": 5
+  },
+  {
+    "id": "co_w5_09",
+    "topic": "ch7",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 9] Tăng sáng ảnh uint8 an toàn chống tràn số",
+    "prompt": "Viết hàm `safe_add_brightness(img, delta)` nhận mảng ảnh NumPy kiểu `uint8`, cộng thêm `delta` nhưng chống tràn vòng (`0..255`) và trả về mảng `uint8`.",
+    "sample_io": [
+      {
+        "input": "img = np.array([250, 10], dtype=np.uint8), delta = 20",
+        "output": "array([255, 30], dtype=uint8)"
+      }
+    ],
+    "starter_code": "import numpy as np\n\ndef safe_add_brightness(img, delta):\n    pass\n",
+    "requires_packages": [
+      "numpy"
+    ],
+    "tests": "import numpy as np\nimg = np.array([250, 10], dtype=np.uint8)\nout = submission.safe_add_brightness(img, 20)\n__RESULTS__.append({'name': 'clip_high', 'passed': out.dtype == np.uint8 and out.tolist() == [255, 30], 'detail': f'out={out.tolist()}, dtype={out.dtype}'})\nout2 = submission.safe_add_brightness(img, -50)\n__RESULTS__.append({'name': 'clip_low', 'passed': out2.dtype == np.uint8 and out2.tolist() == [200, 0], 'detail': f'out2={out2.tolist()}'})\n",
+    "rubric": [
+      {
+        "criterion": "Ép np.int32 -> cộng -> np.clip(0, 255) -> astype(np.uint8)",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import numpy as np\n\ndef safe_add_brightness(img, delta):\n    return np.clip(img.astype(np.int32) + int(delta), 0, 255).astype(np.uint8)\n",
+    "explanation": "Cộng trực tiếp trên uint8 sẽ khiến 250 + 20 tràn vòng về 14!",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 10
+  },
+  {
+    "id": "co_w5_10",
+    "topic": "ch7",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang5",
+    "title": "[Làm quen 10] Trích xuất mọi số nguyên trong chuỗi bằng Regex",
+    "prompt": "Viết hàm `extract_ints(text)` dùng `re.findall(r'\\d+', text)` để trả về list các số nguyên `int` tìm thấy trong chuỗi `text`.",
+    "sample_io": [
+      {
+        "input": "text = 'Tram A01 do 25 va 40 luc 18h'",
+        "output": "[1, 25, 40, 18]"
+      }
+    ],
+    "starter_code": "import re\n\ndef extract_ints(text):\n    pass\n",
+    "requires_packages": [],
+    "tests": "r1 = submission.extract_ints('Tram A01 do 25 va 40 luc 18h')\n__RESULTS__.append({'name': 'extract', 'passed': r1 == [1, 25, 40, 18], 'detail': f'got {r1}'})\nr2 = submission.extract_ints('khong co so')\n__RESULTS__.append({'name': 'empty', 'passed': r2 == [], 'detail': f'got {r2}'})\n",
+    "rubric": [
+      {
+        "criterion": "Dùng re.findall(r'\\d+', text) và ép int()",
+        "points": 1.0
+      }
+    ],
+    "reference_solution": "import re\n\ndef extract_ints(text):\n    return [int(x) for x in re.findall(r'\\d+', text)]\n",
+    "explanation": "re.findall trả về list chuỗi số → nhớ ép int(x).",
+    "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
+    "source_page": 20
   }
 ]

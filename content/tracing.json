@@ -844,5 +844,349 @@
     ],
     "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
     "source_page": 24
+  },
+  {
+    "id": "tr_w1_01",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 1] Aliasing cơ bản: b = a và a.append(3)",
+    "code": "a = [1, 2]\nb = a\na.append(3)\nprint(a)\nprint(b)",
+    "expected_output": "[1, 2, 3]\n[1, 2, 3]",
+    "step_trace": [
+      {
+        "line": 1,
+        "state": "a -> H1=[1, 2]",
+        "output": "",
+        "explanation": "Tạo list [1, 2] và dán nhãn a."
+      },
+      {
+        "line": 2,
+        "state": "a, b -> H1=[1, 2]",
+        "output": "",
+        "explanation": "b = a dán thêm nhãn b vào cùng hộp H1 (không copy)."
+      },
+      {
+        "line": 3,
+        "state": "a, b -> H1=[1, 2, 3]",
+        "output": "",
+        "explanation": "append(3) sửa tại chỗ hộp H1 nên cả a và b đều đổi."
+      },
+      {
+        "line": 5,
+        "state": "a, b -> H1=[1, 2, 3]",
+        "output": "[1, 2, 3]\n[1, 2, 3]",
+        "explanation": "In a và b đều ra [1, 2, 3]."
+      }
+    ],
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 10
+  },
+  {
+    "id": "tr_w1_02",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 2] Mini OnTap tr.13: append() rồi rebinding lst = [0]",
+    "code": "def f(lst):\n    lst.append(9)\n    lst = [0]\n    print(lst)\n\na = [1, 2]\nf(a)\nprint(a)",
+    "expected_output": "[0]\n[1, 2, 9]",
+    "step_trace": [
+      {
+        "line": 6,
+        "state": "a -> H1=[1, 2]",
+        "output": "",
+        "explanation": "Khởi tạo list a."
+      },
+      {
+        "line": 2,
+        "state": "a, lst -> H1=[1, 2, 9]",
+        "output": "",
+        "explanation": "lst.append(9) sửa tại chỗ hộp H1 của a."
+      },
+      {
+        "line": 3,
+        "state": "a -> H1=[1, 2, 9], lst -> H2=[0]",
+        "output": "",
+        "explanation": "lst = [0] chỉ đổi nhãn cục bộ lst sang hộp mới H2."
+      },
+      {
+        "line": 4,
+        "state": "lst=[0]",
+        "output": "[0]",
+        "explanation": "Trong hàm in lst ra [0]."
+      },
+      {
+        "line": 8,
+        "state": "a=[1, 2, 9]",
+        "output": "[1, 2, 9]",
+        "explanation": "Ngoài hàm, a vẫn trỏ H1 nên in [1, 2, 9]."
+      }
+    ],
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 13
+  },
+  {
+    "id": "tr_w1_03",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 3] Mini OnTap tr.14: P + [10] tạo list MỚI độc lập",
+    "code": "M = [2, 1]\nP = M\nQ = P + [10]\nP[0] = 9\nprint(M)\nprint(P)\nprint(Q)",
+    "expected_output": "[9, 1]\n[9, 1]\n[2, 1, 10]",
+    "step_trace": [
+      {
+        "line": 2,
+        "state": "M, P -> H1=[2, 1]",
+        "output": "",
+        "explanation": "P alias tới M (chung hộp H1)."
+      },
+      {
+        "line": 3,
+        "state": "Q -> H2=[2, 1, 10]",
+        "output": "",
+        "explanation": "Toán tử + tạo hộp MỚI H2 cho Q, tách biệt với H1."
+      },
+      {
+        "line": 4,
+        "state": "M, P -> H1=[9, 1], Q -> H2=[2, 1, 10]",
+        "output": "",
+        "explanation": "Sửa P[0] = 9 đổi H1 (cả M và P), không ảnh hưởng Q."
+      },
+      {
+        "line": 7,
+        "state": "in M, P, Q",
+        "output": "[9, 1]\n[9, 1]\n[2, 1, 10]",
+        "explanation": "M và P cùng [9, 1], Q vẫn là [2, 1, 10]."
+      }
+    ],
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 14
+  },
+  {
+    "id": "tr_w1_04",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 4] Set khử trùng, .add(4) và .clear() in ra set()",
+    "code": "s = {1, 2, 2, 3, 1}\nt = s\ns.add(4)\nprint(sorted(t))\nt.clear()\nprint(s)",
+    "expected_output": "[1, 2, 3, 4]\nset()",
+    "step_trace": [
+      {
+        "line": 1,
+        "state": "s -> H1={1, 2, 3}",
+        "output": "",
+        "explanation": "Set tự động loại bỏ các phần tử trùng 1 và 2."
+      },
+      {
+        "line": 3,
+        "state": "s, t -> H1={1, 2, 3, 4}",
+        "output": "",
+        "explanation": "t alias s; s.add(4) thêm 4 vào hộp chung H1."
+      },
+      {
+        "line": 4,
+        "state": "sorted(t)=[1, 2, 3, 4]",
+        "output": "[1, 2, 3, 4]",
+        "explanation": "sorted(t) trả list đã sắp xếp [1, 2, 3, 4]."
+      },
+      {
+        "line": 5,
+        "state": "s, t -> H1=set()",
+        "output": "",
+        "explanation": "t.clear() xóa sạch hộp chung H1."
+      },
+      {
+        "line": 6,
+        "state": "s=set()",
+        "output": "set()",
+        "explanation": "Set rỗng được Python in là set(), KHÔNG phải {}."
+      }
+    ],
+    "source_file": "Python nang cao_OnTap.pptx.pdf",
+    "source_page": 15
+  },
+  {
+    "id": "tr_w1_05",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 5] list(range(4, 0, -1)) và .pop() xóa cuối",
+    "code": "a = list(range(4, 0, -1))\nprint(a)\nx = a.pop()\nprint(x)\nprint(a)",
+    "expected_output": "[4, 3, 2, 1]\n1\n[4, 3, 2]",
+    "step_trace": [
+      {
+        "line": 1,
+        "state": "a=[4, 3, 2, 1]",
+        "output": "[4, 3, 2, 1]",
+        "explanation": "range(4, 0, -1) đi lùi từ 4 và dừng trước 0."
+      },
+      {
+        "line": 3,
+        "state": "x=1, a=[4, 3, 2]",
+        "output": "1",
+        "explanation": "a.pop() lấy ra và xóa phần tử cuối (số 1)."
+      },
+      {
+        "line": 5,
+        "state": "a=[4, 3, 2]",
+        "output": "[4, 3, 2]",
+        "explanation": "a còn lại [4, 3, 2]."
+      }
+    ],
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 85
+  },
+  {
+    "id": "tr_w1_06",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 6] Phân biệt == (giá trị) và is (cùng hộp RAM)",
+    "code": "x = [5, 6]\ny = [5, 6]\nz = x\nprint(x == y)\nprint(x is y)\nprint(x is z)",
+    "expected_output": "True\nFalse\nTrue",
+    "step_trace": [
+      {
+        "line": 2,
+        "state": "x->H1=[5,6], y->H2=[5,6]",
+        "output": "",
+        "explanation": "x và y là 2 list giống nội dung nhưng nằm ở 2 hộp khác nhau."
+      },
+      {
+        "line": 3,
+        "state": "z->H1=[5,6]",
+        "output": "",
+        "explanation": "z = x trỏ chung hộp H1 với x."
+      },
+      {
+        "line": 6,
+        "state": "in ==, is",
+        "output": "True\nFalse\nTrue",
+        "explanation": "x==y là True (cùng giá trị), x is y là False (khác hộp), x is z là True (chung hộp)."
+      }
+    ],
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 6
+  },
+  {
+    "id": "tr_w1_07",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 7] List slicing tạo bản sao & list.sort() trả None",
+    "code": "a = [30, 10, 40, 20]\nb = a[1:3]\nb[0] = 99\nprint(a)\nprint(b)\nprint(b.sort())",
+    "expected_output": "[30, 10, 40, 20]\n[99, 40]\nNone",
+    "step_trace": [
+      {
+        "line": 2,
+        "state": "b=[10, 40] (MỚI)",
+        "output": "",
+        "explanation": "Slicing trên list Python tạo list MỚI (khác NumPy!)."
+      },
+      {
+        "line": 3,
+        "state": "b=[99, 40], a nguyên",
+        "output": "[30, 10, 40, 20]\n[99, 40]",
+        "explanation": "Sửa b[0] không làm đổi a."
+      },
+      {
+        "line": 6,
+        "state": "b=[40, 99], return=None",
+        "output": "None",
+        "explanation": "b.sort() sắp xếp tại chỗ và trả về None."
+      }
+    ],
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 92
+  },
+  {
+    "id": "tr_w1_08",
+    "topic": "ch1",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 8] Extended Unpacking (*mid) và dict.get()",
+    "code": "first, *mid, last = [10, 20, 30, 40]\nprint(first, last)\nprint(mid)\nd = {'a': 1}\nprint(d.get('a', 0), d.get('b', 5))",
+    "expected_output": "10 40\n[20, 30]\n1 5",
+    "step_trace": [
+      {
+        "line": 1,
+        "state": "first=10, mid=[20, 30], last=40",
+        "output": "10 40\n[20, 30]",
+        "explanation": "*mid gom các phần tử ở giữa vào 1 list."
+      },
+      {
+        "line": 5,
+        "state": "d={'a': 1}",
+        "output": "1 5",
+        "explanation": "d.get('a', 0) lấy 1; khóa 'b' không có nên trả default 5."
+      }
+    ],
+    "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
+    "source_page": 140
+  },
+  {
+    "id": "tr_w1_09",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 9] Shallow copy: phẳng thì tách, lồng nhau thì dính!",
+    "code": "flat = [1, 2]\nc = flat.copy()\nc.append(3)\nprint(flat)\nnested = [[1], [2]]\nd = nested.copy()\nd[0].append(9)\nprint(nested)",
+    "expected_output": "[1, 2]\n[[1, 9], [2]]",
+    "step_trace": [
+      {
+        "line": 3,
+        "state": "flat=[1, 2], c=[1, 2, 3]",
+        "output": "[1, 2]",
+        "explanation": "List phẳng .copy() tách hẳn nên sửa c không ảnh hưởng flat."
+      },
+      {
+        "line": 7,
+        "state": "nested[0] is d[0] -> [[1, 9], [2]]",
+        "output": "[[1, 9], [2]]",
+        "explanation": "Shallow copy không sao chép list con bên trong nên d[0].append(9) đổi luôn nested."
+      }
+    ],
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 15
+  },
+  {
+    "id": "tr_w1_10",
+    "topic": "ch4",
+    "difficulty": "easy",
+    "warmup": true,
+    "exam_group": "dang1",
+    "title": "[Làm quen 10] Biến Local vs Global cơ bản (LEGB)",
+    "code": "x = 10\ndef show():\n    x = 5\n    print('in:', x)\n\nshow()\nprint('out:', x)",
+    "expected_output": "in: 5\nout: 10",
+    "step_trace": [
+      {
+        "line": 1,
+        "state": "global x=10",
+        "output": "",
+        "explanation": "Khởi tạo biến global x = 10."
+      },
+      {
+        "line": 3,
+        "state": "local x=5 (trong show)",
+        "output": "in: 5",
+        "explanation": "Gán x = 5 trong hàm tạo biến local che khuất global."
+      },
+      {
+        "line": 7,
+        "state": "global x=10",
+        "output": "out: 10",
+        "explanation": "Thoát hàm, biến global x vẫn nguyên là 10."
+      }
+    ],
+    "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
+    "source_page": 22
   }
 ]

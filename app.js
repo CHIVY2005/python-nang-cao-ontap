@@ -1,11 +1,11 @@
-import { loadContent, loadMeta, loadProgress } from "./api.js";
-import { renderCoding } from "./views/coding.js";
-import { renderDashboard } from "./views/dashboard.js";
+import { loadContent, loadMeta, loadProgress } from "./api.js?v=20261223";
+import { renderCoding } from "./views/coding.js?v=20261223";
+import { renderDashboard } from "./views/dashboard.js?v=20261223";
 import { renderDebug } from "./views/debug.js";
 import { renderExam } from "./views/exam.js";
 import { renderFlashcards } from "./views/flashcards.js";
 import { renderQuiz } from "./views/quiz.js";
-import { renderTracing } from "./views/tracing.js";
+import { renderTracing } from "./views/tracing.js?v=20261223";
 
 export const EXAM_TOPICS = [
   { id: "ch1", num: 1, title: "Giới thiệu & Kiểu dữ liệu cơ bản", short: "1. Giới thiệu", slide: "Advanced_Python_1_Gioi_thieu.pdf", page: 1 },
@@ -252,12 +252,13 @@ function updateTopbarStatus() {
     venvEl.className = state.meta.pyodide_enabled ? "pill pill-success" : "pill pill-muted";
   }
 
-  const totalDays = (state.content?.curriculum || []).length || 4;
-  const doneDays = (state.content?.curriculum || []).filter(
-    (d) => state.progress?.days?.[String(d.day)]?.completed
-  ).length;
-  const remain = Math.max(0, totalDays - doneDays);
-  cdEl.textContent = `Còn ${remain}/${totalDays} ngày`;
+  const totalBank =
+    (state.content?.tracing?.length || 0) +
+    (state.content?.coding?.length || 0) +
+    (state.content?.debug?.length || 0) +
+    (state.content?.quiz?.length || 0);
+  const passedCount = state.progress?.stats?.passed_questions || 0;
+  cdEl.textContent = `Đã qua ${passedCount}/${totalBank} câu`;
 }
 
 async function init() {

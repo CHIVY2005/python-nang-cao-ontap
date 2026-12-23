@@ -54,9 +54,11 @@ export function renderTracing(container, ctx) {
 
   const filtered = items.filter((q) => {
     if (localUi.topic === "wrong") return wrongIds.has(q.id);
+    if (localUi.topic === "warmup_dang1") return Boolean(q.warmup);
     if (localUi.topic !== "all" && q.topic !== localUi.topic) return false;
     return true;
   });
+  const warmupCount = items.filter((q) => q.warmup).length;
 
   if (!localUi.selectedId || !filtered.some((q) => q.id === localUi.selectedId)) {
     localUi.selectedId = filtered[0]?.id || null;
@@ -136,6 +138,7 @@ export function renderTracing(container, ctx) {
       <div class="toolbar" style="margin:0; flex:1;">
         <select id="tr-filter" aria-label="Lọc theo chủ đề">
           ${renderTopicOptions(localUi.topic, items, wrongIds.size, "Tất cả chủ đề")}
+          <option value="warmup_dang1" ${localUi.topic === "warmup_dang1" ? "selected" : ""}>★ Làm quen Dạng 1 — 10 bài dễ (${warmupCount})</option>
         </select>
         <select id="tr-picker" aria-label="Chọn bài tracing" style="flex:1; min-width:240px;">
           ${problemOptions || "<option value=''>Không có bài nào khớp bộ lọc</option>"}
@@ -157,6 +160,7 @@ export function renderTracing(container, ctx) {
             <div>
               <span class="pill pill-accent">${escapeHtml(topicMeta.short)}</span>
               <span class="pill pill-muted">${escapeHtml(current.difficulty)}</span>
+              ${current.warmup ? `<span class="pill pill-success">Làm quen</span>` : ""}
               ${wrongIds.has(current.id) ? `<span class="pill pill-danger">Cần làm lại</span>` : ""}
             </div>
           </div>
