@@ -1,4 +1,4 @@
-import { gradeQuiz } from "../api.js?v=20261223b";
+import { gradeQuiz } from "../api.js?v=20261226";
 import {
   escapeHtml,
   formatDuration,
@@ -7,7 +7,7 @@ import {
   renderNumberedCode,
   renderSlideRefBadge,
   renderTopicOptions,
-} from "../app.js?v=20261223b";
+} from "../app.js?v=20261226";
 
 const localUi = {
   topic: "all",

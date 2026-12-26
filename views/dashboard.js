@@ -1,5 +1,5 @@
-import { exportProgress, importProgress } from "../api.js?v=20261223b";
-import { EXAM_TOPICS, escapeHtml, renderSlideRefBadge } from "../app.js?v=20261223b";
+import { exportProgress, importProgress } from "../api.js?v=20261226";
+import { EXAM_TOPICS, escapeHtml, renderSlideRefBadge } from "../app.js?v=20261226";
 
 const KIND_META = {
   tracing: { label: "Tracing", tab: "tracing", badge: "pill-accent" },
@@ -38,6 +38,66 @@ export function renderDashboard(container, ctx) {
   const ch7Count = chCount("ch7");
   const ch8Count = chCount("ch8");
 
+  const predictedExam = mockExams[0];
+  const predictedListHtml = predictedExam
+    ? predictedExam.sections
+        .map(
+          (s) =>
+            `<li><strong>${escapeHtml(s.title.split("—")[0].trim())}</strong> (${s.points.toFixed(1)}đ): <span class="muted">${escapeHtml(
+              s.items
+                .map((it) => {
+                  const q = it.question_type === "tracing" ? tracingMap.get(it.question_id) : codingMap.get(it.question_id);
+                  return q ? q.title.replace(/^\[[^\]]+\]\s*/, "") : it.question_id;
+                })
+                .join(" + ")
+            )}</span></li>`
+        )
+        .join("")
+    : "";
+
+  const heroCardsHtml = `
+    <div class="hero-cards-2">
+      <div class="card exam-predict-card">
+        <div>
+          <div class="toolbar" style="justify-content:space-between; margin-bottom:6px;">
+            <span class="pill pill-accent">ĐỀ DỰ ĐOÁN CAO NHẤT</span>
+            <span class="pill pill-success">90 phút · Đề đóng · 10đ</span>
+          </div>
+          <h3 style="margin:4px 0 6px;">Đề Tủ Số 1 — Sát OnTap &amp; TH 5_OOP nhất</h3>
+          <p class="muted" style="margin:0 0 8px;">Gồm đúng 5 phần trọng tâm ra thi, có sẵn lời giải theo <strong>tư duy vòng lặp for cơ bản</strong> sau khi nộp:</p>
+          <ul style="margin:0 0 12px; padding-left:18px; font-size:0.86rem;">
+            ${predictedListHtml}
+          </ul>
+        </div>
+        <div class="toolbar" style="margin:0; gap:8px;">
+          <button type="button" class="btn btn-primary jump-q-btn" data-tab="exam" data-qid="exam_1">Làm ngay Đề Dự Đoán (90:00)</button>
+          <button type="button" class="btn btn-secondary btn-sm jump-q-btn" data-tab="exam" data-qid="exam_2">Đề 2</button>
+          <button type="button" class="btn btn-secondary btn-sm jump-q-btn" data-tab="exam" data-qid="exam_3">Đề 3</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="toolbar" style="justify-content:space-between; margin-bottom:6px;">
+            <span class="pill pill-warn">SỔ TAY CÚ PHÁP</span>
+            <span class="pill pill-muted">Tư duy vòng lặp for</span>
+          </div>
+          <h3 style="margin:4px 0 6px;">Các Cú Pháp Hay Dùng &amp; Khuôn Vòng Lặp Cơ Bản</h3>
+          <p class="muted" style="margin:0 0 8px;">Dành cho bạn đang yếu viết code — không viết tắt rối mắt, tách từng bước rõ ràng:</p>
+          <ul style="margin:0 0 12px; padding-left:18px; font-size:0.86rem;">
+            <li><strong>Vòng lặp cơ bản:</strong> tổng (<code>tong = tong + x</code>), đếm, lọc (<code>kq.append(x)</code>), tìm min/max bằng <code>for</code>.</li>
+            <li><strong>Tách chuỗi → Dict:</strong> <code>s.split(',')</code> → ép <code>int/float</code> → kiểm tra <code>if k not in d:</code>.</li>
+            <li><strong>Tách hàm <code>def</code>:</strong> thay <code>lambda</code> phức tạp trong <code>sorted/map/filter</code> + khung Decorator 6 dòng.</li>
+            <li><strong>OOP &amp; NumPy/Pandas:</strong> <code>super().__init__</code>, <code>PHANSO</code>, <code>.copy()</code>, lọc <code>dk1 &amp; dk2</code>, <code>groupby().agg()</code>.</li>
+          </ul>
+        </div>
+        <div class="toolbar" style="margin:0; gap:8px;">
+          <button type="button" class="btn btn-success jump-topic-btn" data-tab="syntax" data-topic="all">Mở Bảng Cú Pháp &amp; Vòng lặp →</button>
+        </div>
+      </div>
+    </div>
+  `;
+
   const fiveTypesHtml = `
     <div style="display:flex; flex-direction:column; gap:10px;">
       <div class="rubric-item" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
@@ -68,7 +128,7 @@ export function renderDashboard(container, ctx) {
         <div>
           <span class="pill pill-warn">Dạng 3 · ~2đ</span>
           <strong>HOF, Closure, Decorator &amp; Tuần tự</strong>
-          <span class="muted" style="font-size:0.85rem;">(lambda, sorted/map/filter, wraps, iterator, yield)</span>
+          <span class="muted" style="font-size:0.85rem;">(tách def cho sorted/map/filter, wraps, iterator, yield)</span>
         </div>
         <div class="toolbar" style="margin:0; gap:6px; flex-wrap:wrap;">
           <button type="button" class="btn btn-primary btn-sm jump-topic-btn" data-tab="coding" data-topic="warmup_dang3">${coW3} bài làm quen</button>
@@ -107,13 +167,7 @@ export function renderDashboard(container, ctx) {
 
   const quickExtrasHtml = `
     <div class="toolbar" style="margin:12px 0 0; padding-top:12px; border-top:1px solid var(--border); gap:8px; flex-wrap:wrap;">
-      <strong style="margin-right:4px;">Luyện tổng hợp:</strong>
-      ${mockExams
-        .map(
-          (ex, idx) =>
-            `<button type="button" class="btn btn-success btn-sm jump-q-btn" data-tab="exam" data-qid="${escapeHtml(ex.id)}">Đề thi thử ${idx + 1}</button>`
-        )
-        .join("")}
+      <strong style="margin-right:4px;">Luyện thêm:</strong>
       <button type="button" class="btn btn-secondary btn-sm jump-topic-btn" data-tab="debug" data-topic="all">Tìm lỗi sai (${debugItems.length})</button>
       <button type="button" class="btn btn-secondary btn-sm jump-topic-btn" data-tab="quiz" data-topic="all">Trắc nghiệm (${quizItems.length})</button>
       <button type="button" class="btn btn-secondary btn-sm jump-topic-btn" data-tab="flashcards" data-topic="all">Flashcard (${flashcards.length})</button>
@@ -189,11 +243,13 @@ export function renderDashboard(container, ctx) {
       </div>
     </div>
 
+    ${heroCardsHtml}
+
     <div class="card">
       <div class="toolbar" style="justify-content: space-between; margin-bottom:10px;">
         <div>
           <strong>Cày trực tiếp 5 Dạng Đề Thi (Làm quen → Bài chuẩn đề)</strong>
-          <p class="muted" style="margin:2px 0 0;">Không chia ngày — chọn thẳng dạng đang yếu để làm bài liên tục đến khi thuần tay.</p>
+          <p class="muted" style="margin:2px 0 0;">Chọn thẳng dạng đang yếu để làm bài liên tục đến khi thuần tay (mỗi bài Coding đều có lời giải Cách 1: Vòng lặp for cơ bản).</p>
         </div>
       </div>
       ${fiveTypesHtml}

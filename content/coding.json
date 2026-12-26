@@ -31,7 +31,8 @@
     "reference_solution": "def build_candy_dict(lines):\n    d = {}\n    for s in lines:\n        name, _price, qty = s.split(',')\n        d[name.strip()] = int(qty)\n    return d\n\ndef min_candy_key(d):\n    return min(d.items(), key=lambda item: item[1])[0]\n\ndef total_candy_boxes(d):\n    return sum(d.values())\n",
     "explanation": "Dùng s.split(',') để tách 3 trường, ép int(qty) cho value, rồi dùng min(d.items(), key=lambda x: x[1])[0] và sum(d.values()).",
     "source_file": "Python nang cao_OnTap.pptx.pdf",
-    "source_page": 16
+    "source_page": 16,
+    "loop_solution": "def build_candy_dict(lines):\n    d = {}\n    for s in lines:\n        parts = s.split(',')\n        ten = parts[0].strip()\n        so_luong = int(parts[2])\n        d[ten] = so_luong\n    return d\n\ndef min_candy_key(d):\n    items = list(d.items())\n    best_k, best_v = items[0]\n    for k, v in items:\n        if v < best_v:\n            best_k = k\n            best_v = v\n    return best_k\n\ndef total_candy_boxes(d):\n    tong = 0\n    for v in d.values():\n        tong = tong + v\n    return tong\n"
   },
   {
     "id": "co_ch1_sensor_logs",
@@ -65,7 +66,8 @@
     "reference_solution": "def analyze_logs(records):\n    groups = {}\n    error_stations = set()\n    for rec in records:\n        station, val_s, status = [x.strip() for x in rec.split(';')]\n        if status == 'ERROR':\n            error_stations.add(station)\n        elif status == 'OK':\n            val = float(val_s)\n            if val >= 0:\n                groups.setdefault(station, []).append(val)\n    avg_by_station = {k: round(sum(v) / len(v), 2) for k, v in groups.items()}\n    return avg_by_station, error_stations\n",
     "explanation": "Kết hợp setdefault() để gom list giá trị hợp lệ theo trạm và set() để lưu các trạm lỗi không trùng lặp.",
     "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
-    "source_page": 145
+    "source_page": 145,
+    "loop_solution": "def analyze_logs(records):\n    groups = {}\n    error_stations = set()\n    for rec in records:\n        parts = rec.split(';')\n        station = parts[0].strip()\n        val_s = parts[1].strip()\n        status = parts[2].strip()\n        if status == 'ERROR':\n            error_stations.add(station)\n        elif status == 'OK':\n            val = float(val_s)\n            if val >= 0:\n                if station not in groups:\n                    groups[station] = []\n                groups[station].append(val)\n\n    avg_by_station = {}\n    for k, v in groups.items():\n        tong = 0.0\n        for num in v:\n            tong = tong + num\n        avg_by_station[k] = round(tong / len(v), 2)\n    return avg_by_station, error_stations\n"
   },
   {
     "id": "co_ch4_safe_append",
@@ -99,7 +101,8 @@
     "reference_solution": "def append_clean_scores(scores, new_items=None):\n    extra = [] if new_items is None else new_items\n    return [x for x in scores if x >= 0] + [x for x in extra if x >= 0]\n",
     "explanation": "Dùng None làm giá trị mặc định và tạo list mới qua list comprehension để tuyệt đối không gây side-effect.",
     "source_file": "Advanced_Python_4_ Quản lý biến.pdf",
-    "source_page": 30
+    "source_page": 30,
+    "loop_solution": "def append_clean_scores(scores, new_items=None):\n    ket_qua = []\n    for x in scores:\n        if x >= 0:\n            ket_qua.append(x)\n    if new_items is not None:\n        for x in new_items:\n            if x >= 0:\n                ket_qua.append(x)\n    return ket_qua\n"
   },
   {
     "id": "co_ch2_sort_stations",
@@ -129,7 +132,8 @@
     "reference_solution": "def sort_station_names(stations):\n    ordered = sorted(stations, key=lambda s: (-s['pm25'], s['temp']))\n    return [s['name'] for s in ordered]\n",
     "explanation": "Tuple (-s['pm25'], s['temp']) giúp sắp xếp giảm dần theo pm25 trước rồi tăng dần theo temp.",
     "source_file": "Bài tập chương 2_Tổng hợp.pdf",
-    "source_page": 3
+    "source_page": 3,
+    "loop_solution": "def lay_tieu_chi(s):\n    return (-s['pm25'], s['temp'])\n\ndef sort_station_names(stations):\n    ordered = sorted(stations, key=lay_tieu_chi)\n    names = []\n    for s in ordered:\n        names.append(s['name'])\n    return names\n"
   },
   {
     "id": "co_ch2_map_filter_clean",
@@ -163,7 +167,8 @@
     "reference_solution": "def celsius_to_f_and_labels(temps_c):\n    f_list = list(map(lambda c: round(c * 9 / 5 + 32, 1), temps_c))\n    labels = list(map(lambda c: 'hot' if c > 32 else 'normal', temps_c))\n    return f_list, labels\n\ndef mean_valid_pm25(raw_values):\n    valid = list(filter(lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0, raw_values))\n    return sum(valid) / len(valid)\n",
     "explanation": "Bọc list() quanh map/filter để sử dụng nhiều lần và loại bool vì trong Python bool kế thừa int.",
     "source_file": "Bài tập chương 2_Tổng hợp.pdf",
-    "source_page": 3
+    "source_page": 3,
+    "loop_solution": "def doi_do_f(c):\n    return round(c * 9 / 5 + 32, 1)\n\ndef gan_nhan(c):\n    if c > 32:\n        return 'hot'\n    return 'normal'\n\ndef celsius_to_f_and_labels(temps_c):\n    f_list = list(map(doi_do_f, temps_c))\n    labels = list(map(gan_nhan, temps_c))\n    return f_list, labels\n\ndef la_so_hop_le(v):\n    return isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0\n\ndef mean_valid_pm25(raw_values):\n    valid = list(filter(la_so_hop_le, raw_values))\n    tong = 0.0\n    for x in valid:\n        tong = tong + x\n    return tong / len(valid)\n"
   },
   {
     "id": "co_ch2_hof_pipeline",
@@ -193,7 +198,8 @@
     "reference_solution": "def apply_n_times(func, value, n):\n    if n < 0:\n        raise ValueError('n phải >= 0')\n    res = value\n    for _ in range(n):\n        res = func(res)\n    return res\n\ndef run_pipeline(values, functions):\n    cur = list(values)\n    for fn in functions:\n        cur = [fn(x) for x in cur]\n    return cur\n",
     "explanation": "apply_n_times dùng vòng lặp n lần với guard n < 0; run_pipeline tạo list mới mỗi bước.",
     "source_file": "Bài tập chương 2_Tổng hợp.pdf",
-    "source_page": 5
+    "source_page": 5,
+    "loop_solution": "def apply_n_times(func, value, n):\n    if n < 0:\n        raise ValueError('n phải >= 0')\n    res = value\n    for _ in range(n):\n        res = func(res)\n    return res\n\ndef run_pipeline(values, functions):\n    cur = list(values)\n    for fn in functions:\n        moi = []\n        for x in cur:\n            moi.append(fn(x))\n        cur = moi\n    return cur\n"
   },
   {
     "id": "co_ch2_closures",
@@ -287,7 +293,8 @@
     "reference_solution": "def sequence_summary(nums):\n    return {\n        'count': len(nums),\n        'total': sum(nums),\n        'min': min(nums),\n        'max': max(nums),\n        'has_negative': any(x < 0 for x in nums),\n        'all_positive': all(x > 0 for x in nums),\n    }\n\ndef pair_stations(names, values):\n    return [(idx, name, val) for idx, (name, val) in enumerate(zip(names, values), start=1)]\n",
     "explanation": "Dùng generator expression bên trong any/all và unpack cặp zip trong enumerate(start=1).",
     "source_file": "Bài tập chương 3_Tổng hợp.pdf",
-    "source_page": 2
+    "source_page": 2,
+    "loop_solution": "def sequence_summary(nums):\n    tong = 0\n    nho_nhat = nums[0]\n    lon_nhat = nums[0]\n    co_am = False\n    tat_ca_duong = True\n    for x in nums:\n        tong = tong + x\n        if x < nho_nhat:\n            nho_nhat = x\n        if x > lon_nhat:\n            lon_nhat = x\n        if x < 0:\n            co_am = True\n        if x <= 0:\n            tat_ca_duong = False\n    return {\n        'count': len(nums),\n        'total': tong,\n        'min': nho_nhat,\n        'max': lon_nhat,\n        'has_negative': co_am,\n        'all_positive': tat_ca_duong,\n    }\n\ndef pair_stations(names, values):\n    ket_qua = []\n    idx = 1\n    for name, val in zip(names, values):\n        ket_qua.append((idx, name, val))\n        idx = idx + 1\n    return ket_qua\n"
   },
   {
     "id": "co_ch3_iter_sliding",
@@ -351,7 +358,8 @@
     "reference_solution": "def prime_numbers(limit):\n    for n in range(2, limit + 1):\n        is_prime = True\n        d = 2\n        while d * d <= n:\n            if n % d == 0:\n                is_prime = False\n                break\n            d += 1\n        if is_prime:\n            yield n\n",
     "explanation": "Dùng vòng kiểm tra ước đến căn bậc hai của n và yield từng số nguyên tố tìm được.",
     "source_file": "Bài tập chương 3_Tổng hợp.pdf",
-    "source_page": 7
+    "source_page": 7,
+    "loop_solution": "def prime_numbers(limit):\n    for n in range(2, limit + 1):\n        is_prime = True\n        for d in range(2, int(n ** 0.5) + 1):\n            if n % d == 0:\n                is_prime = False\n                break\n        if is_prime:\n            yield n\n"
   },
   {
     "id": "co_ch3_gen_pipeline",
@@ -729,7 +737,8 @@
     "reference_solution": "import pandas as pd\n\ndef sf_salaries_basic(sal):\n    avg_basepay = float(sal['BasePay'].mean())\n    max_overtime = float(sal['OvertimePay'].max())\n    joseph_job = str(sal.loc[sal['EmployeeName'] == 'JOSEPH DRISCOLL', 'JobTitle'].iloc[0])\n    highest_name = str(sal.loc[sal['TotalPayBenefits'].idxmax(), 'EmployeeName'])\n    return {\n        'avg_basepay': avg_basepay,\n        'max_overtime': max_overtime,\n        'joseph_job': joseph_job,\n        'highest_name': highest_name,\n    }\n",
     "explanation": "Dùng idxmax() hoặc sal[sal['TotalPayBenefits'] == sal['TotalPayBenefits'].max()]['EmployeeName'].iloc[0].",
     "source_file": "01-SF Salaries Exercise.ipynb",
-    "source_page": 1
+    "source_page": 1,
+    "loop_solution": "import pandas as pd\n\ndef sf_salaries_basic(sal):\n    avg_basepay = float(sal['BasePay'].mean())\n    max_overtime = float(sal['OvertimePay'].max())\n\n    dk = (sal['EmployeeName'] == 'JOSEPH DRISCOLL')\n    joseph_job = str(sal.loc[dk, 'JobTitle'].iloc[0])\n\n    dong_max = sal['TotalPayBenefits'].idxmax()\n    highest_name = str(sal.loc[dong_max, 'EmployeeName'])\n\n    return {\n        'avg_basepay': avg_basepay,\n        'max_overtime': max_overtime,\n        'joseph_job': joseph_job,\n        'highest_name': highest_name,\n    }\n"
   },
   {
     "id": "co_ch8_sf_salaries_2",
@@ -765,7 +774,8 @@
     "reference_solution": "import pandas as pd\n\ndef sf_salaries_grouped(sal):\n    mean_by_year = sal.groupby('Year')['BasePay'].mean().to_dict()\n    unique_jobs = int(sal['JobTitle'].nunique())\n    top_job = str(sal['JobTitle'].value_counts().index[0])\n    chief_count = int(sal['JobTitle'].apply(lambda s: 'chief' in str(s).lower().split()).sum())\n    return {\n        'mean_by_year': mean_by_year,\n        'unique_jobs': unique_jobs,\n        'top_job': top_job,\n        'chief_count': chief_count,\n    }\n",
     "explanation": "Áp dụng .groupby().mean(), .nunique(), .value_counts() và .apply() với hàm lambda.",
     "source_file": "01-SF Salaries Exercise.ipynb",
-    "source_page": 1
+    "source_page": 1,
+    "loop_solution": "import pandas as pd\n\ndef sf_salaries_grouped(sal):\n    mean_by_year = sal.groupby('Year')['BasePay'].mean().to_dict()\n    unique_jobs = int(sal['JobTitle'].nunique())\n    top_job = str(sal['JobTitle'].value_counts().index[0])\n\n    chief_count = 0\n    for title in sal['JobTitle']:\n        words = str(title).lower().split()\n        if 'chief' in words:\n            chief_count = chief_count + 1\n\n    return {\n        'mean_by_year': mean_by_year,\n        'unique_jobs': unique_jobs,\n        'top_job': top_job,\n        'chief_count': chief_count,\n    }\n"
   },
   {
     "id": "co_ch8_clean_df",
@@ -902,7 +912,8 @@
     "reference_solution": "import numpy as np\n\ndef brighten_and_crop(img, delta, y1, y2, x1, x2):\n    adjusted = np.clip(img.astype(np.int32) + int(delta), 0, 255).astype(np.uint8)\n    cropped = adjusted[y1:y2, x1:x2].copy()\n    return cropped, round(float(cropped.mean()), 2)\n",
     "explanation": "Phải ép img sang int32/int16 trước khi cộng delta vì cộng trực tiếp trên uint8 sẽ tràn 256 (250+20 -> 14).",
     "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
-    "source_page": 11
+    "source_page": 11,
+    "loop_solution": "import numpy as np\n\ndef brighten_and_crop(img, delta, y1, y2, x1, x2):\n    tmp = img.astype(np.int32) + int(delta)\n    tmp = np.clip(tmp, 0, 255)\n    adjusted = tmp.astype(np.uint8)\n    cropped = adjusted[y1:y2, x1:x2].copy()\n    tb = round(float(cropped.mean()), 2)\n    return cropped, tb\n"
   },
   {
     "id": "co_ch7_regex_timeseries",
@@ -966,7 +977,8 @@
     "reference_solution": "def parse_item(line):\n    name, price, qty = [x.strip() for x in line.split(',')]\n    return (name, float(price), int(qty))\n",
     "explanation": "Dùng split(',') tách 3 phần, strip() dọn khoảng trắng rồi ép float()/int().",
     "source_file": "Python nang cao_OnTap.pptx.pdf",
-    "source_page": 16
+    "source_page": 16,
+    "loop_solution": "def parse_item(line):\n    parts = line.split(',')\n    ten = parts[0].strip()\n    gia = float(parts[1].strip())\n    sl = int(parts[2].strip())\n    return (ten, gia, sl)\n"
   },
   {
     "id": "co_w2_02",
@@ -1054,7 +1066,8 @@
     "reference_solution": "def find_min_key(d):\n    return min(d.items(), key=lambda t: t[1])[0]\n",
     "explanation": "Mỗi phần tử t của d.items() là (key, value); so sánh theo t[1] rồi lấy [0].",
     "source_file": "Python nang cao_OnTap.pptx.pdf",
-    "source_page": 18
+    "source_page": 18,
+    "loop_solution": "def find_min_key(d):\n    items = list(d.items())\n    best_k, best_v = items[0]\n    for k, v in items:\n        if v < best_v:\n            best_k = k\n            best_v = v\n    return best_k\n"
   },
   {
     "id": "co_w2_05",
@@ -1082,7 +1095,8 @@
     "reference_solution": "def find_max_key(d):\n    return max(d.items(), key=lambda t: t[1])[0]\n",
     "explanation": "Tương tự find_min_key nhưng đổi min() thành max().",
     "source_file": "Python nang cao_OnTap.pptx.pdf",
-    "source_page": 18
+    "source_page": 18,
+    "loop_solution": "def find_max_key(d):\n    items = list(d.items())\n    best_k, best_v = items[0]\n    for k, v in items:\n        if v > best_v:\n            best_k = k\n            best_v = v\n    return best_k\n"
   },
   {
     "id": "co_w2_06",
@@ -1178,7 +1192,8 @@
     "reference_solution": "def accumulate_sales(lines):\n    d = {}\n    for s in lines:\n        name, qty = s.split(',')\n        k = name.strip()\n        d[k] = d.get(k, 0) + int(qty)\n    return d\n",
     "explanation": "Key bị trùng nên tuyệt đối không gán ghi đè d[k] = int(qty), phải dùng d.get(k, 0) + int(qty).",
     "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
-    "source_page": 138
+    "source_page": 138,
+    "loop_solution": "def accumulate_sales(lines):\n    d = {}\n    for s in lines:\n        parts = s.split(',')\n        ten = parts[0].strip()\n        sl = int(parts[1])\n        if ten not in d:\n            d[ten] = sl\n        else:\n            d[ten] = d[ten] + sl\n    return d\n"
   },
   {
     "id": "co_w2_09",
@@ -1210,7 +1225,8 @@
     "reference_solution": "def filter_keys_ge(d, threshold):\n    return sorted(k for k, v in d.items() if v >= threshold)\n",
     "explanation": "Kết hợp generator expression với sorted() cho code sạch đúng 1 dòng.",
     "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
-    "source_page": 142
+    "source_page": 142,
+    "loop_solution": "def filter_keys_ge(d, threshold):\n    kq = []\n    for k, v in d.items():\n        if v >= threshold:\n            kq.append(k)\n    return sorted(kq)\n"
   },
   {
     "id": "co_w2_10",
@@ -1238,7 +1254,8 @@
     "reference_solution": "def group_scores(pairs):\n    groups = {}\n    for name, score in pairs:\n        groups.setdefault(name, []).append(score)\n    return groups\n",
     "explanation": "setdefault(k, []) tự tạo list rỗng nếu key chưa có, sau đó .append() thêm phần tử.",
     "source_file": "Advanced_Python_1_Gioi_thieu.pdf",
-    "source_page": 145
+    "source_page": 145,
+    "loop_solution": "def group_scores(pairs):\n    groups = {}\n    for name, score in pairs:\n        if name not in groups:\n            groups[name] = []\n        groups[name].append(score)\n    return groups\n"
   },
   {
     "id": "co_w3_01",
@@ -1266,7 +1283,8 @@
     "reference_solution": "def square_all(nums):\n    return list(map(lambda x: x * x, nums))\n",
     "explanation": "Nhớ bọc list(...) bên ngoài map() để nhận về list chứ không phải iterator.",
     "source_file": "Advanced_Python_2_ Higher order function.pdf",
-    "source_page": 12
+    "source_page": 12,
+    "loop_solution": "def binh_phuong(x):\n    return x * x\n\ndef square_all(nums):\n    return list(map(binh_phuong, nums))\n"
   },
   {
     "id": "co_w3_02",
@@ -1294,7 +1312,8 @@
     "reference_solution": "def keep_positive(nums):\n    return list(filter(lambda x: x > 0, nums))\n",
     "explanation": "filter() giữ các phần tử làm lambda trả True; nhớ ép list().",
     "source_file": "Advanced_Python_2_ Higher order function.pdf",
-    "source_page": 14
+    "source_page": 14,
+    "loop_solution": "def la_so_duong(x):\n    return x > 0\n\ndef keep_positive(nums):\n    return list(filter(la_so_duong, nums))\n"
   },
   {
     "id": "co_w3_03",
@@ -1322,7 +1341,8 @@
     "reference_solution": "def sort_by_score_desc(students):\n    return sorted(students, key=lambda s: s['score'], reverse=True)\n",
     "explanation": "Dùng sorted() để giữ nguyên list gốc; reverse=True hoặc -s['score'] đều đúng.",
     "source_file": "Bài tập chương 2_Tổng hợp.pdf",
-    "source_page": 4
+    "source_page": 4,
+    "loop_solution": "def lay_diem(s):\n    return -s['score']\n\ndef sort_by_score_desc(students):\n    return sorted(students, key=lay_diem)\n"
   },
   {
     "id": "co_w3_04",
@@ -1470,7 +1490,8 @@
     "reference_solution": "def numbered_lines(items):\n    return [f'{i}. {val}' for i, val in enumerate(items, start=1)]\n",
     "explanation": "enumerate(items, start=1) tránh phải tự quản lý biến đếm i bằng tay.",
     "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
-    "source_page": 12
+    "source_page": 12,
+    "loop_solution": "def numbered_lines(items):\n    kq = []\n    for i, val in enumerate(items, start=1):\n        kq.append(f'{i}. {val}')\n    return kq\n"
   },
   {
     "id": "co_w3_09",
@@ -1502,7 +1523,8 @@
     "reference_solution": "def check_flags(nums):\n    return any(x < 0 for x in nums), all(x % 2 == 0 for x in nums)\n",
     "explanation": "Lưu ý bẫy: any([]) là False, all([]) là True.",
     "source_file": "Advanced_Python_3_ Đối tượng dữ liệu tuần tự.pdf",
-    "source_page": 16
+    "source_page": 16,
+    "loop_solution": "def check_flags(nums):\n    co_am = False\n    tat_ca_chan = True\n    for x in nums:\n        if x < 0:\n            co_am = True\n        if x % 2 != 0:\n            tat_ca_chan = False\n    return co_am, tat_ca_chan\n"
   },
   {
     "id": "co_w3_10",
@@ -2090,7 +2112,8 @@
     "reference_solution": "import pandas as pd\n\ndef group_mean_dict(df, group_col, val_col):\n    s = df.groupby(group_col)[val_col].mean()\n    return {k: round(float(v), 2) for k, v in s.items()}\n",
     "explanation": "groupby().mean() trả Series theo index là tên nhóm; chuyển sang dict gọn đẹp.",
     "source_file": "Bài tập chương 8 pandas.docx.pdf",
-    "source_page": 5
+    "source_page": 5,
+    "loop_solution": "import pandas as pd\n\ndef group_mean_dict(df, group_col, val_col):\n    s = df.groupby(group_col)[val_col].mean()\n    kq = {}\n    for k, v in s.items():\n        kq[k] = round(float(v), 2)\n    return kq\n"
   },
   {
     "id": "co_w5_09",
@@ -2148,6 +2171,7 @@
     "reference_solution": "import re\n\ndef extract_ints(text):\n    return [int(x) for x in re.findall(r'\\d+', text)]\n",
     "explanation": "re.findall trả về list chuỗi số → nhớ ép int(x).",
     "source_file": "Advanced_Python_7_ Các dữ liệu cơ bản.pdf",
-    "source_page": 20
+    "source_page": 20,
+    "loop_solution": "import re\n\ndef extract_ints(text):\n    raw_nums = re.findall(r'\\d+', text)\n    kq = []\n    for s in raw_nums:\n        kq.append(int(s))\n    return kq\n"
   }
 ]

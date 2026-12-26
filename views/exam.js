@@ -1,5 +1,5 @@
-import { gradeCoding, gradeTracing, submitExam } from "../api.js?v=20261223b";
-import { attachPaperEditor, escapeHtml, formatInlineCode, renderNumberedCode } from "../app.js?v=20261223b";
+import { gradeCoding, gradeTracing, submitExam } from "../api.js?v=20261226";
+import { attachPaperEditor, escapeHtml, formatInlineCode, renderNumberedCode } from "../app.js?v=20261226";
 
 const examUi = {
   selectedExamId: "exam_1",
@@ -363,6 +363,7 @@ export function renderExam(container, ctx) {
               .join("")}
             <details style="margin-top:8px;">
               <summary style="cursor:pointer; font-weight:600;">Xem lời giải tham khảo</summary>
+              ${item.question.loop_solution ? `<p class="muted" style="margin:6px 0 2px;"><strong>Cách 1: Vòng lặp for cơ bản (dễ viết giấy)</strong></p>${renderNumberedCode(item.question.loop_solution)}<p class="muted" style="margin:6px 0 2px;"><strong>Cách 2: Viết gọn</strong></p>` : ""}
               ${renderNumberedCode(item.question.reference_solution)}
             </details>
           </div>
@@ -381,6 +382,7 @@ export function renderExam(container, ctx) {
           </details>
           <details>
             <summary style="cursor:pointer; font-weight:600;">Xem lời giải tham khảo</summary>
+            ${item.question.loop_solution ? `<p class="muted" style="margin:6px 0 2px;"><strong>Cách 1: Vòng lặp for cơ bản (dễ viết giấy)</strong></p>${renderNumberedCode(item.question.loop_solution)}<p class="muted" style="margin:6px 0 2px;"><strong>Cách 2: Viết gọn</strong></p>` : ""}
             ${renderNumberedCode(item.question.reference_solution)}
           </details>
         </div>

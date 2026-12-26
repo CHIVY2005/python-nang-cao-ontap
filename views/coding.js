@@ -1,4 +1,4 @@
-import { gradeCoding, recordStaticCodingRubric } from "../api.js?v=20261223b";
+import { gradeCoding, recordStaticCodingRubric } from "../api.js?v=20261226";
 import {
   attachPaperEditor,
   escapeHtml,
@@ -8,7 +8,7 @@ import {
   renderNumberedCode,
   renderSlideRefBadge,
   renderTopicOptions,
-} from "../app.js?v=20261223b";
+} from "../app.js?v=20261226";
 
 const localUi = {
   topic: "all",
@@ -158,6 +158,17 @@ export function renderCoding(container, ctx) {
       `;
     }
 
+    if (current.loop_solution) {
+      return `
+        <h4 style="margin:0 0 6px; color:var(--success);">Cách 1: Tư duy vòng lặp for cơ bản (Khuyên dùng thi giấy)</h4>
+        ${renderNumberedCode(current.loop_solution)}
+        <details style="margin-top:8px;">
+          <summary style="cursor:pointer; font-weight:600;">Xem Cách 2: Lời giải tham khảo (ngắn gọn hơn)</summary>
+          ${renderNumberedCode(current.reference_solution)}
+        </details>
+        <p class="muted" style="margin:8px 0 0;">${escapeHtml(current.explanation)}</p>
+      `;
+    }
     return `
       <h4 style="margin:0 0 6px;">Lời giải tham khảo chuẩn</h4>
       ${renderNumberedCode(current.reference_solution)}

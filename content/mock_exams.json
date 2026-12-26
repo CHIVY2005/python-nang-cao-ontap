@@ -1,11 +1,11 @@
 [
   {
     "id": "exam_1",
-    "title": "Đề thi thử số 1 — Chuẩn mẫu OnTap (90 phút · Đề đóng)",
+    "title": "★ Đề Dự Đoán Cao Nhất (Số 1) — Chuẩn OnTap (90 phút · Đề đóng)",
     "duration_minutes": 90,
     "sections": [
       {
-        "title": "Phần 1: Code Tracing — Quản lý biến & Aliasing",
+        "title": "Phần 1: Code Tracing — Quản lý biến & Aliasing (OnTap tr.13 & tr.15)",
         "points": 2.0,
         "items": [
           {
@@ -21,7 +21,7 @@
         ]
       },
       {
-        "title": "Phần 2: Ứng dụng String, List & Dictionary",
+        "title": "Phần 2: Ứng dụng String, List & Dictionary (Bài Kẹo OnTap tr.16–19)",
         "points": 2.0,
         "items": [
           {
@@ -32,18 +32,23 @@
         ]
       },
       {
-        "title": "Phần 3: Higher-Order Function & Closure",
+        "title": "Phần 3: Higher-Order Function — sorted() & Closure",
         "points": 2.0,
         "items": [
           {
             "question_type": "coding",
+            "question_id": "co_ch2_sort_stations",
+            "points": 1.0
+          },
+          {
+            "question_type": "coding",
             "question_id": "co_ch2_closures",
-            "points": 2.0
+            "points": 1.0
           }
         ]
       },
       {
-        "title": "Phần 4: Lập trình hướng đối tượng (OOP)",
+        "title": "Phần 4: Lập trình hướng đối tượng OOP (Lớp PHANSO)",
         "points": 2.0,
         "items": [
           {
